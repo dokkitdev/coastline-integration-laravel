@@ -19,3 +19,6 @@
 
 
 ### Environment / Specifications
+
+/label ~bug ~"To Do"
+/assign @psivach
