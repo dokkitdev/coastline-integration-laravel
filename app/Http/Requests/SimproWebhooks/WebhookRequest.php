@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Http\Requests\Simpro;
+namespace App\Http\Requests\SimproWebhooks;
 
 use App\Http\Requests\Request;
-use App\Services\SimproService;
+use App\Services\SimproWebhookService;
 use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
 
 class WebhookRequest extends Request
@@ -22,7 +22,7 @@ class WebhookRequest extends Request
     {
         parent::validateResolved();
 
-        $simproService = app(SimproService::class);
+        $simproService = app(SimproWebhookService::class);
 
         $secret = env('SIMPRO_WEBHOOK_SECRET');
         $body = $this->getContent();

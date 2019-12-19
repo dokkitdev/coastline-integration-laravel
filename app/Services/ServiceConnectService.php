@@ -20,13 +20,13 @@ class ServiceConnectService
         $this->guzzle = app(Client::class);
     }
 
-    public function salesOrderRequest($job, $site)
+    public function salesOrderPostRequest($job, $site)
     {
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
             'Customer' => [
-                'ExternalId' => 'ExternalId',//Arr::get($site, 'CustomFields.0.Value'),//TODO
+                'ExternalId' => Arr::get($site, 'CustomFields.0.Value'),
                 'OrganisationExternalId' => 'CHL',
                 'Name' => $job['Site']['Name'],
                 'PrimaryAddress' => [
@@ -44,23 +44,57 @@ class ServiceConnectService
             ],
             'ContractExternalId' => 'CHL Contractors',
             'TargetDateUtc' => $job['DueDate'],
-            'PriorityExternalId' => 'PriorityExternalId',//$job['ResponseTime'],//TODO
+            'PriorityExternalId' => $this->getPriorityExternalId($job['ResponseTime']['Name']),//TODO
             'OrderStatus' => 4,
             'JobDescription' => $job['Description'],
-            'JobCodes' => [ //TODO do loop
+            'JobCodes' => [
                 [
                     'Code' => '001101',
-                    'Description' => Arr::get($job, 'Sections.CostCenters.Name'),
-                    'ShortDescription' => Arr::get($job, 'Sections.CostCenters.Name'),
+                    'Description' => Arr::get($job, 'Sections.0.CostCenters.0.Name'),
+                    'ShortDescription' => Arr::get($job, 'Sections.0.CostCenters.0.Name'),
                     'StandardMinuteValue' => 60,
                     'Quantity' => 1
                 ]
             ],
-            'AutoCreateJobCodesForOrder' => true, //TODO
-            'TwoToAttend' => false//Arr::get($site, 'CustomFields.1.Value')//TODO
+            'AutoCreateJobCodesForOrder' => true,
+            'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value')
         ];
 
         return $this->request('post', 'SalesOrder', $data);
+    }
+
+    public function salesOrderPatchRequest($job)
+    {
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalId' => 'CHL Contractors',
+            'SecondaryOrderNumber' => $job['ID']
+        ];
+
+        return $this->request('patch', 'SalesOrder', $data);
+    }
+
+    public function bookSubcontractorOrderPostRequest($orderNo)
+    {
+        $data = [
+            'PrimaryOrderNumber' => $orderNo,
+            'SupplierExternalId' => 'S0452'
+        ];
+
+        return $this->request('post', 'BookSubcontractorOrder', $data);
+    }
+
+    public function bookSubcontractorOrderPatchRequest($bookSubContractorOrderResponse)
+    {
+        $data = [
+            'PrimaryOrderNumber' => $bookSubContractorOrderResponse['PrimaryOrderNumber'],
+            'SubcontractOrderId' => $bookSubContractorOrderResponse['SubcontractOrderId'],
+            'CustomerExternalId' => $bookSubContractorOrderResponse['CustomerExternalId'],
+            'CategoryExternalId' => '01 Order acknowledgement',
+            'Comments' => '01 Order acknowledgement'
+        ];
+
+        return $this->request('patch', 'BookSubcontractorOrder', $data);
     }
 
     protected function request($method, $action, $data = null)
@@ -69,11 +103,11 @@ class ServiceConnectService
 
         $response = $this->guzzle->request($method, $url, [
             RequestOptions::HEADERS => [
-                'Accept' => 'application/json; version=2',
+                'Accept' => 'application/json; version=3',
                 'Content-Type' => 'application/json',
                 'Authorization' => 'Bearer ' . $this->getToken()
             ],
-            RequestOptions::JSON => $data
+            RequestOptions::JSON => $data,
         ]);
 
         return json_decode($response->getBody()->getContents(), true);
@@ -110,5 +144,26 @@ class ServiceConnectService
         $this->token = $data['access_token'];
 
         return $data['access_token'];
+    }
+
+    protected function getPriorityExternalId($responseTimeName)
+    {
+        switch (trim($responseTimeName)) {
+            case 'Planned work - No response time required':
+                $priorityExternalId = '30 Planned Works';
+                break;
+            case '1 - EMERGENCY - Responsive Repair (within 4 hours)':
+                $priorityExternalId = '01 Day Emergency';
+                break;
+            case '2 - URGENT - Responsive Repair (within 24 hours)':
+                $priorityExternalId = '05 Day Urgent';
+                break;
+            case '3 - ROUTINE - Responsive Repairs (within 30 days)':
+                $priorityExternalId = '20 Day Routine';
+                break;
+            default: $priorityExternalId = '60 Planned Maint';
+        }
+
+        return $priorityExternalId;
     }
 }
