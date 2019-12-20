@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Repositories\SimproWebhookRepository;
-use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
 use GuzzleHttp\Client;
@@ -15,13 +14,13 @@ use Exception;
  * @property SimproWebhookRepository $repository
  * @property Client $guzzle
  * @property ServiceConnectService $serviceConnectService
- * @property TransactionLogService $transactionlogService
+ * @property TransactionLogService $transactionLogService
  */
 class SimproWebhookService extends EntityService
 {
     protected $guzzle;
     protected $serviceConnectService;
-    protected $transactionlogService;
+    protected $transactionLogService;
     protected $entity;
 
     public function __construct()
@@ -29,7 +28,7 @@ class SimproWebhookService extends EntityService
         $this->setRepository(SimproWebhookRepository::class);
         $this->guzzle = app(Client::class);
         $this->serviceConnectService = app(ServiceConnectService::class);
-        $this->transactionlogService = app(TransactionLogService::class);
+        $this->transactionLogService = app(TransactionLogService::class);
     }
 
     public function requestVerification($header, $body, $secret)
@@ -65,15 +64,73 @@ class SimproWebhookService extends EntityService
     {
         $companyId = $data['reference']['companyID'];
         $jobId = $data['reference']['jobID'];
-
         $job = $this->getJobRequest($companyId, $jobId);
+        $siteId = $job['Site']['ID'];
+        $site = $this->getSiteRequest($companyId, $siteId);
 
-        //TODO get last
-        $lastLoggedJob = $this->transactionlogService->repository->first([
-            'handler' => 'GetJob',
-            'simpro_webhook.job_id' => $this->entity['job_id'],
-            'simpro_webhook.company_id' => $this->entity['company_id'],
-        ]);
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
+            'GetJob',
+            $this->entity['id'],
+            $this->entity['job_id'],
+            $this->entity['company_id']
+        );
+
+        $beforeLoggedJob = $beforeLogged['response'];
+
+        if ($job['Stage'] != 'Archived' && $job['Stage'] != $beforeLoggedJob['Stage']) {
+            $this->stageChanged($job, $site);
+        }
+
+        if ($job['Tags'] != $beforeLoggedJob['Tags']) {
+            $this->tagsChanged($job, $beforeLoggedJob, $site);
+        }
+
+        return true;
+    }
+
+    protected function stageChanged($job, $site)
+    {
+        $categoryExternalId = $this->getCategoryExternalId($job['Stage']);
+
+        $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => $categoryExternalId,
+            'Comments' => $categoryExternalId
+        ];
+
+        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+
+        return true;
+    }
+
+    protected function tagsChanged($job, $beforeLoggedJob, $site)
+    {
+        $tags = $job['Tags'];
+        $beforeLoggedTagIDs = collect($beforeLoggedJob['Tags'])->map(function ($item) {
+            return $item['ID'];
+        });
+
+        $filteredTags = collect($tags)
+            ->whereNotIn('ID', $beforeLoggedTagIDs)
+            ->whereIn('ID', [54, 55, 56]);
+
+        if ($filteredTags->isNotEmpty()) {
+            $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+
+            $data = [
+                'PrimaryOrderNumber' => $job['OrderNo'],
+                'SubcontractOrderId' => $customField['Value'],
+                'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                'CategoryExternalId' => '03 No access',
+                'Comments' => '03 No access'
+            ];
+
+            $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+        }
 
         return true;
     }
@@ -99,7 +156,9 @@ class SimproWebhookService extends EntityService
 
             $this->patchJobCustomFieldRequest($companyId, $jobId, $job['CustomFields'], $bookSubContractorOrderResponse);
 
-            $bookSubContractorOrderUpdate = $this->serviceConnectService
+            $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
+            $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
+            $this->serviceConnectService
                 ->bookSubcontractorOrderPatchRequest($bookSubContractorOrderResponse);
         } else {
             $this->serviceConnectService->salesOrderPatchRequest($job);
@@ -135,9 +194,7 @@ class SimproWebhookService extends EntityService
 
     protected function patchJobCustomFieldRequest($companyId, $jobId, $jobCustomFields, $bookSubContractorOrderResponse)
     {
-        $customField = collect($jobCustomFields)->first(function ($value) {
-            return $value['CustomField']['Name'] === 'SubcontractOrderID';
-        });
+        $customField = $this->filterSubcontractOrderIDCustomField($jobCustomFields);
 
         $action = 'companies/'.$companyId.'/jobs/'.$jobId.'/customFields/'.$customField['CustomField']['ID'];
         $data = [
@@ -172,7 +229,7 @@ class SimproWebhookService extends EntityService
 
         $decodedContent = $content ? json_decode($content, true) : $content;
 
-        $this->transactionlogService->create([
+        $this->transactionLogService->create([
             'simpro_webhook_id' => $this->entity['id'],
             'status' => $response->getStatusCode(),
             'date' => $response->getHeaderLine('Date'),
@@ -216,5 +273,29 @@ class SimproWebhookService extends EntityService
         $this->token = $data['access_token'];
 
         return $data['access_token'];
+    }
+
+    protected function filterSubcontractOrderIDCustomField($jobCustomFields)
+    {
+        return collect($jobCustomFields)->first(function ($value) {
+            return $value['CustomField']['Name'] === 'SubcontractOrderID';
+        });
+    }
+
+    protected function getCategoryExternalId($stage)
+    {
+        switch (trim($stage)) {
+            case 'Pending':
+                $categoryExternalId = '01 Order acknowledgement';
+                break;
+            case 'Progress':
+                $categoryExternalId = '02 Appointment made';
+                break;
+            case 'Complete':
+                $categoryExternalId = '04 Work completed';
+                break;
+        }
+
+        return $categoryExternalId;
     }
 }

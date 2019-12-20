@@ -2,7 +2,6 @@
 
 namespace App\Repositories;
 
-use Illuminate\Support\Arr;
 use RonasIT\Support\Repositories\BaseRepository;
 use App\Models\TransactionLog;
 
@@ -22,5 +21,20 @@ class TransactionLogRepository extends BaseRepository
             ->searchQuery($filters)
             ->with()
             ->getSearchResults();
+    }
+
+    public function getBeforeLogged($handler, $simproWebhookId, $jobId, $companyId)
+    {
+        return $this
+            ->getQuery()
+            ->where('handler', '=', $handler)
+            ->where('status', '=', 200)
+            ->whereHas('simpro_webhook', function ($query) use ($simproWebhookId, $jobId, $companyId) {
+                $query->where('id', '!=', $simproWebhookId);
+                $query->where('job_id', '=', $jobId);
+                $query->where('company_id', '=', $companyId);
+            })
+            ->orderBy('id', 'desc')
+            ->first()->toArray();
     }
 }

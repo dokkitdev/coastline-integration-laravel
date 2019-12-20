@@ -4,7 +4,7 @@ namespace App\Tests;
 
 use Symfony\Component\HttpFoundation\Response;
 
-class SimproTest extends TestCase
+class SimproWebhookTest extends TestCase
 {
     public function testWebhookIsOk()
     {
@@ -44,7 +44,7 @@ class SimproTest extends TestCase
         $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
     }
 
-    public function testJobCreatedWorkflow1()
+    public function testJobCreated()
     {
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.created',
@@ -54,11 +54,40 @@ class SimproTest extends TestCase
             'action' => 'created',
             'reference' => [
                 'companyID' => 2,
-                'jobID' => 46944
+                'jobID' => 4213//46944//
             ],
             'date_triggered' => '2019-12-18T12:35:47+00:00'
         ], [
-            'X-Response-Signature' => 'b4c5b0e6bed445ec6e701f74467ba1a5df9a7dd0'
+            'X-Response-Signature' => '1cfac460c52dae36a1d6088982b0e178a176f639'//'b4c5b0e6bed445ec6e701f74467ba1a5df9a7dd0'//
+        ]);
+
+        $response->assertStatus(Response::HTTP_OK);
+
+        $this->assertDatabaseHas('simpro_webhooks', [
+            'id' => 2,
+            'action' => 'job.created',
+            'test_id' => null,
+            'company_id' => 2,
+            'job_id' => 4213,
+            'status' => 'completed'
+        ]);
+    }
+
+    public function testJobUpdated()
+    {
+        $response = $this->json('post', '/simpro/webhook', [
+            'ID' => 'job.updated',
+            'build' => 'enterprise-sandbox-uk.simprosuite.com',
+            'description' => 'Job #4213 has been updated.',
+            'name' => 'Job',
+            'action' => 'updated',
+            'reference' => [
+                'companyID' => 2,
+                'jobID' => 4213
+            ],
+            'date_triggered' => '2019-12-19T15:05:32+00:00'
+        ], [
+            'X-Response-Signature' => 'd141e0cad29e7183a664984b0c655d31ee15d60a'
         ]);
 
         $response->assertStatus(Response::HTTP_OK);

@@ -44,7 +44,7 @@ class ServiceConnectService
             ],
             'ContractExternalId' => 'CHL Contractors',
             'TargetDateUtc' => $job['DueDate'],
-            'PriorityExternalId' => $this->getPriorityExternalId($job['ResponseTime']['Name']),//TODO
+            'PriorityExternalId' => $this->getPriorityExternalId($job['ResponseTime']['Name']),
             'OrderStatus' => 4,
             'JobDescription' => $job['Description'],
             'JobCodes' => [
@@ -84,16 +84,8 @@ class ServiceConnectService
         return $this->request('post', 'BookSubcontractorOrder', $data);
     }
 
-    public function bookSubcontractorOrderPatchRequest($bookSubContractorOrderResponse)
+    public function bookSubcontractorOrderPatchRequest($data)
     {
-        $data = [
-            'PrimaryOrderNumber' => $bookSubContractorOrderResponse['PrimaryOrderNumber'],
-            'SubcontractOrderId' => $bookSubContractorOrderResponse['SubcontractOrderId'],
-            'CustomerExternalId' => $bookSubContractorOrderResponse['CustomerExternalId'],
-            'CategoryExternalId' => '01 Order acknowledgement',
-            'Comments' => '01 Order acknowledgement'
-        ];
-
         return $this->request('patch', 'BookSubcontractorOrder', $data);
     }
 
