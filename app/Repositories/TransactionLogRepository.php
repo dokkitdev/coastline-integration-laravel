@@ -35,6 +35,6 @@ class TransactionLogRepository extends BaseRepository
                 $query->where('company_id', '=', $companyId);
             })
             ->orderBy('id', 'desc')
-            ->first()->toArray();
+            ->first();
     }
 }

@@ -53,11 +53,71 @@ class SimproWebhookService extends EntityService
             case 'job.updated':
                 $this->jobUpdated($data);
                 break;
+            case 'job.deleted':
+                $this->jobDeleted($data);
+                break;
+            case 'job.schedule.created':
+                $this->scheduleCreated($data);
+                break;
         }
 
         $this->update($this->entity['id'], [
             'status' => 'completed'
         ]);
+    }
+
+    protected function scheduleCreated($data)
+    {
+        $companyId = $data['reference']['companyID'];
+        $jobId = $data['reference']['jobID'];
+        $job = $this->getJobRequest($companyId, $jobId);
+        $siteId = $job['Site']['ID'];
+        $site = $this->getSiteRequest($companyId, $siteId);
+
+        $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '02 Appointment made',
+            'Comments' => '02 Appointment made'
+        ];
+
+        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+
+        return true;
+    }
+
+    protected function jobDeleted($data)
+    {
+        $companyId = $data['reference']['companyID'];
+
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
+            'GetJob',
+            $this->entity['id'],
+            $this->entity['job_id'],
+            $this->entity['company_id']
+        );
+
+        $beforeLoggedJob = $beforeLogged['response'];
+
+        $siteId = $beforeLoggedJob['Site']['ID'];
+        $site = $this->getSiteRequest($companyId, $siteId);
+
+        $customField = $this->filterSubcontractOrderIDCustomField($beforeLoggedJob['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '06 Cancel Order',
+            'Comments' => '06 Cancel Order'
+        ];
+
+        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+
+        return true;
     }
 
     protected function jobUpdated($data)

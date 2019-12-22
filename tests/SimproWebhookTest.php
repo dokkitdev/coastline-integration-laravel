@@ -64,7 +64,7 @@ class SimproWebhookTest extends TestCase
         $response->assertStatus(Response::HTTP_OK);
 
         $this->assertDatabaseHas('simpro_webhooks', [
-            'id' => 2,
+            'id' => 3,
             'action' => 'job.created',
             'test_id' => null,
             'company_id' => 2,
@@ -88,6 +88,49 @@ class SimproWebhookTest extends TestCase
             'date_triggered' => '2019-12-19T15:05:32+00:00'
         ], [
             'X-Response-Signature' => 'd141e0cad29e7183a664984b0c655d31ee15d60a'
+        ]);
+
+        $response->assertStatus(Response::HTTP_OK);
+    }
+
+    public function testJobDeleted()
+    {
+        $response = $this->json('post', '/simpro/webhook', [
+            'ID' => 'job.deleted',
+            'build' => 'enterprise-sandbox-uk.simprosuite.com',
+            'description' => 'Job #46944 has been deleted.',
+            'name' => 'Job',
+            'action' => 'deleted',
+            'reference' => [
+                'companyID' => 2,
+                'jobID' => 46944
+            ],
+            'date_triggered' => '2019-12-20T15:21:00+00:00'
+        ], [
+            'X-Response-Signature' => '578d726dc875446b1d3c7bc29e33f75f1ee2066d'
+        ]);
+
+        $response->assertStatus(Response::HTTP_OK);
+    }
+
+    public function testScheduleCreated()
+    {
+        $response = $this->json('post', '/simpro/webhook', [
+            'ID' => 'job.schedule.created',
+            'build' => 'enterprise-sandbox-uk.simprosuite.com',
+            'description' => 'Job schedule #530 has been created.',
+            'name' => 'Job schedule',
+            'action' => 'created',
+            'reference' => [
+                'companyID' => 2,
+                'scheduleID' => 530,
+                'jobID' => 4213,
+                'sectionID' => 2362,
+                'costCenterID' => 2634
+            ],
+            'date_triggered' => '2019-12-22T07:58:37+00:00'
+        ], [
+            'X-Response-Signature' => '3c9f82a2df49d28f9b326bf38cac7001a194934a'
         ]);
 
         $response->assertStatus(Response::HTTP_OK);

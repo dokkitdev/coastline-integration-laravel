@@ -1,6 +1,8 @@
 <?php
 namespace App\Services;
 
+use App\Jobs\SendMailJob;
+use App\Mails\AuthorisedOrderMail;
 use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
@@ -18,6 +20,14 @@ class ServiceConnectService
     public function __construct()
     {
         $this->guzzle = app(Client::class);
+    }
+
+    public function webhookHandler($data)
+    {
+        $mail = new AuthorisedOrderMail('eshaft@gmail.com', $data);
+        dispatch(new SendMailJob($mail));
+
+        return true;
     }
 
     public function salesOrderPostRequest($job, $site)
