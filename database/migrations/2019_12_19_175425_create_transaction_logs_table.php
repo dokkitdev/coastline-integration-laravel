@@ -32,8 +32,8 @@ class CreateTransactionLogsTable extends Migration
     {
         Schema::create('transaction_logs', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('simpro_webhook_id');
-            $table->foreign('simpro_webhook_id')->references('id')->on('simpro_webhooks');
+            $table->integer('job_id')->nullable();
+            $table->string('sc_id')->nullable();
             $table->json('request')->nullable();
             $table->json('response')->nullable();
             $table->integer('status');

@@ -21,7 +21,7 @@ class ServiceConnectTest extends TestCase
 
         $this->assertMailEquals(AuthorisedOrderMail::class, [
             [
-                'emails' => 'eshaft@gmail.com',
+                'emails' => env('BLUEFLAME_EMAIL'),
                 'fixture' => 'authorised_order.html'
             ]
         ]);

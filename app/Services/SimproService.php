@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Repositories\SimproWebhookRepository;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
 use GuzzleHttp\Client;
@@ -11,21 +10,20 @@ use function GuzzleHttp\json_decode;
 use Exception;
 
 /**
- * @property SimproWebhookRepository $repository
  * @property Client $guzzle
  * @property ServiceConnectService $serviceConnectService
  * @property TransactionLogService $transactionLogService
  */
-class SimproWebhookService extends EntityService
+class SimproService extends EntityService
 {
     protected $guzzle;
     protected $serviceConnectService;
     protected $transactionLogService;
     protected $entity;
+    protected $token = null;
 
     public function __construct()
     {
-        $this->setRepository(SimproWebhookRepository::class);
         $this->guzzle = app(Client::class);
         $this->serviceConnectService = app(ServiceConnectService::class);
         $this->transactionLogService = app(TransactionLogService::class);
@@ -38,32 +36,28 @@ class SimproWebhookService extends EntityService
 
     public function webhookHandler($data)
     {
-        $this->entity = $this->create([
-            'action' => $data['ID'],
-            'test_id' => Arr::get($data, 'reference.testID'),
-            'company_id' => Arr::get($data, 'reference.companyID'),
+        $this->entity = $this->transactionLogService->create([
             'job_id' => Arr::get($data, 'reference.jobID'),
-            'status' => 'processing'
+            'response' => $data,
+            'status' => 200,
+            'handler' => 'SimproWebhook'
+
         ]);
 
         switch ($data['ID']) {
             case 'job.created':
                 $this->jobCreated($data);
                 break;
-            case 'job.updated':
-                $this->jobUpdated($data);
-                break;
-            case 'job.deleted':
-                $this->jobDeleted($data);
-                break;
-            case 'job.schedule.created':
-                $this->scheduleCreated($data);
-                break;
+//            case 'job.updated':
+//                $this->jobUpdated($data);
+//                break;
+//            case 'job.deleted':
+//                $this->jobDeleted($data);
+//                break;
+//            case 'job.schedule.created':
+//                $this->scheduleCreated($data);
+//                break;
         }
-
-        $this->update($this->entity['id'], [
-            'status' => 'completed'
-        ]);
     }
 
     protected function scheduleCreated($data)
@@ -201,7 +195,7 @@ class SimproWebhookService extends EntityService
         $jobId = $data['reference']['jobID'];
 
         $job = $this->getJobRequest($companyId, $jobId);
-
+$job['OrderNo'] = null;//TODO
         if (empty($job['OrderNo'])) {
             $siteId = $job['Site']['ID'];
 
@@ -234,78 +228,41 @@ class SimproWebhookService extends EntityService
 
     protected function getJobRequest($companyId, $jobId)
     {
-        $action = 'companies/'.$companyId.'/jobs/'.$jobId;
+        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId);
         $query = [
             'display' => 'all'
         ];
 
-        return $this->request('get', $action, 'GetJob', null, $query);
+        return $this->makeRequest('get', 'GetJob', null, null, $url, null, $query);
     }
 
     protected function patchJobRequest($companyId, $jobId, $salesOrder)
     {
-        $action = 'companies/'.$companyId.'/jobs/'.$jobId;
+        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId);
         $data = [
             'OrderNo' => $salesOrder['PrimaryOrderNumber']
         ];
 
-        return $this->request('patch', $action, 'PatchJob', $data);
+        return $this->makeRequest('patch', 'PatchJob', $data, null, $url);
     }
 
     protected function patchJobCustomFieldRequest($companyId, $jobId, $jobCustomFields, $bookSubContractorOrderResponse)
     {
         $customField = $this->filterSubcontractOrderIDCustomField($jobCustomFields);
 
-        $action = 'companies/'.$companyId.'/jobs/'.$jobId.'/customFields/'.$customField['CustomField']['ID'];
+        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId.'/customFields/'.$customField['CustomField']['ID']);
         $data = [
             'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
         ];
 
-        return $this->request('patch', $action, 'PatchJobCustomField', $data);
+        return $this->makeRequest('patch', 'PatchJobCustomField', $data, null, $url);
     }
 
     protected function getSiteRequest($companyId, $siteId)
     {
-        $action = 'companies/'.$companyId.'/sites/'.$siteId;
+        $url = $this->getUrl('companies/'.$companyId.'/sites/'.$siteId);
 
-        return $this->request('get', $action, 'GetSite');
-    }
-
-    protected function request($method, $action, $loggedHandlerName, $data = null, $query = null)
-    {
-        $url = env('SIMPRO_API_URL') . 'api/v1.0/' . $action;
-
-        $response = $this->guzzle->request($method, $url, [
-            RequestOptions::HEADERS => [
-                'Accept' => 'application/json',
-                'Content-Type' => 'application/json',
-                'Authorization' => 'Bearer ' . $this->getToken(),
-            ],
-            RequestOptions::QUERY => $query,
-            RequestOptions::JSON => $data
-        ]);
-
-        $content = $response->getBody()->getContents();
-
-        $decodedContent = $content ? json_decode($content, true) : $content;
-
-        $this->transactionLogService->create([
-            'simpro_webhook_id' => $this->entity['id'],
-            'status' => $response->getStatusCode(),
-            'date' => $response->getHeaderLine('Date'),
-            'request' => $data,
-            'response' => $decodedContent,
-            'handler' => $loggedHandlerName
-        ]);
-
-        return $decodedContent;
-    }
-
-    protected function refreshToken()
-    {
-        $this->token = null;
-
-        $this->getToken();
+        return $this->makeRequest('get', 'GetSite', null, null, $url);
     }
 
     protected function getToken()
@@ -314,25 +271,22 @@ class SimproWebhookService extends EntityService
             return $this->token;
         }
 
-        $url = env('SIMPRO_API_URL') . 'oauth2/token';
+        $url = env('SIMPRO_API_URL') . 'oauth2/token';;
+        $headers = [
+            'Accept' => 'application/json',
+            'Content-Type' => 'application/json'
+        ];
+        $data = [
+            'grant_type' => env('SIMPRO_GRANT_TYPE'),
+            'client_id' => env('SIMPRO_CLIENT_ID'),
+            'client_secret' => env('SIMPRO_CLIENT_SECRET')
+        ];
 
-        $response = $this->guzzle->post($url, [
-            RequestOptions::HEADERS => [
-                'Accept' => 'application/json',
-                'Content-Type' => 'application/json'
-            ],
-            RequestOptions::JSON => [
-                'grant_type' => env('SIMPRO_GRANT_TYPE'),
-                'client_id' => env('SIMPRO_CLIENT_ID'),
-                'client_secret' => env('SIMPRO_CLIENT_SECRET')
-            ]
-        ]);
+        $response = $this->makeRequest('post', 'GetSimproToken', $data, null, $url, $headers);
 
-        $data = json_decode($response->getBody()->getContents(), true);
+        $this->token = $response['access_token'];
 
-        $this->token = $data['access_token'];
-
-        return $data['access_token'];
+        return $response['access_token'];
     }
 
     protected function filterSubcontractOrderIDCustomField($jobCustomFields)
@@ -357,5 +311,66 @@ class SimproWebhookService extends EntityService
         }
 
         return $categoryExternalId;
+    }
+
+    protected function makeRequest($method, $handler, $json = null, $formParams = null, $url = null, $headers = null, $query = null)
+    {
+        $url = $url === null ? $this->getUrl($handler) : $url;
+        $headers = $headers === null ? $this->getHeaders() : $headers;
+
+        $response = $this->request($method, $url, $headers, $json, $formParams, $query);
+
+        //TODO exception
+
+        $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
+
+//        file_put_contents($handler . '_response_success.json', json_encode([
+//            'status' => $response['status'],
+//            'date' => $response['date'],
+//            'response' => $response['content'],
+//        ]));
+
+        $this->transactionLogService->create([
+            'status' => $response['status'],
+            'date' => $response['date'],
+            'request' => $json || $formParams,
+            'response' => $decodedContent,
+            'handler' => $handler,
+            'job_id' => Arr::get($this->entity, 'job_id'),
+            'sc_id' => null//TODO
+        ]);
+
+        return $decodedContent;
+    }
+
+    protected function request($method, $url, $headers, $json = null, $formParams = null, $query = null)
+    {
+        $response = $this->guzzle->request($method, $url, [
+            RequestOptions::HTTP_ERRORS => false,
+            RequestOptions::HEADERS => $headers,
+            RequestOptions::QUERY => $query,
+            RequestOptions::JSON => $json,
+            RequestOptions::FORM_PARAMS => $formParams
+        ]);
+
+        return [
+            'status' => $response->getStatusCode(),
+            'date' => $response->getHeaderLine('Date'),
+            'content' => $response->getBody()->getContents()
+        ];
+    }
+
+    protected function getUrl($action)
+    {
+        return env('SIMPRO_API_URL') . 'api/v1.0/' . $action;
+    }
+
+    protected function getHeaders()
+    {
+        return [
+            'Accept' => 'application/json',
+            'Content-Type' => 'application/json',
+            'Authorization' => 'Bearer ' . $this->getToken(),
+        ];
     }
 }

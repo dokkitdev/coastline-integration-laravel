@@ -1,0 +1,23 @@
+{
+    "id": 4,
+    "job_id": 46944,
+    "sc_id": null,
+    "request": null,
+    "response": {
+        "ID": "job.deleted",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #46944 has been deleted.",
+        "name": "Job",
+        "action": "deleted",
+        "reference": {
+            "companyID": 2,
+            "jobID": 46944
+        },
+        "date_triggered": "2019-12-20T15:21:00+00:00"
+    },
+    "status": 200,
+    "date": null,
+    "handler": "SimproWebhook",
+    "created_at": "2018-11-11 11:11:11",
+    "updated_at": "2018-11-11 11:11:11"
+}

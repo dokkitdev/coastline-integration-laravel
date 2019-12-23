@@ -1,5 +1,5 @@
-OrderNo: {{ $OrderNo }},
-UPRNCustomField: {{ $UPRNCustomField }},
-DueDate: {{ $DueDate }},
-ResponseTime: {{ $ResponseTime }},
+OrderNo: {{ $OrderNo }},<br />
+UPRNCustomField: {{ $UPRNCustomField }},<br />
+DueDate: {{ $DueDate }},<br />
+ResponseTime: {{ $ResponseTime }},<br />
 Description: {{ $JobDescription }}

@@ -10,7 +10,8 @@ class TransactionLog extends Model
     use ModelTrait;
 
     protected $fillable = [
-        'simpro_webhook_id',
+        'sc_id',
+        'job_id',
         'request',
         'response',
         'status',
@@ -24,9 +25,4 @@ class TransactionLog extends Model
         'request' => 'array',
         'response' => 'array',
     ];
-
-    public function simpro_webhook()
-    {
-        return $this->belongsTo(SimproWebhook::class);
-    }
 }

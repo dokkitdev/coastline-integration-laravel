@@ -1,0 +1,26 @@
+{
+    "id": 4,
+    "job_id": 4213,
+    "sc_id": null,
+    "request": null,
+    "response": {
+        "ID": "job.schedule.created",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job schedule #530 has been created.",
+        "name": "Job schedule",
+        "action": "created",
+        "reference": {
+            "companyID": 2,
+            "jobID": 4213,
+            "scheduleID": 530,
+            "sectionID": 2362,
+            "costCenterID": 2634
+        },
+        "date_triggered": "2019-12-22T07:58:37+00:00"
+    },
+    "status": 200,
+    "date": null,
+    "handler": "SimproWebhook",
+    "created_at": "2018-11-11 11:11:11",
+    "updated_at": "2018-11-11 11:11:11"
+}

@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\SimproWebhookController;
+use App\Http\Controllers\SimproController;
 use App\Http\Controllers\ServiceConnectController;
 use App\Http\Controllers\StatusController;
 use App\Http\Controllers\UserController;
@@ -48,6 +48,6 @@ Route::group(['middleware' => 'guest'], function () {
 
     Route::get('/status', ['uses' => StatusController::class . '@status']);
 
-    Route::post('/simpro/webhook', ['uses' => SimproWebhookController::class . '@webhook']);
+    Route::post('/simpro/webhook', ['uses' => SimproController::class . '@webhook']);
     Route::post('/service-connect/webhook', ['uses' => ServiceConnectController::class . '@webhook']);
 });
