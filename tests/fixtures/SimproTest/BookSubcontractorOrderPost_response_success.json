@@ -1,1 +1,1 @@
-{"status":200,"date":"Mon, 23 Dec 2019 16:15:58 GMT","response":{"PrimaryOrderNumber":"CHX46446","SupplierExternalId":"S0452","SupplierName":"Blue Flame - CHL","SubcontractOrderId":6545,"CustomerExternalId":"PARCENY019"}}
+{"status":200,"date":"Mon, 23 Dec 2019 16:15:58 GMT","content":"{\"PrimaryOrderNumber\":\"CHX46446\",\"SupplierExternalId\":\"S0452\",\"SupplierName\":\"Blue Flame - CHL\",\"SubcontractOrderId\":6545,\"CustomerExternalId\":\"PARCENY019\"}"}

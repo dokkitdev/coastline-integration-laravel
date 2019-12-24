@@ -7,7 +7,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ServiceConnectTest extends TestCase
 {
-    public function testJobCreated()
+    public function testAuthorizedOrderWebhook()
     {
         $response = $this->json('post', '/service-connect/webhook', [
             'OrderNo' => 'CHL 2020',

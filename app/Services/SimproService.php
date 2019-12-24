@@ -2,12 +2,13 @@
 
 namespace App\Services;
 
+use App\Exceptions\BadResponseException;
+use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
 use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
 use function GuzzleHttp\json_decode;
-use Exception;
 
 /**
  * @property Client $guzzle
@@ -41,22 +42,21 @@ class SimproService extends EntityService
             'response' => $data,
             'status' => 200,
             'handler' => 'SimproWebhook'
-
         ]);
 
         switch ($data['ID']) {
             case 'job.created':
                 $this->jobCreated($data);
                 break;
-//            case 'job.updated':
-//                $this->jobUpdated($data);
-//                break;
-//            case 'job.deleted':
-//                $this->jobDeleted($data);
-//                break;
-//            case 'job.schedule.created':
-//                $this->scheduleCreated($data);
-//                break;
+            case 'job.updated':
+                $this->jobUpdated($data);
+                break;
+            case 'job.deleted':
+                $this->jobDeleted($data);
+                break;
+            case 'job.schedule.created':
+                $this->scheduleCreated($data);
+                break;
         }
     }
 
@@ -68,7 +68,7 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->getSiteRequest($companyId, $siteId);
 
-        $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -85,21 +85,23 @@ class SimproService extends EntityService
 
     protected function jobDeleted($data)
     {
-        $companyId = $data['reference']['companyID'];
-
         $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
             'GetJob',
             $this->entity['id'],
-            $this->entity['job_id'],
-            $this->entity['company_id']
+            $this->entity['job_id']
         );
+
+        if (!$beforeLogged) {
+            throw new BeforeLoggedJobDoesntExistException();
+        }
 
         $beforeLoggedJob = $beforeLogged['response'];
 
         $siteId = $beforeLoggedJob['Site']['ID'];
+        $companyId = $data['reference']['companyID'];
         $site = $this->getSiteRequest($companyId, $siteId);
 
-        $customField = $this->filterSubcontractOrderIDCustomField($beforeLoggedJob['CustomFields']);
+        $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
         $data = [
             'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
@@ -116,20 +118,23 @@ class SimproService extends EntityService
 
     protected function jobUpdated($data)
     {
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
+            'GetJob',
+            $this->entity['id'],
+            $this->entity['job_id']
+        );
+
+        if (!$beforeLogged) {
+            throw new BeforeLoggedJobDoesntExistException();
+        }
+
+        $beforeLoggedJob = $beforeLogged['response'];
+
         $companyId = $data['reference']['companyID'];
         $jobId = $data['reference']['jobID'];
         $job = $this->getJobRequest($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->getSiteRequest($companyId, $siteId);
-
-        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
-            'GetJob',
-            $this->entity['id'],
-            $this->entity['job_id'],
-            $this->entity['company_id']
-        );
-
-        $beforeLoggedJob = $beforeLogged['response'];
 
         if ($job['Stage'] != 'Archived' && $job['Stage'] != $beforeLoggedJob['Stage']) {
             $this->stageChanged($job, $site);
@@ -146,7 +151,7 @@ class SimproService extends EntityService
     {
         $categoryExternalId = $this->getCategoryExternalId($job['Stage']);
 
-        $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -173,7 +178,7 @@ class SimproService extends EntityService
             ->whereIn('ID', [54, 55, 56]);
 
         if ($filteredTags->isNotEmpty()) {
-            $customField = $this->filterSubcontractOrderIDCustomField($job['CustomFields']);
+            $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
             $data = [
                 'PrimaryOrderNumber' => $job['OrderNo'],
@@ -195,7 +200,7 @@ class SimproService extends EntityService
         $jobId = $data['reference']['jobID'];
 
         $job = $this->getJobRequest($companyId, $jobId);
-$job['OrderNo'] = null;//TODO
+
         if (empty($job['OrderNo'])) {
             $siteId = $job['Site']['ID'];
 
@@ -248,7 +253,7 @@ $job['OrderNo'] = null;//TODO
 
     protected function patchJobCustomFieldRequest($companyId, $jobId, $jobCustomFields, $bookSubContractorOrderResponse)
     {
-        $customField = $this->filterSubcontractOrderIDCustomField($jobCustomFields);
+        $customField = $this->filterSubcontractOrderIdCustomField($jobCustomFields);
 
         $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId.'/customFields/'.$customField['CustomField']['ID']);
         $data = [
@@ -289,7 +294,7 @@ $job['OrderNo'] = null;//TODO
         return $response['access_token'];
     }
 
-    protected function filterSubcontractOrderIDCustomField($jobCustomFields)
+    protected function filterSubcontractOrderIdCustomField($jobCustomFields)
     {
         return collect($jobCustomFields)->first(function ($value) {
             return $value['CustomField']['Name'] === 'SubcontractOrderID';
@@ -320,15 +325,7 @@ $job['OrderNo'] = null;//TODO
 
         $response = $this->request($method, $url, $headers, $json, $formParams, $query);
 
-        //TODO exception
-
         $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
-
-//        file_put_contents($handler . '_response_success.json', json_encode([
-//            'status' => $response['status'],
-//            'date' => $response['date'],
-//            'response' => $response['content'],
-//        ]));
 
         $this->transactionLogService->create([
             'status' => $response['status'],
@@ -337,8 +334,12 @@ $job['OrderNo'] = null;//TODO
             'response' => $decodedContent,
             'handler' => $handler,
             'job_id' => Arr::get($this->entity, 'job_id'),
-            'sc_id' => null//TODO
+            'sc_id' => null
         ]);
+
+        if (!in_array($response['status'], [200, 201, 204])) {
+            throw new BadResponseException('reasone', $response['status']);
+        }
 
         return $decodedContent;
     }

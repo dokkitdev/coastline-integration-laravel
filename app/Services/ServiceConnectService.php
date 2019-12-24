@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Exceptions\BadResponseException;
 use App\Jobs\SendMailJob;
 use App\Mails\AuthorisedOrderMail;
 use GuzzleHttp\Client;
@@ -163,15 +164,7 @@ class ServiceConnectService
 
         $response = $this->request($method, $url, $headers, $json, $formParams, $query);
 
-        //TODO exception
-
         $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
-
-//        file_put_contents($handler . '_response_success.json', json_encode([
-//            'status' => $response['status'],
-//            'date' => $response['date'],
-//            'response' => $decodedContent,
-//        ]));
 
         $this->transactionLogService->create([
             'status' => $response['status'],
@@ -179,8 +172,12 @@ class ServiceConnectService
             'request' => $json || $formParams,
             'response' => $decodedContent,
             'handler' => $handler,
-            'sc_id' => null//TODO
+            'sc_id' => null
         ]);
+
+        if (!in_array($response['status'], [200, 201, 204])) {
+            throw new BadResponseException('reasone', $response['status']);
+        }
 
         return $decodedContent;
     }

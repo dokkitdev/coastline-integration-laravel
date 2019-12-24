@@ -23,17 +23,14 @@ class TransactionLogRepository extends BaseRepository
             ->getSearchResults();
     }
 
-    public function getBeforeLogged($handler, $simproWebhookId, $jobId, $companyId)
+    public function getBeforeLogged($handler, $exceptionId, $jobId)
     {
         return $this
             ->getQuery()
             ->where('handler', '=', $handler)
             ->where('status', '=', 200)
-            ->whereHas('simpro_webhook', function ($query) use ($simproWebhookId, $jobId, $companyId) {
-                $query->where('id', '!=', $simproWebhookId);
-                $query->where('job_id', '=', $jobId);
-                $query->where('company_id', '=', $companyId);
-            })
+            ->where('id', '<', $exceptionId)
+            ->where('job_id', '=', $jobId)
             ->orderBy('id', 'desc')
             ->first();
     }

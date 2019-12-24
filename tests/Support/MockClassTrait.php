@@ -54,7 +54,7 @@ trait MockClassTrait
 
     protected function getMethodResult($chainResult)
     {
-        $fixtureData = (is_string($chainResult)) ? $this->getJsonFixture($chainResult, false) : $chainResult;
+        $fixtureData = (is_string($chainResult)) ? $this->getJsonFixture($chainResult, true) : $chainResult;
 
         return ($fixtureData === '') ? $chainResult : $fixtureData;
     }
