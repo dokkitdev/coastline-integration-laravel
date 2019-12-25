@@ -4,6 +4,7 @@ namespace App\Repositories;
 
 use RonasIT\Support\Repositories\BaseRepository;
 use App\Models\TransactionLog;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @property TransactionLog $model
@@ -27,10 +28,10 @@ class TransactionLogRepository extends BaseRepository
     {
         return $this
             ->getQuery()
-            ->where('handler', '=', $handler)
-            ->where('status', '=', 200)
+            ->where('handler', $handler)
+            ->where('status', Response::HTTP_OK)
             ->where('id', '<', $exceptionId)
-            ->where('job_id', '=', $jobId)
+            ->where('job_id', $jobId)
             ->orderBy('id', 'desc')
             ->first();
     }

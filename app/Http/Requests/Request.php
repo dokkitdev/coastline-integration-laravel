@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Role;
 use Illuminate\Foundation\Http\FormRequest;
 use RonasIT\Support\AutoDoc\Traits\AutoDocRequestTrait;
 
@@ -12,6 +13,11 @@ class Request extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function isAdmin()
+    {
+        return $this->user()->role_id == Role::ADMIN;
     }
 
     public function onlyValidated($keys = null, $default = null)

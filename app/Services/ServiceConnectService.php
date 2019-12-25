@@ -3,38 +3,40 @@ namespace App\Services;
 
 use App\Exceptions\BadResponseException;
 use App\Jobs\SendMailJob;
-use App\Mails\AuthorisedOrderMail;
-use GuzzleHttp\Client;
+use App\Mails\AuthorizedOrderMail;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
+use RonasIT\Support\Services\HttpRequestService;
+use Symfony\Component\HttpFoundation\Response;
 use function GuzzleHttp\json_decode;
 
 /**
- * @property Client $guzzle
  * @property TransactionLogService $transactionLogService
+ * @property HttpRequestService $httpRequestService
  */
 class ServiceConnectService
 {
-    protected $guzzle;
     protected $token = null;
     protected $transactionLogService;
+    protected $httpRequestService;
 
     public function __construct()
     {
-        $this->guzzle = app(Client::class);
         $this->transactionLogService = app(TransactionLogService::class);
+        $this->httpRequestService = app(HttpRequestService::class);
+        $this->httpRequestService->set(RequestOptions::HTTP_ERRORS, false);
     }
 
     public function webhookHandler($data)
     {
         $this->transactionLogService->create([
-            'status' => 200,
+            'status' => Response::HTTP_OK,
             'handler' => 'ServiceConnectWebhook',
             'sc_id' => $data['OrderNo'],
             'response' => $data
         ]);
 
-        $mail = new AuthorisedOrderMail(env('BLUEFLAME_EMAIL'), $data);
+        $mail = new AuthorizedOrderMail(env('BLUEFLAME_EMAIL'), $data);
         dispatch(new SendMailJob($mail));
 
         return true;
@@ -103,14 +105,14 @@ class ServiceConnectService
 
         $url = $this->getUrl('BookSubcontractorOrder');
 
-        return $this->makeRequest('post', 'BookSubcontractorOrderPost', $data, null, $url);
+        return $this->makeRequest('post', 'BookSubcontractorOrderPost', $data, $url);
     }
 
     public function bookSubcontractorOrderPatchRequest($data)
     {
         $url = $this->getUrl('BookSubcontractorOrder');
 
-        return $this->makeRequest('patch', 'BookSubcontractorOrderPatch', $data, null, $url);
+        return $this->makeRequest('patch', 'BookSubcontractorOrderPatch', $data, $url);
     }
 
     protected function getToken()
@@ -129,7 +131,7 @@ class ServiceConnectService
             'password' => env('SERVICE_CONNECT_PASSWORD')
         ];
 
-        $response = $this->makeRequest('post', 'GetServiceConnectToken', null, $data, $url, $headers);
+        $response = $this->makeRequest('post', 'GetServiceConnectToken', $data, $url, $headers);
 
         $this->token = $response['access_token'];
 
@@ -157,19 +159,19 @@ class ServiceConnectService
         return $priorityExternalId;
     }
 
-    protected function makeRequest($method, $handler, $json = null, $formParams = null, $url = null, $headers = null, $query = null)
+    protected function makeRequest($method, $handler, $data = null, $url = null, $headers = null)
     {
         $url = $url === null ? $this->getUrl($handler) : $url;
         $headers = $headers === null ? $this->getHeaders() : $headers;
 
-        $response = $this->request($method, $url, $headers, $json, $formParams, $query);
+        $response = $this->request($method, $url, $headers, $data);
 
         $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
 
         $this->transactionLogService->create([
             'status' => $response['status'],
             'date' => $response['date'],
-            'request' => $json || $formParams,
+            'request' => $data,
             'response' => $decodedContent,
             'handler' => $handler,
             'sc_id' => null
@@ -182,15 +184,19 @@ class ServiceConnectService
         return $decodedContent;
     }
 
-    protected function request($method, $url, $headers, $json = null, $formParams = null, $query = null)
+    protected function request($method, $url, $headers, $data = null)
     {
-        $response = $this->guzzle->request($method, $url, [
-            RequestOptions::HTTP_ERRORS => false,
-            RequestOptions::HEADERS => $headers,
-            RequestOptions::QUERY => $query,
-            RequestOptions::JSON => $json,
-            RequestOptions::FORM_PARAMS => $formParams
-        ]);
+        switch ($method) {
+            case 'get' :
+                $response = $this->httpRequestService->sendGet($url, $data, $headers);
+                break;
+            case 'post' :
+                $response = $this->httpRequestService->sendPost($url, $data, $headers);
+                break;
+            case 'patch' :
+                $response = $this->httpRequestService->sendPatch($url, $data, $headers);
+                break;
+        }
 
         return [
             'status' => $response->getStatusCode(),
@@ -201,7 +207,7 @@ class ServiceConnectService
 
     protected function getUrl($action)
     {
-        return env('SERVICE_CONNECT_API_URL') . 'API/' . $action;
+        return env('SERVICE_CONNECT_API_URL') . "API/{$action}";
     }
 
     protected function getHeaders()

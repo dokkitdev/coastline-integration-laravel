@@ -2,7 +2,7 @@
 
 namespace App\Mails;
 
-class AuthorisedOrderMail extends BaseMail
+class AuthorizedOrderMail extends BaseMail
 {
     public function __construct($to, array $data)
     {

@@ -2,7 +2,7 @@
 
 namespace App\Tests;
 
-use App\Mails\AuthorisedOrderMail;
+use App\Mails\AuthorizedOrderMail;
 use Symfony\Component\HttpFoundation\Response;
 
 class ServiceConnectTest extends TestCase
@@ -17,9 +17,9 @@ class ServiceConnectTest extends TestCase
             'JobDescription' => 'Refurbish external...'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $this->assertMailEquals(AuthorisedOrderMail::class, [
+        $this->assertMailEquals(AuthorizedOrderMail::class, [
             [
                 'emails' => env('BLUEFLAME_EMAIL'),
                 'fixture' => 'authorised_order.html'

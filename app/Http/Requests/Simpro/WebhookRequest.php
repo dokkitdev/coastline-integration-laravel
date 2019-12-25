@@ -4,7 +4,7 @@ namespace App\Http\Requests\Simpro;
 
 use App\Http\Requests\Request;
 use App\Services\SimproService;
-use Symfony\Component\HttpKernel\Exception\UnprocessableEntityHttpException;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class WebhookRequest extends Request
 {
@@ -36,10 +36,8 @@ class WebhookRequest extends Request
         $body = $this->getContent();
         $header = $this->header('X-Response-Signature');
 
-        //echo hash_hmac('sha1', $body, $secret); exit;
-
         if (!$simproService->requestVerification($header, $body, $secret)) {
-            throw new UnprocessableEntityHttpException('Hashes do not match');
+            throw new BadRequestHttpException('Hashes do not match');
         }
     }
 }

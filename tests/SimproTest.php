@@ -3,14 +3,12 @@
 namespace App\Tests;
 
 use App\Models\TransactionLog;
-use App\Services\ServiceConnectService;
-use App\Services\SimproService;
-use App\Tests\Support\MockClassTrait;
+use App\Tests\Support\SimproTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 class SimproTest extends TestCase
 {
-    use MockClassTrait;
+    use SimproTestTrait;
 
     public function testWebhookSuccess()
     {
@@ -28,7 +26,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => 'f728460348453437dd9b70a16567a45ba15fe141'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -51,52 +49,12 @@ class SimproTest extends TestCase
             'X-Response-Signature' => ''
         ]);
 
-        $response->assertStatus(Response::HTTP_UNPROCESSABLE_ENTITY);
+        $response->assertStatus(Response::HTTP_BAD_REQUEST);
     }
 
     public function testJobCreatedSuccessWorkflow1()
     {
-        $this->mockClass(ServiceConnectService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetServiceConnectToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'SalesOrderPost_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPost_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPatch_response_success.json'
-            ],
-        ]);
-
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetJob_response_success_Workflow1.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetSite_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'PatchJob_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'PatchJobCustomField_response_success.json'
-            ],
-        ]);
+        $this->mockJobCreatedSuccessWorkflow1Requests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.created',
@@ -113,7 +71,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => '28770c3cc7ffaf1adda20d8aa650c0e6738fcceb'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -122,35 +80,7 @@ class SimproTest extends TestCase
 
     public function testJobCreatedSuccessWorkflow2()
     {
-        $this->mockClass(ServiceConnectService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetServiceConnectToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'SalesOrderPatch_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPost_response_success.json'
-            ],
-        ]);
-
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetJob_response_success_Workflow2.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'PatchJobCustomField_response_success.json'
-            ],
-        ]);
+        $this->mockJobCreatedSuccessWorkflow2Requests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.created',
@@ -167,7 +97,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => '28770c3cc7ffaf1adda20d8aa650c0e6738fcceb'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -176,35 +106,7 @@ class SimproTest extends TestCase
 
     public function testJobUpdatedSuccess()
     {
-        $this->mockClass(ServiceConnectService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetServiceConnectToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPatch_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPatch_response_success.json'
-            ],
-        ]);
-
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetJob_response_success_Workflow2.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetSite_response_success.json'
-            ]
-        ]);
+        $this->mockJobUpdatedSuccessRequests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.updated',
@@ -221,7 +123,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => 'd141e0cad29e7183a664984b0c655d31ee15d60a'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -254,27 +156,7 @@ class SimproTest extends TestCase
 
     public function testJobDeletedSuccess()
     {
-        $this->mockClass(ServiceConnectService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetServiceConnectToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPatch_response_success.json'
-            ]
-        ]);
-
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetSite_response_success.json'
-            ]
-        ]);
+        $this->mockJobDeletedSuccessRequests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.deleted',
@@ -291,7 +173,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => '578d726dc875446b1d3c7bc29e33f75f1ee2066d'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -324,31 +206,7 @@ class SimproTest extends TestCase
 
     public function testScheduleCreatedSuccess()
     {
-        $this->mockClass(ServiceConnectService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetServiceConnectToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'BookSubcontractorOrderPatch_response_success.json'
-            ]
-        ]);
-
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetJob_response_success_Workflow2.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetSite_response_success.json'
-            ]
-        ]);
+        $this->mockScheduleCreatedSuccessrequests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.schedule.created',
@@ -368,7 +226,7 @@ class SimproTest extends TestCase
             'X-Response-Signature' => '3c9f82a2df49d28f9b326bf38cac7001a194934a'
         ]);
 
-        $response->assertStatus(Response::HTTP_OK);
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
 
@@ -377,16 +235,7 @@ class SimproTest extends TestCase
 
     public function testScheduleCreatedException()
     {
-        $this->mockClass(SimproService::class, [
-            [
-                'method' => 'request',
-                'result' => 'GetSimproToken_response_success.json'
-            ],
-            [
-                'method' => 'request',
-                'result' => 'GetJob_response_error.json'
-            ]
-        ]);
+        $this->mockScheduleCreatedExceptionRequests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.schedule.created',

@@ -27,10 +27,9 @@ class UserTest extends TestCase
 
         $response->assertStatus(Response::HTTP_OK);
 
-        $expect = Arr::except($data, ['id', 'password', 'updated_at', 'created_at']);
-        $actual = Arr::except($response->json(), ['id', 'updated_at', 'created_at']);
+        $expect = Arr::except($data, ['password']);
 
-        $this->assertEquals($expect, $actual);
+        $this->assertEquals($expect, $response->json());
 
         $this->assertDatabaseHas('users', $expect);
     }
@@ -211,8 +210,8 @@ class UserTest extends TestCase
             ],
             [
                 'filter' => [
-                    'page' => 1,
-                    'per_page' => 2,
+                    'page' => 2,
+                    'per_page' => 1,
                 ],
                 'result' => 'search_by_page_per_page_user.json'
             ],

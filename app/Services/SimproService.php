@@ -6,28 +6,33 @@ use App\Exceptions\BadResponseException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
-use GuzzleHttp\Client;
 use GuzzleHttp\RequestOptions;
+use RonasIT\Support\Services\HttpRequestService;
 use function GuzzleHttp\json_decode;
 
 /**
- * @property Client $guzzle
  * @property ServiceConnectService $serviceConnectService
  * @property TransactionLogService $transactionLogService
+ * @property HttpRequestService $httpRequestService
  */
 class SimproService extends EntityService
 {
-    protected $guzzle;
+    const TAG_NO_ACCESS_1 = 54;
+    const TAG_NO_ACCESS_2 = 55;
+    const TAG_NO_ACCESS_3 = 56;
+
     protected $serviceConnectService;
     protected $transactionLogService;
+    protected $httpRequestService;
     protected $entity;
     protected $token = null;
 
     public function __construct()
     {
-        $this->guzzle = app(Client::class);
         $this->serviceConnectService = app(ServiceConnectService::class);
         $this->transactionLogService = app(TransactionLogService::class);
+        $this->httpRequestService = app(HttpRequestService::class);
+        $this->httpRequestService->set(RequestOptions::HTTP_ERRORS, false);
     }
 
     public function requestVerification($header, $body, $secret)
@@ -169,13 +174,11 @@ class SimproService extends EntityService
     protected function tagsChanged($job, $beforeLoggedJob, $site)
     {
         $tags = $job['Tags'];
-        $beforeLoggedTagIDs = collect($beforeLoggedJob['Tags'])->map(function ($item) {
-            return $item['ID'];
-        });
+        $beforeLoggedTagIDs = Arr::pluck($beforeLoggedJob['Tags'], 'ID');
 
         $filteredTags = collect($tags)
             ->whereNotIn('ID', $beforeLoggedTagIDs)
-            ->whereIn('ID', [54, 55, 56]);
+            ->whereIn('ID', [self::TAG_NO_ACCESS_1, self::TAG_NO_ACCESS_2, self::TAG_NO_ACCESS_3]);
 
         if ($filteredTags->isNotEmpty()) {
             $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
@@ -233,41 +236,41 @@ class SimproService extends EntityService
 
     protected function getJobRequest($companyId, $jobId)
     {
-        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId);
+        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
         $query = [
             'display' => 'all'
         ];
 
-        return $this->makeRequest('get', 'GetJob', null, null, $url, null, $query);
+        return $this->makeRequest('get', 'GetJob', $query, $url);
     }
 
     protected function patchJobRequest($companyId, $jobId, $salesOrder)
     {
-        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId);
+        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
         $data = [
             'OrderNo' => $salesOrder['PrimaryOrderNumber']
         ];
 
-        return $this->makeRequest('patch', 'PatchJob', $data, null, $url);
+        return $this->makeRequest('patch', 'PatchJob', $data, $url);
     }
 
     protected function patchJobCustomFieldRequest($companyId, $jobId, $jobCustomFields, $bookSubContractorOrderResponse)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($jobCustomFields);
 
-        $url = $this->getUrl('companies/'.$companyId.'/jobs/'.$jobId.'/customFields/'.$customField['CustomField']['ID']);
+        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customField['CustomField']['ID']}");
         $data = [
             'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
         ];
 
-        return $this->makeRequest('patch', 'PatchJobCustomField', $data, null, $url);
+        return $this->makeRequest('patch', 'PatchJobCustomField', $data, $url);
     }
 
     protected function getSiteRequest($companyId, $siteId)
     {
-        $url = $this->getUrl('companies/'.$companyId.'/sites/'.$siteId);
+        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}");
 
-        return $this->makeRequest('get', 'GetSite', null, null, $url);
+        return $this->makeRequest('get', 'GetSite', null, $url);
     }
 
     protected function getToken()
@@ -287,7 +290,7 @@ class SimproService extends EntityService
             'client_secret' => env('SIMPRO_CLIENT_SECRET')
         ];
 
-        $response = $this->makeRequest('post', 'GetSimproToken', $data, null, $url, $headers);
+        $response = $this->makeRequest('post', 'GetSimproToken', $data, $url, $headers);
 
         $this->token = $response['access_token'];
 
@@ -318,19 +321,19 @@ class SimproService extends EntityService
         return $categoryExternalId;
     }
 
-    protected function makeRequest($method, $handler, $json = null, $formParams = null, $url = null, $headers = null, $query = null)
+    protected function makeRequest($method, $handler, $data = null, $url = null, $headers = null)
     {
         $url = $url === null ? $this->getUrl($handler) : $url;
         $headers = $headers === null ? $this->getHeaders() : $headers;
 
-        $response = $this->request($method, $url, $headers, $json, $formParams, $query);
+        $response = $this->request($method, $url, $headers, $data);
 
         $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
 
         $this->transactionLogService->create([
             'status' => $response['status'],
             'date' => $response['date'],
-            'request' => $json || $formParams,
+            'request' => $data,
             'response' => $decodedContent,
             'handler' => $handler,
             'job_id' => Arr::get($this->entity, 'job_id'),
@@ -344,15 +347,19 @@ class SimproService extends EntityService
         return $decodedContent;
     }
 
-    protected function request($method, $url, $headers, $json = null, $formParams = null, $query = null)
+    protected function request($method, $url, $headers, $data = null)
     {
-        $response = $this->guzzle->request($method, $url, [
-            RequestOptions::HTTP_ERRORS => false,
-            RequestOptions::HEADERS => $headers,
-            RequestOptions::QUERY => $query,
-            RequestOptions::JSON => $json,
-            RequestOptions::FORM_PARAMS => $formParams
-        ]);
+        switch ($method) {
+            case 'get' :
+                $response = $this->httpRequestService->sendGet($url, $data, $headers);
+                break;
+            case 'post' :
+                $response = $this->httpRequestService->sendPost($url, $data, $headers);
+                break;
+            case 'patch' :
+                $response = $this->httpRequestService->sendPatch($url, $data, $headers);
+                break;
+        }
 
         return [
             'status' => $response->getStatusCode(),
@@ -363,7 +370,7 @@ class SimproService extends EntityService
 
     protected function getUrl($action)
     {
-        return env('SIMPRO_API_URL') . 'api/v1.0/' . $action;
+        return env('SIMPRO_API_URL') . "api/v1.0/{$action}";
     }
 
     protected function getHeaders()

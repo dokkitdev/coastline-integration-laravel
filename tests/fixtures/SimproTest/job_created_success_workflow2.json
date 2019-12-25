@@ -26,7 +26,11 @@
         "id": 5,
         "job_id": 4213,
         "sc_id": null,
-        "request": true,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "3f9f54e78b4adea956c14f6582b5cd",
+            "client_secret": "e6acde1064"
+        },
         "response": {
             "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",
             "expires_in": 3600,
@@ -43,7 +47,9 @@
         "id": 6,
         "job_id": 4213,
         "sc_id": null,
-        "request": false,
+        "request": {
+            "display": "all"
+        },
         "response": {
             "ID": 4213,
             "Type": "Project",
@@ -1299,7 +1305,11 @@
         "id": 7,
         "job_id": null,
         "sc_id": null,
-        "request": true,
+        "request": {
+            "grant_type": "password",
+            "username": "coastline-qa@clouddialogs.com",
+            "password": "b707hy&IZoc$^hO2xDBv"
+        },
         "response": {
             "access_token": "3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1",
             "token_type": "bearer",
@@ -1318,7 +1328,11 @@
         "id": 8,
         "job_id": null,
         "sc_id": null,
-        "request": true,
+        "request": {
+            "PrimaryOrderNumber": "CHX46445",
+            "ContractExternalId": "CHL Contractors",
+            "SecondaryOrderNumber": 4213
+        },
         "response": [],
         "status": 200,
         "date": "Tue, 24 Dec 2019 10:06:13 GMT",
@@ -1330,7 +1344,10 @@
         "id": 9,
         "job_id": null,
         "sc_id": null,
-        "request": true,
+        "request": {
+            "PrimaryOrderNumber": "CHX46445",
+            "SupplierExternalId": "S0452"
+        },
         "response": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452",
@@ -1348,7 +1365,9 @@
         "id": 10,
         "job_id": 4213,
         "sc_id": null,
-        "request": true,
+        "request": {
+            "Value": "6545"
+        },
         "response": "",
         "status": 204,
         "date": "Mon, 23 Dec 2019 16:15:57 GMT",

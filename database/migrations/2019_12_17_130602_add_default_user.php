@@ -14,7 +14,7 @@ class AddDefaultUser extends Migration
             User::create([
                 'name'     => 'admin',
                 'email'    => 'admin@example.com',
-                'password' => bcrypt('1234'),
+                'password' => bcrypt('#$!1237ioJ'),
                 'role_id'  => '1'
             ]);
         }

@@ -12,7 +12,7 @@ class SearchMediaRequest extends Request
             'page' => 'integer',
             'per_page' => 'integer',
             'all' => 'integer',
-            'query' => 'string',
+            'query' => 'nullable|string',
             'order_by' => 'string',
             'desc' => 'boolean',
             'name' => 'string'
