@@ -2,17 +2,16 @@ stages:
   - prepare
   - tests
   - deploy
-  - migrations
 
 variables:
   CI_PROJECT_NAME: coastline-integration-laravel
-  DOMAIN: api.coastline-integration.ronasit.com
+  DOMAIN: api.coastline.ronasit.com
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
-  CHART_VERSION: &ref 7.0.3-alpha
+  CHART_VERSION: &ref 7.0.7
   CHART_VALUES: k8s/values.yaml
   DOCKER_CONTAINER_REGISTRY: gcr.io/ronas-it-development/${CI_PROJECT_NAME}-${CI_ENVIRONMENT_SLUG}
-  APP_NAME: Laravel
+  APP_NAME: coastline-integration-laravel
   FILESYSTEM_DRIVER: local
   GOOGLE_CLOUD_STORAGE_BUCKET: ronasit-development
   GOOGLE_CLOUD_PROJECT_ID: ronas-it-development
@@ -50,7 +49,8 @@ tests:
     APP_DEBUG: "true"
     APP_LOG_LEVEL: debug
     APP_URL: http://localhost
-    DATA_COLLECTOR_KEY: laravel
+    DATA_COLLECTOR_KEY: coastline-integration-laravel
+    APP_NAME: Laravel
     BLUEFLAME_EMAIL: eshaft@gmail.com
     SIMPRO_WEBHOOK_SECRET: secret
   image: ronasit/php-nginx:7.3
