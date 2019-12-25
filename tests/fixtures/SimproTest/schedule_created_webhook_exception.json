@@ -2,7 +2,7 @@
     {
         "id": 4,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": null,
         "response": {
             "ID": "job.schedule.created",
@@ -28,7 +28,7 @@
     {
         "id": 5,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "grant_type": "client_credentials",
             "client_id": "3f9f54e78b4adea956c14f6582b5cd",
@@ -49,7 +49,7 @@
     {
         "id": 6,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "display": "all"
         },

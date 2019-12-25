@@ -337,7 +337,7 @@ class SimproService extends EntityService
             'response' => $decodedContent,
             'handler' => $handler,
             'job_id' => Arr::get($this->entity, 'job_id'),
-            'sc_id' => null
+            'service_connect_id' => null
         ]);
 
         if (!in_array($response['status'], [200, 201, 204])) {

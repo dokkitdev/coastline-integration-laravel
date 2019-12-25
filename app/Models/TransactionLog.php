@@ -10,7 +10,7 @@ class TransactionLog extends Model
     use ModelTrait;
 
     protected $fillable = [
-        'sc_id',
+        'service_connect_id',
         'job_id',
         'request',
         'response',

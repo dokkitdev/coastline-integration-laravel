@@ -2,7 +2,7 @@
     {
         "id": 4,
         "job_id": 0,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": null,
         "response": {
             "ID": "job.updated",

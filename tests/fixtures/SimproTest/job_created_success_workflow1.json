@@ -2,7 +2,7 @@
     {
         "id": 4,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": null,
         "response": {
             "ID": "job.created",
@@ -25,7 +25,7 @@
     {
         "id": 5,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "grant_type": "client_credentials",
             "client_id": "3f9f54e78b4adea956c14f6582b5cd",
@@ -46,7 +46,7 @@
     {
         "id": 6,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "display": "all"
         },
@@ -1304,7 +1304,7 @@
     {
         "id": 7,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": null,
         "response": {
             "ID": 6023,
@@ -1386,7 +1386,7 @@
     {
         "id": 8,
         "job_id": null,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "grant_type": "password",
             "username": "coastline-qa@clouddialogs.com",
@@ -1409,7 +1409,7 @@
     {
         "id": 9,
         "job_id": null,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "PrimaryOrderNumber": 4213,
             "SecondaryOrderNumber": 4213,
@@ -1554,7 +1554,7 @@
     {
         "id": 10,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "OrderNo": "CHX46446"
         },
@@ -1568,7 +1568,7 @@
     {
         "id": 11,
         "job_id": null,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452"
@@ -1589,7 +1589,7 @@
     {
         "id": 12,
         "job_id": 4213,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "Value": "6545"
         },
@@ -1603,7 +1603,7 @@
     {
         "id": 13,
         "job_id": null,
-        "sc_id": null,
+        "service_connect_id": null,
         "request": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452",

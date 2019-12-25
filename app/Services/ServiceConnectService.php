@@ -32,7 +32,7 @@ class ServiceConnectService
         $this->transactionLogService->create([
             'status' => Response::HTTP_OK,
             'handler' => 'ServiceConnectWebhook',
-            'sc_id' => $data['OrderNo'],
+            'service_connect_id' => $data['OrderNo'],
             'response' => $data
         ]);
 
@@ -174,7 +174,7 @@ class ServiceConnectService
             'request' => $data,
             'response' => $decodedContent,
             'handler' => $handler,
-            'sc_id' => null
+            'service_connect_id' => null
         ]);
 
         if (!in_array($response['status'], [200, 201, 204])) {
