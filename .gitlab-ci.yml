@@ -59,7 +59,7 @@ tests:
     SIMPRO_GRANT_TYPE: client_credentials
     SERVICE_CONNECT_API_URL: https://api-qa-customer.clouddialogs.com/WS-API/
     SERVICE_CONNECT_USERNAME: coastline-qa@clouddialogs.com
-    SERVICE_CONNECT_PASSWORD: b707hy&IZoc$^hO2xDBv
+    SERVICE_CONNECT_PASSWORD: "b707hy&IZoc$^hO2xDBv"
     SERVICE_CONNECT_GRANT_TYPE: password
   image: ronasit/php-nginx:7.3
   services:
