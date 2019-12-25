@@ -44,9 +44,3 @@ $factory->define(App\Models\Setting::class, function (Faker\Generator $faker) {
         'value' => $faker->word
     ];
 });
-
-
-$factory->define(App\Models\SimproWebhook::class, function (Faker\Generator $faker) {
-    return [
-    ];
-});
