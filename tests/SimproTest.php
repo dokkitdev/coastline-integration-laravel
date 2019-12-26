@@ -28,7 +28,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('test_webhook_success.json', $transactionLog);
     }
@@ -70,10 +70,10 @@ class SimproTest extends TestCase
         ], [
             'X-Response-Signature' => '28770c3cc7ffaf1adda20d8aa650c0e6738fcceb'
         ]);
-
+$response->dump();
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_created_success_workflow1.json', $transactionLog);
     }
@@ -99,7 +99,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_created_success_workflow2.json', $transactionLog);
     }
@@ -125,7 +125,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_updated_webhook_success.json', $transactionLog);
     }
@@ -149,7 +149,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_updated_webhook_exception.json', $transactionLog);
     }
@@ -175,7 +175,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_deleted_webhook_success.json', $transactionLog);
     }
@@ -199,7 +199,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('job_deleted_webhook_exception.json', $transactionLog);
     }
@@ -228,7 +228,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('schedule_created_webhook_success.json', $transactionLog);
     }
@@ -257,7 +257,7 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
 
-        $transactionLog = TransactionLog::query()->where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
 
         $this->assertEqualsFixture('schedule_created_webhook_exception.json', $transactionLog);
     }

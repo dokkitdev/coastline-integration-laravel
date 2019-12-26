@@ -3,11 +3,12 @@
 namespace App\Tests;
 
 use App\Mails\AuthorizedOrderMail;
+use App\Models\TransactionLog;
 use Symfony\Component\HttpFoundation\Response;
 
 class ServiceConnectTest extends TestCase
 {
-    public function testAuthorizedOrderWebhook()
+    public function testAuthorizedOrderWebhookSuccess()
     {
         $response = $this->json('post', '/service-connect/webhook', [
             'OrderNo' => 'CHL 2020',
@@ -25,5 +26,9 @@ class ServiceConnectTest extends TestCase
                 'fixture' => 'authorised_order.html'
             ]
         ]);
+
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
+
+        $this->assertEqualsFixture('authorized_order_webhook.json', $transactionLog);
     }
 }

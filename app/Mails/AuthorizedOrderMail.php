@@ -9,8 +9,8 @@ class AuthorizedOrderMail extends BaseMail
         parent::__construct(
             $to,
             $data,
-            'Authorised CHL Work Order',
-            'emails.authorised_order'
+            'Authorized CHL Work Order',
+            'emails.authorized_order'
         );
     }
 }

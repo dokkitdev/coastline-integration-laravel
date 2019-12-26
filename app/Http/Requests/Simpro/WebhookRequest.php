@@ -32,11 +32,10 @@ class WebhookRequest extends Request
 
         $simproService = app(SimproService::class);
 
-        $secret = env('SIMPRO_WEBHOOK_SECRET');
         $body = $this->getContent();
         $header = $this->header('X-Response-Signature');
 
-        if (!$simproService->requestVerification($header, $body, $secret)) {
+        if (!$simproService->requestVerification($header, $body)) {
             throw new BadRequestHttpException('Hashes do not match');
         }
     }

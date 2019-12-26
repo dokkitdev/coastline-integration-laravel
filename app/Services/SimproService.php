@@ -2,18 +2,15 @@
 
 namespace App\Services;
 
-use App\Exceptions\BadResponseException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
-use GuzzleHttp\RequestOptions;
-use RonasIT\Support\Services\HttpRequestService;
-use function GuzzleHttp\json_decode;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
- * @property ServiceConnectService $serviceConnectService
+ * @property ServiceConnectApiClient $serviceConnectApiClient
  * @property TransactionLogService $transactionLogService
- * @property HttpRequestService $httpRequestService
+ * @property SimproApiClient $apiClient
  */
 class SimproService extends EntityService
 {
@@ -21,23 +18,21 @@ class SimproService extends EntityService
     const TAG_NO_ACCESS_2 = 55;
     const TAG_NO_ACCESS_3 = 56;
 
-    protected $serviceConnectService;
+    protected $apiClient;
+    protected $serviceConnectApiClient;
     protected $transactionLogService;
-    protected $httpRequestService;
     protected $entity;
-    protected $token = null;
 
     public function __construct()
     {
-        $this->serviceConnectService = app(ServiceConnectService::class);
+        $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->transactionLogService = app(TransactionLogService::class);
-        $this->httpRequestService = app(HttpRequestService::class);
-        $this->httpRequestService->set(RequestOptions::HTTP_ERRORS, false);
+        $this->apiClient = app(SimproApiClient::class);
     }
 
-    public function requestVerification($header, $body, $secret)
+    public function requestVerification($header, $body)
     {
-        return hash_equals($header, hash_hmac('sha1', $body, $secret));
+        return hash_equals($header, hash_hmac('sha1', $body, env('SIMPRO_WEBHOOK_SECRET')));
     }
 
     public function webhookHandler($data)
@@ -45,7 +40,7 @@ class SimproService extends EntityService
         $this->entity = $this->transactionLogService->create([
             'job_id' => Arr::get($data, 'reference.jobID'),
             'response' => $data,
-            'status' => 200,
+            'status' => Response::HTTP_OK,
             'handler' => 'SimproWebhook'
         ]);
 
@@ -69,9 +64,9 @@ class SimproService extends EntityService
     {
         $companyId = $data['reference']['companyID'];
         $jobId = $data['reference']['jobID'];
-        $job = $this->getJobRequest($companyId, $jobId);
+        $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
-        $site = $this->getSiteRequest($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
@@ -83,7 +78,7 @@ class SimproService extends EntityService
             'Comments' => '02 Appointment made'
         ];
 
-        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
 
         return true;
     }
@@ -104,7 +99,7 @@ class SimproService extends EntityService
 
         $siteId = $beforeLoggedJob['Site']['ID'];
         $companyId = $data['reference']['companyID'];
-        $site = $this->getSiteRequest($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
@@ -116,7 +111,7 @@ class SimproService extends EntityService
             'Comments' => '06 Cancel Order'
         ];
 
-        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
 
         return true;
     }
@@ -137,9 +132,9 @@ class SimproService extends EntityService
 
         $companyId = $data['reference']['companyID'];
         $jobId = $data['reference']['jobID'];
-        $job = $this->getJobRequest($companyId, $jobId);
+        $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
-        $site = $this->getSiteRequest($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId);
 
         if ($job['Stage'] != 'Archived' && $job['Stage'] != $beforeLoggedJob['Stage']) {
             $this->stageChanged($job, $site);
@@ -148,8 +143,6 @@ class SimproService extends EntityService
         if ($job['Tags'] != $beforeLoggedJob['Tags']) {
             $this->tagsChanged($job, $beforeLoggedJob, $site);
         }
-
-        return true;
     }
 
     protected function stageChanged($job, $site)
@@ -166,9 +159,7 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId
         ];
 
-        $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
-
-        return true;
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
     }
 
     protected function tagsChanged($job, $beforeLoggedJob, $site)
@@ -191,10 +182,8 @@ class SimproService extends EntityService
                 'Comments' => '03 No access'
             ];
 
-            $this->serviceConnectService->bookSubcontractorOrderPatchRequest($data);
+            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
         }
-
-        return true;
     }
 
     protected function jobCreated($data)
@@ -202,99 +191,43 @@ class SimproService extends EntityService
         $companyId = $data['reference']['companyID'];
         $jobId = $data['reference']['jobID'];
 
-        $job = $this->getJobRequest($companyId, $jobId);
+        $job = $this->apiClient->getJob($companyId, $jobId);
 
         if (empty($job['OrderNo'])) {
-            $siteId = $job['Site']['ID'];
-
-            $site = $this->getSiteRequest($companyId, $siteId);
-
-            $salesOrder = $this->serviceConnectService->salesOrderPostRequest($job, $site);
-
-            $this->patchJobRequest($companyId, $jobId, $salesOrder);
-
-            $bookSubContractorOrderResponse = $this->serviceConnectService
-                ->bookSubcontractorOrderPostRequest($salesOrder['PrimaryOrderNumber']);
-
-            $this->patchJobCustomFieldRequest($companyId, $jobId, $job['CustomFields'], $bookSubContractorOrderResponse);
-
-            $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
-            $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
-            $this->serviceConnectService
-                ->bookSubcontractorOrderPatchRequest($bookSubContractorOrderResponse);
+            $this->workflow1($jobId, $companyId, $job);
         } else {
-            $this->serviceConnectService->salesOrderPatchRequest($job);
-
-            $bookSubContractorOrderResponse = $this->serviceConnectService
-                ->bookSubcontractorOrderPostRequest($job['OrderNo']);
-
-            $this->patchJobCustomFieldRequest($companyId, $jobId, $job['CustomFields'], $bookSubContractorOrderResponse);
+            $this->workflow2($jobId, $companyId, $job);
         }
-
-        return true;
     }
 
-    protected function getJobRequest($companyId, $jobId)
+    protected function workflow1($jobId, $companyId, $job)
     {
-        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
-        $query = [
-            'display' => 'all'
-        ];
+        $siteId = $job['Site']['ID'];
 
-        return $this->makeRequest('get', 'GetJob', $query, $url);
+        $site = $this->apiClient->getSite($companyId, $siteId);
+
+        $salesOrder = $this->serviceConnectApiClient->salesOrderPost($job, $site);
+
+        $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
+
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber']);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
+
+        $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
+        $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse);
     }
 
-    protected function patchJobRequest($companyId, $jobId, $salesOrder)
+    protected function workflow2($jobId, $companyId, $job)
     {
-        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
-        $data = [
-            'OrderNo' => $salesOrder['PrimaryOrderNumber']
-        ];
+        $this->serviceConnectApiClient->salesOrderPatch($job);
 
-        return $this->makeRequest('patch', 'PatchJob', $data, $url);
-    }
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($job['OrderNo']);
 
-    protected function patchJobCustomFieldRequest($companyId, $jobId, $jobCustomFields, $bookSubContractorOrderResponse)
-    {
-        $customField = $this->filterSubcontractOrderIdCustomField($jobCustomFields);
-
-        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customField['CustomField']['ID']}");
-        $data = [
-            'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
-        ];
-
-        return $this->makeRequest('patch', 'PatchJobCustomField', $data, $url);
-    }
-
-    protected function getSiteRequest($companyId, $siteId)
-    {
-        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}");
-
-        return $this->makeRequest('get', 'GetSite', null, $url);
-    }
-
-    protected function getToken()
-    {
-        if (!empty($this->token)) {
-            return $this->token;
-        }
-
-        $url = env('SIMPRO_API_URL') . 'oauth2/token';;
-        $headers = [
-            'Accept' => 'application/json',
-            'Content-Type' => 'application/json'
-        ];
-        $data = [
-            'grant_type' => env('SIMPRO_GRANT_TYPE'),
-            'client_id' => env('SIMPRO_CLIENT_ID'),
-            'client_secret' => env('SIMPRO_CLIENT_SECRET')
-        ];
-
-        $response = $this->makeRequest('post', 'GetSimproToken', $data, $url, $headers);
-
-        $this->token = $response['access_token'];
-
-        return $response['access_token'];
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
     }
 
     protected function filterSubcontractOrderIdCustomField($jobCustomFields)
@@ -308,77 +241,11 @@ class SimproService extends EntityService
     {
         switch (trim($stage)) {
             case 'Pending':
-                $categoryExternalId = '01 Order acknowledgement';
-                break;
+                return '01 Order acknowledgement';
             case 'Progress':
-                $categoryExternalId = '02 Appointment made';
-                break;
+                return '02 Appointment made';
             case 'Complete':
-                $categoryExternalId = '04 Work completed';
-                break;
+                return '04 Work completed';
         }
-
-        return $categoryExternalId;
-    }
-
-    protected function makeRequest($method, $handler, $data = null, $url = null, $headers = null)
-    {
-        $url = $url === null ? $this->getUrl($handler) : $url;
-        $headers = $headers === null ? $this->getHeaders() : $headers;
-
-        $response = $this->request($method, $url, $headers, $data);
-
-        $decodedContent = $response['content'] ? json_decode($response['content'], true) : $response['content'];
-
-        $this->transactionLogService->create([
-            'status' => $response['status'],
-            'date' => $response['date'],
-            'request' => $data,
-            'response' => $decodedContent,
-            'handler' => $handler,
-            'job_id' => Arr::get($this->entity, 'job_id'),
-            'service_connect_id' => null
-        ]);
-
-        if (!in_array($response['status'], [200, 201, 204])) {
-            throw new BadResponseException('reasone', $response['status']);
-        }
-
-        return $decodedContent;
-    }
-
-    protected function request($method, $url, $headers, $data = null)
-    {
-        switch ($method) {
-            case 'get' :
-                $response = $this->httpRequestService->sendGet($url, $data, $headers);
-                break;
-            case 'post' :
-                $response = $this->httpRequestService->sendPost($url, $data, $headers);
-                break;
-            case 'patch' :
-                $response = $this->httpRequestService->sendPatch($url, $data, $headers);
-                break;
-        }
-
-        return [
-            'status' => $response->getStatusCode(),
-            'date' => $response->getHeaderLine('Date'),
-            'content' => $response->getBody()->getContents()
-        ];
-    }
-
-    protected function getUrl($action)
-    {
-        return env('SIMPRO_API_URL') . "api/v1.0/{$action}";
-    }
-
-    protected function getHeaders()
-    {
-        return [
-            'Accept' => 'application/json',
-            'Content-Type' => 'application/json',
-            'Authorization' => 'Bearer ' . $this->getToken(),
-        ];
     }
 }
