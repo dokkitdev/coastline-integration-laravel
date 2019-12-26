@@ -16,6 +16,9 @@ ingress:
 cronjobs:
   enabled: false
 
+smtp:
+  enabled: true
+
 worker:
   enabled: false
   replicaCount: 1
