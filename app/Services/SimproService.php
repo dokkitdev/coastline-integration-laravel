@@ -66,7 +66,7 @@ class SimproService extends EntityService
         $jobId = $data['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
-        $site = $this->apiClient->getSite($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
@@ -78,7 +78,7 @@ class SimproService extends EntityService
             'Comments' => '02 Appointment made'
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
 
         return true;
     }
@@ -99,7 +99,7 @@ class SimproService extends EntityService
 
         $siteId = $beforeLoggedJob['Site']['ID'];
         $companyId = $data['reference']['companyID'];
-        $site = $this->apiClient->getSite($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId, $this->entity['job_id']);
 
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
@@ -111,7 +111,7 @@ class SimproService extends EntityService
             'Comments' => '06 Cancel Order'
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
 
         return true;
     }
@@ -134,7 +134,7 @@ class SimproService extends EntityService
         $jobId = $data['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
-        $site = $this->apiClient->getSite($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         if ($job['Stage'] != 'Archived' && $job['Stage'] != $beforeLoggedJob['Stage']) {
             $this->stageChanged($job, $site);
@@ -159,7 +159,7 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
     }
 
     protected function tagsChanged($job, $beforeLoggedJob, $site)
@@ -182,7 +182,7 @@ class SimproService extends EntityService
                 'Comments' => '03 No access'
             ];
 
-            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data);
+            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
         }
     }
 
@@ -204,27 +204,27 @@ class SimproService extends EntityService
     {
         $siteId = $job['Site']['ID'];
 
-        $site = $this->apiClient->getSite($companyId, $siteId);
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        $salesOrder = $this->serviceConnectApiClient->salesOrderPost($job, $site);
+        $salesOrder = $this->serviceConnectApiClient->salesOrderPost($job, $site, $jobId);
 
         $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
 
-        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber']);
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber'], $jobId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
         $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
 
         $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
         $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
     }
 
     protected function workflow2($jobId, $companyId, $job)
     {
-        $this->serviceConnectApiClient->salesOrderPatch($job);
+        $this->serviceConnectApiClient->salesOrderPatch($job, $jobId);
 
-        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($job['OrderNo']);
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($job['OrderNo'], $jobId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
         $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);

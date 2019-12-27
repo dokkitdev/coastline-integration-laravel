@@ -49,7 +49,7 @@
     {
         "id": 6,
         "job_id": 4213,
-        "service_connect_id": null,
+        "service_connect_id": "CHX46445",
         "request": {
             "display": "all"
         },
@@ -1388,7 +1388,7 @@
     },
     {
         "id": 8,
-        "job_id": null,
+        "job_id": 4213,
         "service_connect_id": null,
         "request": {
             "grant_type": "password",
@@ -1411,8 +1411,8 @@
     },
     {
         "id": 9,
-        "job_id": null,
-        "service_connect_id": null,
+        "job_id": 4213,
+        "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46445",
             "SubcontractOrderId": "6544",

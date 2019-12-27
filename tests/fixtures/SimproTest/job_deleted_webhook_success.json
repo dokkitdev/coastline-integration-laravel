@@ -127,7 +127,7 @@
     },
     {
         "id": 7,
-        "job_id": null,
+        "job_id": 46944,
         "service_connect_id": null,
         "request": {
             "grant_type": "password",
@@ -150,8 +150,8 @@
     },
     {
         "id": 8,
-        "job_id": null,
-        "service_connect_id": null,
+        "job_id": 46944,
+        "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46438",
             "SubcontractOrderId": "6530",

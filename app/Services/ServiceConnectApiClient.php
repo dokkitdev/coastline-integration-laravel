@@ -8,7 +8,7 @@ class ServiceConnectApiClient extends BaseApiClient
 {
     protected $token = null;
 
-    public function salesOrderPost($job, $site)
+    public function salesOrderPost($job, $site, $jobId)
     {
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
@@ -48,10 +48,10 @@ class ServiceConnectApiClient extends BaseApiClient
             'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value')
         ];
 
-        return $this->makeRequest('post', 'SalesOrder', $data);
+        return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
     }
 
-    public function salesOrderPatch($job)
+    public function salesOrderPatch($job, $jobId)
     {
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -59,10 +59,10 @@ class ServiceConnectApiClient extends BaseApiClient
             'SecondaryOrderNumber' => $job['ID']
         ];
 
-        return $this->makeRequest('patch', 'SalesOrder', $data);
+        return $this->makeRequest($jobId, 'patch', 'SalesOrder', $data);
     }
 
-    public function bookSubcontractorOrderPost($orderNo)
+    public function bookSubcontractorOrderPost($orderNo, $jobId)
     {
         $data = [
             'PrimaryOrderNumber' => $orderNo,
@@ -71,17 +71,17 @@ class ServiceConnectApiClient extends BaseApiClient
 
         $url = $this->getUrl('BookSubcontractorOrder');
 
-        return $this->makeRequest('post', 'BookSubcontractorOrderPost', $data, $url);
+        return $this->makeRequest($jobId, 'post', 'BookSubcontractorOrderPost', $data, $url);
     }
 
-    public function bookSubcontractorOrderPatch($data)
+    public function bookSubcontractorOrderPatch($data, $jobId)
     {
         $url = $this->getUrl('BookSubcontractorOrder');
 
-        return $this->makeRequest('patch', 'BookSubcontractorOrderPatch', $data, $url);
+        return $this->makeRequest($jobId, 'patch', 'BookSubcontractorOrderPatch', $data, $url);
     }
 
-    public function getToken()
+    public function getToken($jobId)
     {
         if (!empty($this->token)) {
             return $this->token;
@@ -97,7 +97,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'password' => env('SERVICE_CONNECT_PASSWORD')
         ];
 
-        $response = $this->makeRequest('post', 'GetServiceConnectToken', $data, $url, $headers);
+        $response = $this->makeRequest($jobId, 'post', 'GetServiceConnectToken', $data, $url, $headers);
 
         $this->token = $response['access_token'];
 
@@ -125,12 +125,12 @@ class ServiceConnectApiClient extends BaseApiClient
         return env('SERVICE_CONNECT_API_URL') . "API/{$action}";
     }
 
-    protected function getHeaders()
+    protected function getHeaders($jobId = null)
     {
         return [
             'Accept' => 'application/json; version=3',
             'Content-Type' => 'application/json',
-            'Authorization' => 'Bearer ' . $this->getToken()
+            'Authorization' => 'Bearer ' . $this->getToken($jobId)
         ];
     }
 }

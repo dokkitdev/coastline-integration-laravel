@@ -70,7 +70,7 @@ class SimproTest extends TestCase
         ], [
             'X-Response-Signature' => '28770c3cc7ffaf1adda20d8aa650c0e6738fcceb'
         ]);
-$response->dump();
+
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
         $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();

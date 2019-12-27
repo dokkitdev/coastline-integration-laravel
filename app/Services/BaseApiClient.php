@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\BadResponseException;
 use GuzzleHttp\RequestOptions;
+use Illuminate\Support\Arr;
 use RonasIT\Support\Services\HttpRequestService;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -22,12 +23,10 @@ class BaseApiClient
         $this->httpRequestService = app(HttpRequestService::class)->set(RequestOptions::HTTP_ERRORS, false);
     }
 
-    protected function makeRequest($method, $handler, $data = null, $url = null, $headers = null)
+    protected function makeRequest($jobId, $method, $handler, $data = null, $url = null, $headers = null)
     {
         $url = empty($url) ? $this->getUrl($handler) : $url;
-        $headers = empty($headers) ? $this->getHeaders() : $headers;
-
-        //$response = $this->request($method, $url, $headers, $data);
+        $headers = empty($headers) ? $this->getHeaders($jobId) : $headers;
 
         $requestData = ($method === 'delete') ? $headers : $data;
         $method = "send{$method}";
@@ -37,16 +36,17 @@ class BaseApiClient
         $content = $this->httpRequestService->parseJsonResponse($response);
 
         $this->transactionLogService->create([
-            'status' => $response['status'],
-            'date' => $response['date'],
+            'status' => $response->getStatusCode(),
+            'date' => $response->getHeaderLine('Date'),
             'request' => $data,
             'response' => $content,
             'handler' => $handler,
-            'service_connect_id' => null
+            'service_connect_id' => Arr::get($content, 'OrderNo') ?? Arr::get($content, 'PrimaryOrderNumber'),
+            'job_id' => $jobId
         ]);
 
-        if ($response['status'] >= Response::HTTP_BAD_REQUEST) {
-            throw new BadResponseException('reasone', $response['status']);
+        if ($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) {
+            throw new BadResponseException($response->getReasonPhrase(), $response->getStatusCode());
         }
 
         return $content;
@@ -57,7 +57,7 @@ class BaseApiClient
         return $action;
     }
 
-    protected function getHeaders()
+    protected function getHeaders($jobId = null)
     {
         return [];
     }

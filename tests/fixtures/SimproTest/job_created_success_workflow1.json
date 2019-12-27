@@ -46,7 +46,7 @@
     {
         "id": 6,
         "job_id": 4213,
-        "service_connect_id": null,
+        "service_connect_id": "",
         "request": {
             "display": "all"
         },
@@ -1385,7 +1385,7 @@
     },
     {
         "id": 8,
-        "job_id": null,
+        "job_id": 4213,
         "service_connect_id": null,
         "request": {
             "grant_type": "password",
@@ -1408,8 +1408,8 @@
     },
     {
         "id": 9,
-        "job_id": null,
-        "service_connect_id": null,
+        "job_id": 4213,
+        "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": 4213,
             "SecondaryOrderNumber": 4213,
@@ -1558,7 +1558,7 @@
         "request": {
             "OrderNo": "CHX46446"
         },
-        "response": "",
+        "response": null,
         "status": 204,
         "date": "Mon, 23 Dec 2019 16:15:55 GMT",
         "handler": "PatchJob",
@@ -1567,8 +1567,8 @@
     },
     {
         "id": 11,
-        "job_id": null,
-        "service_connect_id": null,
+        "job_id": 4213,
+        "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452"
@@ -1593,7 +1593,7 @@
         "request": {
             "Value": "6545"
         },
-        "response": "",
+        "response": null,
         "status": 204,
         "date": "Mon, 23 Dec 2019 16:15:57 GMT",
         "handler": "PatchJobCustomField",
@@ -1602,8 +1602,8 @@
     },
     {
         "id": 13,
-        "job_id": null,
-        "service_connect_id": null,
+        "job_id": 4213,
+        "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452",

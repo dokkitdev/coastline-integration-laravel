@@ -6,7 +6,7 @@ class SimproApiClient extends BaseApiClient
 {
     protected $token = null;
 
-    public function getToken()
+    public function getToken($jobId)
     {
         if (!empty($this->token)) {
             return $this->token;
@@ -23,7 +23,7 @@ class SimproApiClient extends BaseApiClient
             'client_secret' => env('SIMPRO_CLIENT_SECRET')
         ];
 
-        $response = $this->makeRequest('post', 'GetSimproToken', $data, $url, $headers);
+        $response = $this->makeRequest($jobId, 'post', 'GetSimproToken', $data, $url, $headers);
 
         $this->token = $response['access_token'];
 
@@ -37,7 +37,7 @@ class SimproApiClient extends BaseApiClient
             'display' => 'all'
         ];
 
-        return $this->makeRequest('get', 'GetJob', $query, $url);
+        return $this->makeRequest($jobId, 'get', 'GetJob', $query, $url);
     }
 
     public function patchJob($companyId, $jobId, $salesOrder)
@@ -47,7 +47,7 @@ class SimproApiClient extends BaseApiClient
             'OrderNo' => $salesOrder['PrimaryOrderNumber']
         ];
 
-        return $this->makeRequest('patch', 'PatchJob', $data, $url);
+        return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
     }
 
     public function patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse)
@@ -57,14 +57,14 @@ class SimproApiClient extends BaseApiClient
             'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
         ];
 
-        return $this->makeRequest('patch', 'PatchJobCustomField', $data, $url);
+        return $this->makeRequest($jobId, 'patch', 'PatchJobCustomField', $data, $url);
     }
 
-    public function getSite($companyId, $siteId)
+    public function getSite($companyId, $siteId, $jobId)
     {
         $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}");
 
-        return $this->makeRequest('get', 'GetSite', null, $url);
+        return $this->makeRequest($jobId, 'get', 'GetSite', null, $url);
     }
 
     public function getUrl($action)
@@ -72,12 +72,12 @@ class SimproApiClient extends BaseApiClient
         return env('SIMPRO_API_URL') . "api/v1.0/{$action}";
     }
 
-    public function getHeaders()
+    public function getHeaders($jobId = null)
     {
         return [
             'Accept' => 'application/json',
             'Content-Type' => 'application/json',
-            'Authorization' => 'Bearer ' . $this->getToken(),
+            'Authorization' => 'Bearer ' . $this->getToken($jobId),
         ];
     }
 }
