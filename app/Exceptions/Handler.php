@@ -38,7 +38,7 @@ class Handler extends ExceptionHandler
     {
         parent::report($exception);
 
-        Log::channel('app')->info($exception->getMessage());
+        Log::channel('app')->info($exception);
     }
 
     /**
