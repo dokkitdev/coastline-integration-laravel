@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\ApiClients;
 
 use App\Exceptions\BadResponseException;
+use App\Services\TransactionLogService;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\HttpRequestService;
@@ -12,7 +13,7 @@ use Symfony\Component\HttpFoundation\Response;
  * @property TransactionLogService $transactionLogService
  * @property HttpRequestService $httpRequestService
  */
-class BaseApiClient
+abstract class BaseApiClient
 {
     protected $transactionLogService;
     protected $httpRequestService;
@@ -52,13 +53,7 @@ class BaseApiClient
         return $content;
     }
 
-    protected function getUrl($action)
-    {
-        return $action;
-    }
+    abstract protected function getUrl($action);
 
-    protected function getHeaders($jobId = null)
-    {
-        return [];
-    }
+    abstract protected function getHeaders($jobId = null);
 }

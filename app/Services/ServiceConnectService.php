@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\ApiClients\ServiceConnectApiClient;
 use App\Jobs\SendMailJob;
 use App\Mails\AuthorizedOrderMail;
 use Symfony\Component\HttpFoundation\Response;

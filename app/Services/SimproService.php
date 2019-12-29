@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\ApiClients\ServiceConnectApiClient;
+use App\ApiClients\SimproApiClient;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
@@ -14,9 +16,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
-    const TAG_NO_ACCESS_1 = 54;
-    const TAG_NO_ACCESS_2 = 55;
-    const TAG_NO_ACCESS_3 = 56;
+    const NO_ACCESS_TAGS = [54, 55, 56];
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -136,7 +136,7 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if ($job['Stage'] != 'Archived' && $job['Stage'] != $beforeLoggedJob['Stage']) {
+        if (($job['Stage'] != 'Archived') && ($job['Stage'] != $beforeLoggedJob['Stage'])) {
             $this->stageChanged($job, $site);
         }
 
@@ -169,7 +169,7 @@ class SimproService extends EntityService
 
         $filteredTags = collect($tags)
             ->whereNotIn('ID', $beforeLoggedTagIDs)
-            ->whereIn('ID', [self::TAG_NO_ACCESS_1, self::TAG_NO_ACCESS_2, self::TAG_NO_ACCESS_3]);
+            ->whereIn('ID', self::NO_ACCESS_TAGS);
 
         if ($filteredTags->isNotEmpty()) {
             $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
@@ -194,13 +194,13 @@ class SimproService extends EntityService
         $job = $this->apiClient->getJob($companyId, $jobId);
 
         if (empty($job['OrderNo'])) {
-            $this->workflow1($jobId, $companyId, $job);
+            $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
         } else {
-            $this->workflow2($jobId, $companyId, $job);
+            $this->authorizedJobWorkflow($jobId, $companyId, $job);
         }
     }
 
-    protected function workflow1($jobId, $companyId, $job)
+    protected function requiringAuthorizationJobWorkflow($jobId, $companyId, $job)
     {
         $siteId = $job['Site']['ID'];
 
@@ -220,7 +220,7 @@ class SimproService extends EntityService
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
     }
 
-    protected function workflow2($jobId, $companyId, $job)
+    protected function authorizedJobWorkflow($jobId, $companyId, $job)
     {
         $this->serviceConnectApiClient->salesOrderPatch($job, $jobId);
 

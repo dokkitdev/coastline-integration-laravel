@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Services;
+namespace App\ApiClients;
 
 use Illuminate\Support\Arr;
 
