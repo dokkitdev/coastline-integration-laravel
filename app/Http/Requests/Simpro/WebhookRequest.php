@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Requests\Simpro;
+
+use App\Http\Requests\Request;
+use App\Services\SimproService;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
+
+class WebhookRequest extends Request
+{
+    public function rules()
+    {
+        return [
+            'ID' => 'required|string',
+            'build' => 'string',
+            'description' => 'string',
+            'name' => 'string',
+            'action' => 'string',
+            'reference.companyID' => 'integer',
+            'reference.jobID' => 'integer',
+            'reference.testID' => 'integer',
+            'reference.scheduleID' => 'integer',
+            'reference.sectionID' => 'integer',
+            'reference.costCenterID' => 'integer',
+            'date_triggered' => 'string'
+        ];
+    }
+
+    public function validateResolved()
+    {
+        parent::validateResolved();
+
+        $simproService = app(SimproService::class);
+
+        $body = $this->getContent();
+        $header = $this->header('X-Response-Signature');
+
+        if (!$simproService->requestVerification($header, $body)) {
+            throw new BadRequestHttpException('Hashes do not match');
+        }
+    }
+}

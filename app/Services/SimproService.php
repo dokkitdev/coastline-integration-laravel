@@ -1,0 +1,251 @@
+<?php
+
+namespace App\Services;
+
+use App\ApiClients\ServiceConnectApiClient;
+use App\ApiClients\SimproApiClient;
+use App\Exceptions\BeforeLoggedJobDoesntExistException;
+use Illuminate\Support\Arr;
+use RonasIT\Support\Services\EntityService;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * @property ServiceConnectApiClient $serviceConnectApiClient
+ * @property TransactionLogService $transactionLogService
+ * @property SimproApiClient $apiClient
+ */
+class SimproService extends EntityService
+{
+    const NO_ACCESS_TAGS = [54, 55, 56];
+
+    protected $apiClient;
+    protected $serviceConnectApiClient;
+    protected $transactionLogService;
+    protected $entity;
+
+    public function __construct()
+    {
+        $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
+        $this->transactionLogService = app(TransactionLogService::class);
+        $this->apiClient = app(SimproApiClient::class);
+    }
+
+    public function requestVerification($header, $body)
+    {
+        return hash_equals($header, hash_hmac('sha1', $body, env('SIMPRO_WEBHOOK_SECRET')));
+    }
+
+    public function webhookHandler($data)
+    {
+        $this->entity = $this->transactionLogService->create([
+            'job_id' => Arr::get($data, 'reference.jobID'),
+            'response' => $data,
+            'status' => Response::HTTP_OK,
+            'handler' => 'SimproWebhook'
+        ]);
+
+        switch ($data['ID']) {
+            case 'job.created':
+                $this->jobCreated($data);
+                break;
+            case 'job.updated':
+                $this->jobUpdated($data);
+                break;
+            case 'job.deleted':
+                $this->jobDeleted($data);
+                break;
+            case 'job.schedule.created':
+                $this->scheduleCreated($data);
+                break;
+        }
+    }
+
+    protected function scheduleCreated($data)
+    {
+        $companyId = $data['reference']['companyID'];
+        $jobId = $data['reference']['jobID'];
+        $job = $this->apiClient->getJob($companyId, $jobId);
+        $siteId = $job['Site']['ID'];
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '02 Appointment made',
+            'Comments' => '02 Appointment made'
+        ];
+
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+
+        return true;
+    }
+
+    protected function jobDeleted($data)
+    {
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
+            'GetJob',
+            $this->entity['id'],
+            $this->entity['job_id']
+        );
+
+        if (!$beforeLogged) {
+            throw new BeforeLoggedJobDoesntExistException();
+        }
+
+        $beforeLoggedJob = $beforeLogged['response'];
+
+        $siteId = $beforeLoggedJob['Site']['ID'];
+        $companyId = $data['reference']['companyID'];
+        $site = $this->apiClient->getSite($companyId, $siteId, $this->entity['job_id']);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '06 Cancel Order',
+            'Comments' => '06 Cancel Order'
+        ];
+
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
+
+        return true;
+    }
+
+    protected function jobUpdated($data)
+    {
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
+            'GetJob',
+            $this->entity['id'],
+            $this->entity['job_id']
+        );
+
+        if (!$beforeLogged) {
+            throw new BeforeLoggedJobDoesntExistException();
+        }
+
+        $beforeLoggedJob = $beforeLogged['response'];
+
+        $companyId = $data['reference']['companyID'];
+        $jobId = $data['reference']['jobID'];
+        $job = $this->apiClient->getJob($companyId, $jobId);
+        $siteId = $job['Site']['ID'];
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+
+        if (($job['Stage'] != 'Archived') && ($job['Stage'] != $beforeLoggedJob['Stage'])) {
+            $this->stageChanged($job, $site);
+        }
+
+        if ($job['Tags'] != $beforeLoggedJob['Tags']) {
+            $this->tagsChanged($job, $beforeLoggedJob, $site);
+        }
+    }
+
+    protected function stageChanged($job, $site)
+    {
+        $categoryExternalId = $this->getCategoryExternalId($job['Stage']);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => $categoryExternalId,
+            'Comments' => $categoryExternalId
+        ];
+
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
+    }
+
+    protected function tagsChanged($job, $beforeLoggedJob, $site)
+    {
+        $tags = $job['Tags'];
+        $beforeLoggedTagIDs = Arr::pluck($beforeLoggedJob['Tags'], 'ID');
+
+        $filteredTags = collect($tags)
+            ->whereNotIn('ID', $beforeLoggedTagIDs)
+            ->whereIn('ID', self::NO_ACCESS_TAGS);
+
+        if ($filteredTags->isNotEmpty()) {
+            $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+            $data = [
+                'PrimaryOrderNumber' => $job['OrderNo'],
+                'SubcontractOrderId' => $customField['Value'],
+                'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                'CategoryExternalId' => '03 No access',
+                'Comments' => '03 No access'
+            ];
+
+            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
+        }
+    }
+
+    protected function jobCreated($data)
+    {
+        $companyId = $data['reference']['companyID'];
+        $jobId = $data['reference']['jobID'];
+
+        $job = $this->apiClient->getJob($companyId, $jobId);
+
+        if (empty($job['OrderNo'])) {
+            $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
+        } else {
+            $this->authorizedJobWorkflow($jobId, $companyId, $job);
+        }
+    }
+
+    protected function requiringAuthorizationJobWorkflow($jobId, $companyId, $job)
+    {
+        $siteId = $job['Site']['ID'];
+
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+
+        $salesOrder = $this->serviceConnectApiClient->salesOrderPost($job, $site, $jobId);
+
+        $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
+
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber'], $jobId);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
+
+        $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
+        $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
+    }
+
+    protected function authorizedJobWorkflow($jobId, $companyId, $job)
+    {
+        $this->serviceConnectApiClient->salesOrderPatch($job, $jobId);
+
+        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($job['OrderNo'], $jobId);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
+    }
+
+    protected function filterSubcontractOrderIdCustomField($jobCustomFields)
+    {
+        return collect($jobCustomFields)->first(function ($value) {
+            return $value['CustomField']['Name'] === 'SubcontractOrderID';
+        });
+    }
+
+    protected function getCategoryExternalId($stage)
+    {
+        switch (trim($stage)) {
+            case 'Pending':
+                return '01 Order acknowledgement';
+            case 'Progress':
+                return '02 Appointment made';
+            case 'Complete':
+                return '04 Work completed';
+        }
+    }
+}

@@ -88,7 +88,7 @@ class AuthTest extends TestCase
 
     public function testForgotPassword()
     {
-        $this->mockUniqueTokenGeneration('some_token');
+        $this->mockUniqueTokenGeneration('some_token.json');
 
         $response = $this->json('post', '/auth/forgot-password', [
             'email' => 'fidel.kutch@example.com'

@@ -30,12 +30,7 @@ class AuthController extends Controller
 
         $user = $service->first(['email' => $request->input('email')]);
 
-        return response()->json([
-            'token' => $token,
-            'ttl' => config('jwt.ttl'),
-            'refresh_ttl' => config('jwt.refresh_ttl'),
-            'user' => $user
-        ]);
+        return $this->loginResponse($user, $token);
     }
 
     public function register(RegisterUserRequest $request, UserService $service, JWTAuth $auth)
@@ -45,10 +40,7 @@ class AuthController extends Controller
         $credentials = $this->credentials($request);
         $token = $auth->attempt($credentials);
 
-        return response()->json([
-            'token' => $token,
-            'user' => $user
-        ]);
+        return $this->loginResponse($user, $token);
     }
 
     public function refreshToken(RefreshTokenRequest $request)
@@ -81,5 +73,15 @@ class AuthController extends Controller
     public function username()
     {
         return 'email';
+    }
+
+    protected function loginResponse($user, $token)
+    {
+        return response()->json([
+            'token' => $token,
+            'ttl' => config('jwt.ttl'),
+            'refresh_ttl' => config('jwt.refresh_ttl'),
+            'user' => $user
+        ]);
     }
 }

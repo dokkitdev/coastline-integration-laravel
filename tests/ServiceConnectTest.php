@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Tests;
+
+use App\Mails\AuthorizedOrderMail;
+use App\Models\TransactionLog;
+use Symfony\Component\HttpFoundation\Response;
+
+class ServiceConnectTest extends TestCase
+{
+    public function testAuthorizedOrderWebhookSuccess()
+    {
+        $response = $this->json('post', '/service-connect/webhook', [
+            'OrderNo' => 'CHL 2020',
+            'UPRNCustomField' => 'PARCENY019',
+            'DueDate' => '2019-11-17',
+            'ResponseTime' => 'Planned work - No response time required',
+            'JobDescription' => 'Refurbish external...'
+        ]);
+
+        $response->assertStatus(Response::HTTP_NO_CONTENT);
+
+        $this->assertMailEquals(AuthorizedOrderMail::class, [
+            [
+                'emails' => env('BLUEFLAME_EMAIL'),
+                'fixture' => 'authorised_order.html'
+            ]
+        ]);
+
+        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
+
+        $this->assertEqualsFixture('authorized_order_webhook.json', $transactionLog);
+    }
+}

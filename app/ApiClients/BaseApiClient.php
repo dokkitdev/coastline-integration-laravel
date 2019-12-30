@@ -1,0 +1,59 @@
+<?php
+
+namespace App\ApiClients;
+
+use App\Exceptions\BadResponseException;
+use App\Services\TransactionLogService;
+use GuzzleHttp\RequestOptions;
+use Illuminate\Support\Arr;
+use RonasIT\Support\Services\HttpRequestService;
+use Symfony\Component\HttpFoundation\Response;
+
+/**
+ * @property TransactionLogService $transactionLogService
+ * @property HttpRequestService $httpRequestService
+ */
+abstract class BaseApiClient
+{
+    protected $transactionLogService;
+    protected $httpRequestService;
+
+    public function __construct()
+    {
+        $this->transactionLogService = app(TransactionLogService::class);
+        $this->httpRequestService = app(HttpRequestService::class)->set(RequestOptions::HTTP_ERRORS, false);
+    }
+
+    protected function makeRequest($jobId, $method, $handler, $data = null, $url = null, $headers = null)
+    {
+        $url = empty($url) ? $this->getUrl($handler) : $url;
+        $headers = empty($headers) ? $this->getHeaders($jobId) : $headers;
+
+        $requestData = ($method === 'delete') ? $headers : $data;
+        $method = "send{$method}";
+
+        $response = $this->httpRequestService->$method($url, $requestData, $headers);
+
+        $content = $this->httpRequestService->parseJsonResponse($response);
+
+        $this->transactionLogService->create([
+            'status' => $response->getStatusCode(),
+            'date' => $response->getHeaderLine('Date'),
+            'request' => $data,
+            'response' => $content,
+            'handler' => $handler,
+            'service_connect_id' => Arr::get($content, 'OrderNo') ?? Arr::get($content, 'PrimaryOrderNumber'),
+            'job_id' => $jobId
+        ]);
+
+        if ($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) {
+            throw new BadResponseException($response->getReasonPhrase(), $response->getStatusCode());
+        }
+
+        return $content;
+    }
+
+    abstract protected function getUrl($action);
+
+    abstract protected function getHeaders($jobId = null);
+}

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\SimproController;
+use App\Http\Controllers\ServiceConnectController;
 use App\Http\Controllers\StatusController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
@@ -45,4 +47,7 @@ Route::group(['middleware' => 'guest'], function () {
     Route::post('/auth/token/check', ['uses' => AuthController::class . '@checkRestoreToken']);
 
     Route::get('/status', ['uses' => StatusController::class . '@status']);
+
+    Route::post('/simpro/webhook', ['uses' => SimproController::class . '@webhook']);
+    Route::post('/service-connect/webhook', ['uses' => ServiceConnectController::class . '@webhook']);
 });

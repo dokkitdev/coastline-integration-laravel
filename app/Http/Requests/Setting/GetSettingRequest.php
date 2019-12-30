@@ -14,8 +14,7 @@ class GetSettingRequest extends Request
 
     public function authorize()
     {
-        $service = app(SettingService::class);
-        $this->setting = $service->findBy('name', $this->route('name'));
+        $this->setting = app(SettingService::class)->findBy('name', $this->route('name'));
 
         if ($this->user()->role_id == Role::ADMIN) {
             return true;
