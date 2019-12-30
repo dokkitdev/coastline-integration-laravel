@@ -21,7 +21,7 @@ abstract class BaseApiClient
     public function __construct()
     {
         $this->transactionLogService = app(TransactionLogService::class);
-        $this->httpRequestService = app(HttpRequestService::class)->set(RequestOptions::HTTP_ERRORS, false);
+        $this->httpRequestService = app(HttpRequestService::class);
     }
 
     protected function makeRequest($jobId, $method, $handler, $data = null, $url = null, $headers = null)
@@ -32,6 +32,7 @@ abstract class BaseApiClient
         $requestData = ($method === 'delete') ? $headers : $data;
         $method = "send{$method}";
 
+        $this->httpRequestService->set(RequestOptions::HTTP_ERRORS, false);
         $response = $this->httpRequestService->$method($url, $requestData, $headers);
 
         $content = $this->httpRequestService->parseJsonResponse($response);
@@ -40,7 +41,7 @@ abstract class BaseApiClient
             'status' => $response->getStatusCode(),
             'date' => $response->getHeaderLine('Date'),
             'request' => $data,
-            'response' => $content,
+            'response' => $content ?? $response->getReasonPhrase(),
             'handler' => $handler,
             'service_connect_id' => Arr::get($content, 'OrderNo') ?? Arr::get($content, 'PrimaryOrderNumber'),
             'job_id' => $jobId

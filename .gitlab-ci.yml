@@ -51,7 +51,6 @@ tests:
     APP_URL: http://localhost
     DATA_COLLECTOR_KEY: coastline-integration-laravel
     APP_NAME: Laravel
-    BLUEFLAME_EMAIL: eshft@gmail.com
     SIMPRO_WEBHOOK_SECRET: secret
     SIMPRO_API_URL: https://enterprise-sandbox-uk.simprosuite.com/
     SIMPRO_CLIENT_ID: 3f9f54e78b4adea956c14f6582b5cd
@@ -61,6 +60,10 @@ tests:
     SERVICE_CONNECT_USERNAME: coastline-qa@clouddialogs.com
     SERVICE_CONNECT_PASSWORD: b707hy&IZoc$$^hO2xDBv
     SERVICE_CONNECT_GRANT_TYPE: password
+    SENTRY_LARAVEL_DSN: https://4e3fa8d336564f22b957b1498455eb8a@sentry.io/1868301
+    BLUEFLAME_EMAIL: eshaft@gmail.com
+    MAIL_FROM_ADDRESS: hello@example.com
+    MAIL_FROM_NAME: Coastline Integration App
   image: ronasit/php-nginx:7.3
   services:
     - name: ronasit/postgres:9.6
