@@ -53,7 +53,7 @@
         "request": {
             "display": "all"
         },
-        "response": "",
+        "response": "Internal Server Error",
         "status": 500,
         "date": "Tue, 24 Dec 2019 15:56:33 GMT",
         "handler": "GetJob",

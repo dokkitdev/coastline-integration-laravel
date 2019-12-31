@@ -206,7 +206,7 @@ class SimproTest extends TestCase
 
     public function testScheduleCreatedSuccess()
     {
-        $this->mockScheduleCreatedSuccessrequests();
+        $this->mockScheduleCreatedSuccessRequests();
 
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.schedule.created',

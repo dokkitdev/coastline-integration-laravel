@@ -1368,7 +1368,7 @@
         "request": {
             "Value": "6545"
         },
-        "response": null,
+        "response": "No Content",
         "status": 204,
         "date": "Mon, 23 Dec 2019 16:15:57 GMT",
         "handler": "PatchJobCustomField",

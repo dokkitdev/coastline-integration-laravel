@@ -35,4 +35,12 @@ class TransactionLogRepository extends BaseRepository
             ->orderBy('id', 'desc')
             ->first();
     }
+
+    public function deleteOld($date)
+    {
+        return $this
+            ->getQuery()
+            ->where('created_at', '<', $date)
+            ->delete();
+    }
 }
