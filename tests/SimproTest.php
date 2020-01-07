@@ -2,6 +2,7 @@
 
 namespace App\Tests;
 
+use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use App\Models\TransactionLog;
 use App\Tests\Support\SimproTestTrait;
 use Symfony\Component\HttpFoundation\Response;
@@ -52,10 +53,8 @@ class SimproTest extends TestCase
         $response->assertStatus(Response::HTTP_BAD_REQUEST);
     }
 
-    public function testJobCreatedSuccessWorkflow1()
+    public function testSaveWebhookSuccess()
     {
-        $this->mockJobCreatedSuccessWorkflow1Requests();
-
         $response = $this->json('post', '/simpro/webhook', [
             'ID' => 'job.created',
             'build' => 'enterprise-sandbox-uk.simprosuite.com',
@@ -73,7 +72,18 @@ class SimproTest extends TestCase
 
         $response->assertStatus(Response::HTTP_NO_CONTENT);
 
-        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 5)->get()->toArray();
+
+        $this->assertEqualsFixture('save_webhook_success.json', $transactionLog);
+    }
+
+    public function testJobCreatedSuccessWorkflow1()
+    {
+        $this->mockJobCreatedSuccessWorkflow1Requests();
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $transactionLog = TransactionLog::where('id', '>', 5)->get()->toArray();
 
         $this->assertEqualsFixture('job_created_success_workflow1.json', $transactionLog);
     }
@@ -82,77 +92,36 @@ class SimproTest extends TestCase
     {
         $this->mockJobCreatedSuccessWorkflow2Requests();
 
-        $response = $this->json('post', '/simpro/webhook', [
-            'ID' => 'job.created',
-            'build' => 'enterprise-sandbox-uk.simprosuite.com',
-            'description' => 'Job #4213 has been created.',
-            'name' => 'Job',
-            'action' => 'created',
-            'reference' => [
-                'companyID' => 2,
-                'jobID' => 4213
-            ],
-            'date_triggered' => '2019-12-18T12:35:47+00:00'
-        ], [
-            'X-Response-Signature' => '28770c3cc7ffaf1adda20d8aa650c0e6738fcceb'
-        ]);
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $response->assertStatus(Response::HTTP_NO_CONTENT);
-
-        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 5)->get()->toArray();
 
         $this->assertEqualsFixture('job_created_success_workflow2.json', $transactionLog);
     }
 
     public function testJobUpdatedSuccess()
     {
-        $this->mockJobUpdatedSuccessRequests();
-
-        $response = $this->json('post', '/simpro/webhook', [
-            'ID' => 'job.updated',
-            'build' => 'enterprise-sandbox-uk.simprosuite.com',
-            'description' => 'Job #4213 has been updated.',
-            'name' => 'Job',
-            'action' => 'updated',
-            'reference' => [
-                'companyID' => 2,
-                'jobID' => 4213
-            ],
-            'date_triggered' => '2019-12-19T15:05:32+00:00'
-        ], [
-            'X-Response-Signature' => 'd141e0cad29e7183a664984b0c655d31ee15d60a'
+        $this->collapseMocks([
+            $this->mockJobCreatedSuccessWorkflow2Requests(),
+            $this->mockJobUpdatedSuccessRequests()
         ]);
 
-        $response->assertStatus(Response::HTTP_NO_CONTENT);
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
+        $transactionLog = TransactionLog::where('id', '>', 5)->get()->toArray();
 
         $this->assertEqualsFixture('job_updated_webhook_success.json', $transactionLog);
     }
 
-    public function testJobUpdatedException()
-    {
-        $response = $this->json('post', '/simpro/webhook', [
-            'ID' => 'job.updated',
-            'build' => 'enterprise-sandbox-uk.simprosuite.com',
-            'description' => 'Job #4213 has been updated.',
-            'name' => 'Job',
-            'action' => 'updated',
-            'reference' => [
-                'companyID' => 2,
-                'jobID' => 0
-            ],
-            'date_triggered' => '2019-12-19T15:05:32+00:00'
-        ], [
-            'X-Response-Signature' => '08171de6499c69d18bda7f2dacdcdafe1b5e66d4'
-        ]);
-
-        $response->assertStatus(Response::HTTP_INTERNAL_SERVER_ERROR);
-
-        $transactionLog = TransactionLog::where('id', '>', 3)->get()->toArray();
-
-        $this->assertEqualsFixture('job_updated_webhook_exception.json', $transactionLog);
-    }
+//    public function testJobUpdatedException()
+//    {
+//        $this->collapseMocks([
+//            $this->mockJobCreatedSuccessWorkflow2Requests(),
+//            $this->mockJobUpdatedSuccessRequests()
+//        ]);
+//
+//        $this->artisan('simpro:handle', [])->assertExitCode(0);
+//    }
 
     public function testJobDeletedSuccess()
     {

@@ -30,6 +30,11 @@ class SimproApiClient extends BaseApiClient
         return $response['access_token'];
     }
 
+    public function refreshToken()
+    {
+        $this->token = null;
+    }
+
     public function getJob($companyId, $jobId)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");

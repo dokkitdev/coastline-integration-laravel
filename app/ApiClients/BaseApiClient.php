@@ -57,4 +57,6 @@ abstract class BaseApiClient
     abstract protected function getUrl($action);
 
     abstract protected function getHeaders($jobId = null);
+
+    abstract public function refreshToken();
 }

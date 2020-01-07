@@ -17,6 +17,7 @@ class TransactionLog extends Model
         'status',
         'date',
         'handler',
+        'handle_status'
     ];
 
     protected $hidden = ['pivot'];

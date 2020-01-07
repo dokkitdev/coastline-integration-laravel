@@ -10,6 +10,10 @@ use RonasIT\Support\Services\EntityService;
  */
 class TransactionLogService extends EntityService
 {
+    const HANDLE_STATUS_NEW = 'new';
+    const HANDLE_STATUS_ERROR = 'error';
+    const HANDLE_STATUS_SUCCESS = 'success';
+
     public function __construct()
     {
         $this->setRepository(TransactionLogRepository::class);
