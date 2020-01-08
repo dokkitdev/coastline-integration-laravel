@@ -40,7 +40,8 @@ class SimproService extends EntityService
             'job_id' => Arr::get($data, 'reference.jobID'),
             'response' => $data,
             'status' => Response::HTTP_OK,
-            'handler' => 'SimproWebhook'
+            'handler' => 'SimproWebhook',
+            'handle_status' => TransactionLogService::HANDLE_STATUS_NEW
         ]);
     }
 
@@ -67,8 +68,8 @@ class SimproService extends EntityService
 
     protected function scheduleCreated($data)
     {
-        $companyId = $data['reference']['companyID'];
-        $jobId = $data['reference']['jobID'];
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
@@ -84,8 +85,6 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-
-        return true;
     }
 
     protected function jobDeleted($data)
@@ -105,7 +104,7 @@ class SimproService extends EntityService
         $beforeLoggedJob = $beforeLogged['response'];
 
         $siteId = $beforeLoggedJob['Site']['ID'];
-        $companyId = $data['reference']['companyID'];
+        $companyId = $data['response']['reference']['companyID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
@@ -119,8 +118,6 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-
-        return true;
     }
 
     protected function jobUpdated($data)
@@ -137,8 +134,9 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $companyId = $data['reference']['companyID'];
-        $jobId = $data['reference']['jobID'];
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
+
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);

@@ -22,20 +22,6 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "date_triggered": "2019-12-19T15:05:32+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
---   (5, 4214, null, 'SimproWebhook', 200, null, null,
---   '{
---         "ID":"job.created",
---         "build":"enterprise-sandbox-uk.simprosuite.com",
---         "description":"Job #4214 has been created.",
---         "name":"Job",
---         "action":"created",
---         "reference":{
---             "companyID":2,
---             "jobID":4214
---         },
---         "date_triggered":"2020-01-07T11:09:30+00:00"
---   }',
---   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
   (5, 4213, null, 'SimproWebhook', 200, null, null,
   '{
         "ID": "job.created",
@@ -62,5 +48,67 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
             "jobID": 0
         },
         "date_triggered": "2019-12-19T15:05:32+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
+  (7, 46944, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.deleted",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #46944 has been deleted.",
+        "name": "Job",
+        "action": "deleted",
+        "reference": {
+            "companyID": 2,
+            "jobID": 46944
+        },
+        "date_triggered": "2019-12-20T15:21:00+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
+  (8, 0, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.deleted",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #46944 has been deleted.",
+        "name": "Job",
+        "action": "deleted",
+        "reference": {
+            "companyID": 2,
+            "jobID": 0
+        },
+        "date_triggered": "2019-12-20T15:21:00+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
+  (9, 4213, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.schedule.created",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job schedule #530 has been created.",
+        "name": "Job schedule",
+        "action": "created",
+        "reference": {
+            "companyID": 2,
+            "jobID": 4213,
+            "scheduleID": 530,
+            "sectionID": 2362,
+            "costCenterID": 2634
+        },
+        "date_triggered": "2019-12-22T07:58:37+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new'),
+  (10, 4213, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.schedule.created",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job schedule #530 has been created.",
+        "name": "Job schedule",
+        "action": "created",
+        "reference": {
+            "companyID": 2,
+            "jobID": 4213,
+            "scheduleID": 530,
+            "sectionID": 2362,
+            "costCenterID": 2634
+        },
+        "date_triggered": "2019-12-22T07:58:37+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new');

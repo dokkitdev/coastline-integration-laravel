@@ -15,6 +15,7 @@
         "date": null,
         "handler": "ServiceConnectWebhook",
         "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11"
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null
     }
 ]
