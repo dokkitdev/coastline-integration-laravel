@@ -31,10 +31,10 @@ class ServiceConnectApiClient extends BaseApiClient
                 ],
             ],
             'ContractExternalId' => 'CHL Contractors',
-            'TargetDateUtc' => $job['DueDate'],
+            'TargetDateUtc' => $this->getValue($job['DueDate'], 'null'),
             'PriorityExternalId' => $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.Name')),
             'OrderStatus' => 4,
-            'JobDescription' => $job['Description'],
+            'JobDescription' => $this->getValue($job['Description'], 'null'),
             'JobCodes' => [
                 [
                     'Code' => '001101',
@@ -49,6 +49,13 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
+    }
+
+    protected function getValue($value, $default)
+    {
+        $value = trim($value);
+
+        return empty($value) ? 'null' : $value;
     }
 
     public function refreshToken()
