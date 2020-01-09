@@ -25,14 +25,16 @@ class TransactionLogRepository extends BaseRepository
             ->getSearchResults();
     }
 
-    public function getWebhooksForHandle()
+    public function getWebhooksForHandle($action)
     {
         return $this
             ->getQuery()
             ->where('handler', 'SimproWebhook')
             ->where('status', Response::HTTP_OK)
             ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->where('response->ID', $action)
             ->orderBy('id', 'asc')
+            ->limit(3)
             ->get();
     }
 
