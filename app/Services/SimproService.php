@@ -45,6 +45,18 @@ class SimproService extends EntityService
         ]);
     }
 
+    public function checkJobsCustomer($data)
+    {
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
+
+        $job = $this->apiClient->getJob($companyId, $jobId);
+
+        $customerId = $job['Customer']['ID'];
+
+        return $customerId == env('SIMPRO_CUSTOMER_ID');
+    }
+
     public function webhookHandler($data)
     {
         $this->apiClient->refreshToken();

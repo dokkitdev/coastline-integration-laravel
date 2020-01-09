@@ -14,6 +14,13 @@ trait SimproTestTrait
     {
         return [
             [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
                 'response' => [
@@ -33,6 +40,13 @@ trait SimproTestTrait
     public function mockScheduleCreatedSuccessRequests()
     {
         return [
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -89,6 +103,27 @@ trait SimproTestTrait
     {
         return [
             [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
                 'response' => [
@@ -136,6 +171,13 @@ trait SimproTestTrait
     public function mockJobUpdatedSuccessRequests()
     {
         return [
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -206,12 +248,40 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
         ];
     }
 
     public function mockJobCreatedSuccessWorkflow2Requests()
     {
         return [
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -293,6 +363,20 @@ trait SimproTestTrait
     public function mockJobCreatedSuccessWorkflow1Requests()
     {
         return [
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
