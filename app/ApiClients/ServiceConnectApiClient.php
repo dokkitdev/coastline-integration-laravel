@@ -32,7 +32,7 @@ class ServiceConnectApiClient extends BaseApiClient
             ],
             'ContractExternalId' => 'CHL Contractors',
             'TargetDateUtc' => $job['DueDate'],
-            'PriorityExternalId' => $this->getPriorityExternalId($job['ResponseTime']['Name']),
+            'PriorityExternalId' => $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.Name')),
             'OrderStatus' => 4,
             'JobDescription' => $job['Description'],
             'JobCodes' => [
