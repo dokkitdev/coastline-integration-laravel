@@ -21,7 +21,6 @@ class SimproService extends EntityService
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
-    protected $entity;
 
     public function __construct()
     {
@@ -35,16 +34,23 @@ class SimproService extends EntityService
         return hash_equals($header, hash_hmac('sha1', $body, env('SIMPRO_WEBHOOK_SECRET')));
     }
 
-    public function webhookHandler($data)
+    public function saveWebhook($data)
     {
-        $this->entity = $this->transactionLogService->create([
+        $this->transactionLogService->create([
             'job_id' => Arr::get($data, 'reference.jobID'),
             'response' => $data,
             'status' => Response::HTTP_OK,
-            'handler' => 'SimproWebhook'
+            'handler' => 'SimproWebhook',
+            'handle_status' => TransactionLogService::HANDLE_STATUS_NEW
         ]);
+    }
 
-        switch ($data['ID']) {
+    public function webhookHandler($data)
+    {
+        $this->apiClient->refreshToken();
+        $this->serviceConnectApiClient->refreshToken();
+
+        switch ($data['response']['ID']) {
             case 'job.created':
                 $this->jobCreated($data);
                 break;
@@ -62,8 +68,8 @@ class SimproService extends EntityService
 
     protected function scheduleCreated($data)
     {
-        $companyId = $data['reference']['companyID'];
-        $jobId = $data['reference']['jobID'];
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
@@ -79,16 +85,16 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-
-        return true;
     }
 
     protected function jobDeleted($data)
     {
+        $jobId = $data['job_id'];
+
         $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
             'GetJob',
-            $this->entity['id'],
-            $this->entity['job_id']
+            $data['id'],
+            $jobId
         );
 
         if (!$beforeLogged) {
@@ -98,8 +104,8 @@ class SimproService extends EntityService
         $beforeLoggedJob = $beforeLogged['response'];
 
         $siteId = $beforeLoggedJob['Site']['ID'];
-        $companyId = $data['reference']['companyID'];
-        $site = $this->apiClient->getSite($companyId, $siteId, $this->entity['job_id']);
+        $companyId = $data['response']['reference']['companyID'];
+        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
@@ -111,17 +117,15 @@ class SimproService extends EntityService
             'Comments' => '06 Cancel Order'
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
-
-        return true;
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
     }
 
     protected function jobUpdated($data)
     {
         $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
             'GetJob',
-            $this->entity['id'],
-            $this->entity['job_id']
+            $data['id'],
+            $data['job_id']
         );
 
         if (!$beforeLogged) {
@@ -130,22 +134,23 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $companyId = $data['reference']['companyID'];
-        $jobId = $data['reference']['jobID'];
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
+
         $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         if (($job['Stage'] != 'Archived') && ($job['Stage'] != $beforeLoggedJob['Stage'])) {
-            $this->stageChanged($job, $site);
+            $this->stageChanged($job, $site, $jobId);
         }
 
         if ($job['Tags'] != $beforeLoggedJob['Tags']) {
-            $this->tagsChanged($job, $beforeLoggedJob, $site);
+            $this->tagsChanged($job, $beforeLoggedJob, $site, $jobId);
         }
     }
 
-    protected function stageChanged($job, $site)
+    protected function stageChanged($job, $site, $jobId)
     {
         $categoryExternalId = $this->getCategoryExternalId($job['Stage']);
 
@@ -159,10 +164,10 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
     }
 
-    protected function tagsChanged($job, $beforeLoggedJob, $site)
+    protected function tagsChanged($job, $beforeLoggedJob, $site, $jobId)
     {
         $tags = $job['Tags'];
         $beforeLoggedTagIDs = Arr::pluck($beforeLoggedJob['Tags'], 'ID');
@@ -182,14 +187,14 @@ class SimproService extends EntityService
                 'Comments' => '03 No access'
             ];
 
-            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $this->entity['job_id']);
+            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
     }
 
     protected function jobCreated($data)
     {
-        $companyId = $data['reference']['companyID'];
-        $jobId = $data['reference']['jobID'];
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 

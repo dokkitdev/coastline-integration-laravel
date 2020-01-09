@@ -10,7 +10,7 @@ class SimproController extends Controller
 {
     public function webhook(WebhookRequest $request, SimproService $service)
     {
-        $service->webhookHandler($request->onlyValidated());
+        $service->saveWebhook($request->onlyValidated());
 
         return response('', Response::HTTP_NO_CONTENT);
     }

@@ -12,7 +12,7 @@ trait SimproTestTrait
 
     public function mockScheduleCreatedExceptionRequests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -27,12 +27,12 @@ trait SimproTestTrait
                     'fixture' => 'GetJob_response_error.json'
                 ]
             ]
-        ]);
+        ];
     }
 
     public function mockScheduleCreatedSuccessRequests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -82,12 +82,12 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ]
-        ]);
+        ];
     }
 
     public function mockJobDeletedSuccessRequests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -130,12 +130,12 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ]
-        ]);
+        ];
     }
 
     public function mockJobUpdatedSuccessRequests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -206,12 +206,12 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
-        ]);
+        ];
     }
 
     public function mockJobCreatedSuccessWorkflow2Requests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -287,12 +287,12 @@ trait SimproTestTrait
                     'fixture' => 'PatchJobCustomField_response_success.json'
                 ]
             ],
-        ]);
+        ];
     }
 
     public function mockJobCreatedSuccessWorkflow1Requests()
     {
-        $this->mockHttpRequestService([
+        return [
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -452,7 +452,7 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
-        ]);
+        ];
     }
 
     protected function getSimproTokenArguments()
@@ -512,6 +512,13 @@ trait SimproTestTrait
                 'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
             ])
         ];
+    }
+
+    public function collapseMocks(array $requestsChain = [])
+    {
+        $collapsedRequests = collect($requestsChain)->collapse()->toArray();
+
+        $this->mockHttpRequestService($collapsedRequests);
     }
 
     protected function mockHttpRequestService(array $requestsChain = [], $className = HttpRequestService::class)

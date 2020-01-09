@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Services\TransactionLogService;
 use RonasIT\Support\Repositories\BaseRepository;
 use App\Models\TransactionLog;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +23,19 @@ class TransactionLogRepository extends BaseRepository
             ->searchQuery($filters)
             ->with()
             ->getSearchResults();
+    }
+
+    public function getWebhooksForHandle($action)
+    {
+        return $this
+            ->getQuery()
+            ->where('handler', 'SimproWebhook')
+            ->where('status', Response::HTTP_OK)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->where('response->ID', $action)
+            ->orderBy('id', 'asc')
+            ->limit(3)
+            ->get();
     }
 
     public function getBeforeLogged($handler, $exceptionId, $jobId)

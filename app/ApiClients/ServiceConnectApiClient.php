@@ -51,6 +51,11 @@ class ServiceConnectApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
     }
 
+    public function refreshToken()
+    {
+        $this->token = null;
+    }
+
     public function salesOrderPatch($job, $jobId)
     {
         $data = [
