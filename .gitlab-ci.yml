@@ -51,6 +51,7 @@ tests:
     APP_URL: http://localhost
     DATA_COLLECTOR_KEY: coastline-integration-laravel
     APP_NAME: Laravel
+    SIMPRO_CUSTOMER_ID: 13107
     SIMPRO_WEBHOOK_SECRET: secret
     SIMPRO_API_URL: https://enterprise-sandbox-uk.simprosuite.com/
     SIMPRO_CLIENT_ID: 3f9f54e78b4adea956c14f6582b5cd

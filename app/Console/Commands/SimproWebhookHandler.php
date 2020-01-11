@@ -43,10 +43,16 @@ class SimproWebhookHandler extends Command
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) {
                 try {
-                    $this->simproService->webhookHandler($transactionLog);
-                    $this->transactionLogService->update($transactionLog->id, [
-                        'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
-                    ]);
+                    if ($this->simproService->checkJobsCustomer($transactionLog)) {
+                        $this->simproService->webhookHandler($transactionLog);
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
+                        ]);
+                    } else {
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER
+                        ]);
+                    }
                 } catch (Exception $e) {
                     report($e);
                     $this->transactionLogService->update($transactionLog->id, [
