@@ -5,6 +5,7 @@ namespace App\Services;
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
+use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
 use Symfony\Component\HttpFoundation\Response;
@@ -135,7 +136,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
-        $beforeLogged = $this->transactionLogService->repository->getLastModifiedJob($data['job_id'], $job['DateModified']);
+        $date = Carbon::createFromFormat('Y-m-d\TH:i:s+', Arr::get($job, 'DateModified'))
+            ->format('Y-m-d H:i:s');
+
+        $beforeLogged = $this->transactionLogService->repository->getLastModifiedJob($data['job_id'], $date);
 
         if (!$beforeLogged) {
             throw new BeforeLoggedJobDoesntExistException();
