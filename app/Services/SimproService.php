@@ -103,11 +103,7 @@ class SimproService extends EntityService
     {
         $jobId = $data['job_id'];
 
-        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
-            'GetJob',
-            $data['id'],
-            $jobId
-        );
+        $beforeLogged = $this->transactionLogService->repository->getBeforeLoggedJob($jobId);
 
         if (!$beforeLogged) {
             throw new BeforeLoggedJobDoesntExistException();
@@ -134,11 +130,12 @@ class SimproService extends EntityService
 
     protected function jobUpdated($data)
     {
-        $beforeLogged = $this->transactionLogService->repository->getBeforeLogged(
-            'GetJob',
-            $data['id'],
-            $data['job_id']
-        );
+        $companyId = $data['response']['reference']['companyID'];
+        $jobId = $data['response']['reference']['jobID'];
+
+        $job = $this->apiClient->getJob($companyId, $jobId);
+
+        $beforeLogged = $this->transactionLogService->repository->getLastModifiedJob($data['job_id'], $job['DateModified']);
 
         if (!$beforeLogged) {
             throw new BeforeLoggedJobDoesntExistException();
@@ -146,10 +143,6 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $companyId = $data['response']['reference']['companyID'];
-        $jobId = $data['response']['reference']['jobID'];
-
-        $job = $this->apiClient->getJob($companyId, $jobId);
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 

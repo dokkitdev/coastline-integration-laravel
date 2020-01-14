@@ -1242,7 +1242,7 @@
             "CompletedDate": null
         },
         "status": 200,
-        "date": "Fri, 20 Dec 2019 11:30:14 GMT",
+        "date": "2019-12-20 11:30:14",
         "handler": "GetJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",

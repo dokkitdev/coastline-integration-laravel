@@ -38,15 +38,26 @@ class TransactionLogRepository extends BaseRepository
             ->get();
     }
 
-    public function getBeforeLogged($handler, $exceptionId, $jobId)
+    public function getBeforeLoggedJob($jobId)
     {
         return $this
             ->getQuery()
-            ->where('handler', $handler)
-            ->where('status', Response::HTTP_OK)
-            ->where('id', '<', $exceptionId)
             ->where('job_id', $jobId)
+            ->where('handler', 'GetJob')
+            ->where('status', Response::HTTP_OK)
             ->orderBy('id', 'desc')
+            ->first();
+    }
+
+    public function getLastModifiedJob($jobId, $date)
+    {
+        return $this
+            ->getQuery()
+            ->where('job_id', $jobId)
+            ->where('handler', 'GetJob')
+            ->where('status', Response::HTTP_OK)
+            ->where('date', '<', $date)
+            ->orderBy('date', 'desc')
             ->first();
     }
 

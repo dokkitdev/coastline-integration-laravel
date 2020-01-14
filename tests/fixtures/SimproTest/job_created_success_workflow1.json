@@ -15,7 +15,7 @@
             "scope": null
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:48 GMT",
+        "date": "2019-12-23 16:15:48",
         "handler": "GetSimproToken",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -1274,7 +1274,7 @@
             "CompletedDate": null
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:49 GMT",
+        "date": "2019-12-23 16:12:20",
         "handler": "GetJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -1296,7 +1296,7 @@
             "scope": null
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:48 GMT",
+        "date": "2019-12-23 16:15:48",
         "handler": "GetSimproToken",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2555,7 +2555,7 @@
             "CompletedDate": null
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:49 GMT",
+        "date": "2019-12-23 16:12:20",
         "handler": "GetJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2638,7 +2638,7 @@
             ]
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:51 GMT",
+        "date": "2019-12-23 16:15:51",
         "handler": "GetSite",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2662,7 +2662,7 @@
             ".expires": "Tue, 24 Dec 2019 16:15:55 GMT"
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:55 GMT",
+        "date": "2019-12-23 16:15:55",
         "handler": "GetServiceConnectToken",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2808,7 +2808,7 @@
             "SubcontractOrderId": null
         },
         "status": 201,
-        "date": "Mon, 23 Dec 2019 16:15:55 GMT",
+        "date": "2019-12-23 16:15:55",
         "handler": "SalesOrder",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2823,7 +2823,7 @@
         },
         "response": "No Content",
         "status": 204,
-        "date": "Mon, 23 Dec 2019 16:15:55 GMT",
+        "date": "2019-12-23 16:15:55",
         "handler": "PatchJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2845,7 +2845,7 @@
             "CustomerExternalId": "PARCENY019"
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:15:58 GMT",
+        "date": "2019-12-23 16:15:58",
         "handler": "BookSubcontractorOrderPost",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2860,7 +2860,7 @@
         },
         "response": "No Content",
         "status": 204,
-        "date": "Mon, 23 Dec 2019 16:15:57 GMT",
+        "date": "2019-12-23 16:15:57",
         "handler": "PatchJobCustomField",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
@@ -2888,7 +2888,7 @@
             "Codes": []
         },
         "status": 200,
-        "date": "Mon, 23 Dec 2019 16:16:01 GMT",
+        "date": "2019-12-23 16:16:01",
         "handler": "BookSubcontractorOrderPatch",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",

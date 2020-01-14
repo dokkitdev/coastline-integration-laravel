@@ -4,10 +4,12 @@ namespace App\ApiClients;
 
 use App\Exceptions\BadResponseException;
 use App\Services\TransactionLogService;
+use Carbon\Carbon;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
 use RonasIT\Support\Services\HttpRequestService;
 use Symfony\Component\HttpFoundation\Response;
+use Exception;
 
 /**
  * @property TransactionLogService $transactionLogService
@@ -37,9 +39,21 @@ abstract class BaseApiClient
 
         $content = $this->httpRequestService->parseJsonResponse($response);
 
+        try {
+            if ($handler === 'GetJob') {
+                $date = Carbon::createFromFormat('Y-m-d\TH:i:s+', Arr::get($content, 'DateModified'))
+                    ->format('Y-m-d H:i:s');
+            } else {
+                $date = Carbon::createFromFormat('D, d M Y H:i:s e', $response->getHeaderLine('Date'))
+                    ->format('Y-m-d H:i:s');
+            }
+        } catch (Exception $e) {
+            $date = null;
+        }
+
         $this->transactionLogService->create([
             'status' => $response->getStatusCode(),
-            'date' => $response->getHeaderLine('Date'),
+            'date' => $date,
             'request' => $data,
             'response' => $content ?? $response->getReasonPhrase(),
             'handler' => $handler,
