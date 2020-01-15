@@ -2,6 +2,7 @@
 
 namespace App\ApiClients;
 
+use Carbon\Carbon;
 use Illuminate\Support\Arr;
 
 class ServiceConnectApiClient extends BaseApiClient
@@ -10,6 +11,8 @@ class ServiceConnectApiClient extends BaseApiClient
 
     public function salesOrderPost($job, $site, $jobId)
     {
+        $priority = $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID'), $job['DateIssued']);
+
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
@@ -31,8 +34,8 @@ class ServiceConnectApiClient extends BaseApiClient
                 ],
             ],
             'ContractExternalId' => 'CHL Contractors',
-            'TargetDateUtc' => $this->getValue($job['DueDate'], 'null'),
-            'PriorityExternalId' => $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID')),
+            'TargetDateUtc' => $priority['TargetDateUtc'],
+            'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
             'JobDescription' => $this->getValue($job['Description'], 'null'),
             'JobCodes' => [
@@ -116,35 +119,60 @@ class ServiceConnectApiClient extends BaseApiClient
         return $response['access_token'];
     }
 
-    protected function getPriorityExternalId($responseTimeId)
+    protected function getPriorityExternalId($responseTimeId, $dateIssued)
     {
         if (env('APP_ENV') === 'production') {
             switch ($responseTimeId) {
                 case 41:
-                    return '30 Planned Works';
+                    $responseTimeId = '30 Planned Works';
+                    $days = 30;
+                    break;
                 case 1:
-                    return '01 Day Emergency';
+                    $responseTimeId = '01 Day Emergency';
+                    $days = 0;
+                    break;
                 case 2:
-                    return '05 Day Urgent';
+                    $responseTimeId = '05 Day Urgent';
+                    $days = 1;
+                    break;
                 case 3:
-                    return '20 Day Routine';
+                    $responseTimeId = '20 Day Routine';
+                    $days = 20;
+                    break;
                 default:
-                    return '60 Planned Maint';
+                    $responseTimeId = '60 Planned Maint';
+                    $days = 60;
             }
         } else {
             switch ($responseTimeId) {
                 case 65:
-                    return '30 Planned Works';
+                    $responseTimeId = '30 Planned Works';
+                    $days = 30;
+                    break;
                 case 66:
-                    return '01 Day Emergency';
+                    $responseTimeId = '01 Day Emergency';
+                    $days = 0;
+                    break;
                 case 67:
-                    return '05 Day Urgent';
+                    $responseTimeId = '05 Day Urgent';
+                    $days = 1;
+                    break;
                 case 68:
-                    return '20 Day Routine';
+                    $responseTimeId = '20 Day Routine';
+                    $days = 20;
+                    break;
                 default:
-                    return '60 Planned Maint';
+                    $responseTimeId = '60 Planned Maint';
+                    $days = 60;
             }
         }
+
+        $dateIssued = Carbon::createFromFormat('Y-m-d', $dateIssued);
+
+        return [
+            'PriorityExternalId' => $responseTimeId,
+            'TargetDateUtc' => $dateIssued->addDays($days)->format('Y-m-d')
+        ];
     }
 
     protected function getUrl($action)
