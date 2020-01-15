@@ -32,7 +32,7 @@ class ServiceConnectApiClient extends BaseApiClient
             ],
             'ContractExternalId' => 'CHL Contractors',
             'TargetDateUtc' => $this->getValue($job['DueDate'], 'null'),
-            'PriorityExternalId' => $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.Name')),
+            'PriorityExternalId' => $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID')),
             'OrderStatus' => 4,
             'JobDescription' => $this->getValue($job['Description'], 'null'),
             'JobCodes' => [
@@ -116,19 +116,34 @@ class ServiceConnectApiClient extends BaseApiClient
         return $response['access_token'];
     }
 
-    protected function getPriorityExternalId($responseTimeName)
+    protected function getPriorityExternalId($responseTimeId)
     {
-        switch (trim($responseTimeName)) {
-            case 'Planned work - No response time required':
-                return '30 Planned Works';
-            case '1 - EMERGENCY - Responsive Repair (within 4 hours)':
-                return '01 Day Emergency';
-            case '2 - URGENT - Responsive Repair (within 24 hours)':
-                return '05 Day Urgent';
-            case '3 - ROUTINE - Responsive Repairs (within 30 days)':
-                return '20 Day Routine';
-            default:
-                return '60 Planned Maint';
+        if (env('APP_ENV') === 'production') {
+            switch ($responseTimeId) {
+                case 41:
+                    return '30 Planned Works';
+                case 1:
+                    return '01 Day Emergency';
+                case 2:
+                    return '05 Day Urgent';
+                case 3:
+                    return '20 Day Routine';
+                default:
+                    return '60 Planned Maint';
+            }
+        } else {
+            switch ($responseTimeId) {
+                case 65:
+                    return '30 Planned Works';
+                case 66:
+                    return '01 Day Emergency';
+                case 67:
+                    return '05 Day Urgent';
+                case 68:
+                    return '20 Day Routine';
+                default:
+                    return '60 Planned Maint';
+            }
         }
     }
 
