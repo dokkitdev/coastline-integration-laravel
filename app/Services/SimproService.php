@@ -51,7 +51,17 @@ class SimproService extends EntityService
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
 
-        $job = $this->apiClient->getJob($companyId, $jobId);
+        if ($data['response']['ID'] === 'job.deleted') {
+            $beforeLogged = $this->transactionLogService->repository->getBeforeLoggedJob($jobId);
+
+            if (!$beforeLogged) {
+                throw new BeforeLoggedJobDoesntExistException();
+            }
+
+            $job = $beforeLogged['response'];
+        } else {
+            $job = $this->apiClient->getJob($companyId, $jobId);
+        }
 
         $customerId = $job['Customer']['ID'];
 
