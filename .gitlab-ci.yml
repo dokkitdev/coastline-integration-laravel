@@ -5,7 +5,7 @@ stages:
 
 variables:
   CI_PROJECT_NAME: coastline-integration-laravel
-  DOMAIN: api.coastline.ronasit.com
+  DOMAIN: api.coastline.dokkit.co.uk
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
   CHART_VERSION: &ref 7.0.7
