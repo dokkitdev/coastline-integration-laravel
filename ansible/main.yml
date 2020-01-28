@@ -68,9 +68,9 @@ caddy_config: |
          index index.php
   }
   rewrite {
-  if {path} not_match ^\/wp-admin
-  to {path} {path}/ /index.php?_url={uri}
-  }
+    if {file} not favicon.ico
+      to {path} {path}/ /index.php?{query}
+    }
   }
 
 caddy_log_file: error.log
