@@ -128,3 +128,11 @@ deploy_staging:
   only:
     - master
 
+deploy_production:
+  extends: .deploy_ansible
+  environment:
+    name: "production"
+    url: https://api.bfcannon.co.uk
+  only:
+    - production
+    
