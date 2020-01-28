@@ -72,6 +72,11 @@ caddy_config: |
       to {path} {path}/ /index.php?{query}
     }
   }
+  {{ app_host }}/metabase {
+    proxy / http://localhost:3000/ {
+      transparent
+    }
+  }
 
 caddy_log_file: error.log
 caddy_systemd_capabilities_enabled: True
