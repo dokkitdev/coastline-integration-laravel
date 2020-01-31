@@ -5,8 +5,8 @@ caddy: true
 php: true
 composer: true
 migrations: true
-cronjob: false
-worker: false
+cronjob: true
+worker: true
 mysql: false
 postgres: false
 redis: false
