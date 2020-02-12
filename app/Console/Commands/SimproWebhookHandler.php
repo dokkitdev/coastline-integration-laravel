@@ -43,7 +43,7 @@ class SimproWebhookHandler extends Command
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) use ($action) {
                 try {
-                    if ($action === 'job.updated' && empty($transactionLog['cp12_job'])) {
+                    if (($action === 'job.updated') && empty($transactionLog['cp12_job'])) {
                         $result = $this->simproService->doCP12Job($transactionLog);
 
                         $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
