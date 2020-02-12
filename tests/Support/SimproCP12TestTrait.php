@@ -130,40 +130,40 @@ trait SimproCP12TestTrait
                     'fixture' => 'GetAssetServiceLevels_success.json'
                 ]
             ],
-//            [
-//                'type' => 'patch',
-//                'arguments' => [
-//                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/serviceLevels/75'),
-//                    $this->equalTo([
-//                        'ServiceDate' => '2020-08-02'
-//                    ]),
-//                    $this->equalTo([
-//                        'Accept' => 'application/json',
-//                        'Content-Type' => 'application/json',
-//                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
-//                    ])
-//                ],
-//                'response' => [
-//                    'fixture' => 'PatchAssetServiceLevels_success.json'
-//                ]
-//            ],
-//            [
-//                'type' => 'patch',
-//                'arguments' => [
-//                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/46974/customFields/47'),
-//                    $this->equalTo([
-//                        'Value' => '2018-11-11'
-//                    ]),
-//                    $this->equalTo([
-//                        'Accept' => 'application/json',
-//                        'Content-Type' => 'application/json',
-//                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
-//                    ])
-//                ],
-//                'response' => [
-//                    'fixture' => 'PatchJobCustomField_success.json'
-//                ]
-//            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/serviceLevels/75'),
+                    $this->equalTo([
+                        'ServiceDate' => '2020-08-02'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchAssetServiceLevels_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/46974/customFields/47'),
+                    $this->equalTo([
+                        'Value' => '2018-11-11'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJobCustomField_success.json'
+                ]
+            ],
             [
                 'type' => 'get',
                 'arguments' => [

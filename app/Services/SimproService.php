@@ -75,21 +75,23 @@ class SimproService extends EntityService
 
         $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId);
 
-        //$this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
-
         $customField = $this->filterCP12CustomField($job['CustomFields']);
         $customFieldId = $customField['CustomField']['ID'];
         $nowDate = Carbon::now()->format('Y-m-d');
-        //$this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $nowDate);
 
-        $this->transactionLogService->repository->update($data['id'], [
-            'cp12_job_result' => [
-                'last_test_date' => $lastTestDate,
-                'last_service_date' => $lastServiceDate,
-                'service_level_id' => $serviceLevelId,
-                'service_date' => $serviceDate->format('Y-m-d')
-            ]
-        ]);
+        if (config('app.cp12_job_do') === true) {
+            $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
+            $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $nowDate);
+        } else {
+            $this->transactionLogService->repository->update($data['id'], [
+                'cp12_job_result' => [
+                    'last_test_date' => $lastTestDate,
+                    'last_service_date' => $lastServiceDate,
+                    'service_level_id' => $serviceLevelId,
+                    'service_date' => $serviceDate->format('Y-m-d')
+                ]
+            ]);
+        }
 
         return true;
     }
