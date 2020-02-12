@@ -64,7 +64,7 @@ class SimproApiClient extends BaseApiClient
     {
         $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/assets/{$assetId}/serviceLevels/{$serviceLevelId}");
         $data = [
-            "ServiceDate" => $serviceDate->format('Y-m-d')
+            'ServiceDate' => $serviceDate->format('Y-m-d')
         ];
 
         return $this->makeRequest($jobId, 'patch', 'PatchAssetServiceLevels', $data, $url);
