@@ -102,14 +102,14 @@ class ServiceConnectApiClient extends BaseApiClient
             return $this->token;
         }
 
-        $url = env('SERVICE_CONNECT_API_URL') . 'token';
+        $url = config('app.service_connect_api_url') . 'token';
         $headers = [
             'Content-Type' => 'application/x-www-form-urlencoded'
         ];
         $data = [
-            'grant_type' => env('SERVICE_CONNECT_GRANT_TYPE'),
-            'username' => env('SERVICE_CONNECT_USERNAME'),
-            'password' => env('SERVICE_CONNECT_PASSWORD')
+            'grant_type' => config('app.service_connect_grant_type'),
+            'username' => config('app.service_connect_username'),
+            'password' => config('app.service_connect_password')
         ];
 
         $response = $this->makeRequest($jobId, 'post', 'GetServiceConnectToken', $data, $url, $headers);
@@ -121,7 +121,7 @@ class ServiceConnectApiClient extends BaseApiClient
 
     protected function getPriorityExternalId($responseTimeId, $dateIssued)
     {
-        if (env('APP_ENV') === 'production') {
+        if (config('app.env') === 'production') {
             switch ($responseTimeId) {
                 case 41:
                     $responseTimeId = '30 Planned Works';
@@ -177,7 +177,7 @@ class ServiceConnectApiClient extends BaseApiClient
 
     protected function getUrl($action)
     {
-        return env('SERVICE_CONNECT_API_URL') . "API/{$action}";
+        return config('app.service_connect_api_url') . "API/{$action}";
     }
 
     protected function getHeaders($jobId = null)

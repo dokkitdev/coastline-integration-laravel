@@ -2,6 +2,23 @@
 
 return [
 
+    'simpro_webhook_secret' => env('SIMPRO_WEBHOOK_SECRET'),
+    'simpro_customer_id' => env('SIMPRO_CUSTOMER_ID'),
+
+    'simpro_asset_type_id' => env('SIMPRO_ASSET_TYPE_ID'),
+
+    'simpro_api_url' => env('SIMPRO_API_URL'),
+    'simpro_client_id' => env('SIMPRO_CLIENT_ID'),
+    'simpro_client_secret' => env('SIMPRO_CLIENT_SECRET'),
+    'simpro_grant_type' => env('SIMPRO_GRANT_TYPE'),
+
+    'service_connect_api_url' => env('SERVICE_CONNECT_API_URL'),
+    'service_connect_username' => env('SERVICE_CONNECT_USERNAME'),
+    'service_connect_password' => env('SERVICE_CONNECT_PASSWORD'),
+    'service_connect_grant_type' => env('SERVICE_CONNECT_GRANT_TYPE'),
+
+    'blueflame_email' => env('BLUEFLAME_EMAIL'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Name

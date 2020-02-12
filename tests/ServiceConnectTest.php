@@ -22,7 +22,7 @@ class ServiceConnectTest extends TestCase
 
         $this->assertMailEquals(AuthorizedOrderMail::class, [
             [
-                'emails' => env('BLUEFLAME_EMAIL'),
+                'emails' => config('app.blueflame_email'),
                 'fixture' => 'authorised_order.html',
                 'subject' => 'Authorized CHL Work Order',
             ]
