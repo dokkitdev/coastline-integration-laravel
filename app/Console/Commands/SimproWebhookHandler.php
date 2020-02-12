@@ -45,15 +45,12 @@ class SimproWebhookHandler extends Command
                 try {
                     if ($action === 'job.updated' && empty($transactionLog['cp12_job'])) {
                         $result = $this->simproService->doCP12Job($transactionLog);
-                        if ($result === true) {
-                            $this->transactionLogService->update($transactionLog->id, [
-                                'cp12_job' => TransactionLogService::CP12_JOB_SUCCESS
-                            ]);
-                        } else {
-                            $this->transactionLogService->update($transactionLog->id, [
-                                'cp12_job' => TransactionLogService::CP12_JOB_FALSE
-                            ]);
-                        }
+
+                        $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
+
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'cp12_job' => $transactionStatus
+                        ]);
                     }
                 } catch (Exception $e) {
                     report($e);
