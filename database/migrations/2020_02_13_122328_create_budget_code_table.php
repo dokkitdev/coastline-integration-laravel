@@ -15,7 +15,7 @@ class CreateBudgetCodeTable extends Migration
             $table->string('external_id');
         });
 
-        $json = file_get_contents('storage/app/budget_codes.json');
+        $json = file_get_contents('storage/budget_codes.json');
         $budgetCodes = json_decode($json, true);
 
         DB::table('budget_codes')->insert($budgetCodes);
