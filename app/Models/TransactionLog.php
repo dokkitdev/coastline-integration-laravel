@@ -17,7 +17,9 @@ class TransactionLog extends Model
         'status',
         'date',
         'handler',
-        'handle_status'
+        'handle_status',
+        'cp12_job',
+        'cp12_job_result'
     ];
 
     protected $hidden = ['pivot'];
@@ -25,5 +27,6 @@ class TransactionLog extends Model
     protected $casts = [
         'request' => 'array',
         'response' => 'array',
+        'cp12_job_result' => 'array'
     ];
 }

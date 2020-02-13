@@ -15,6 +15,10 @@ class TransactionLogService extends EntityService
     const HANDLE_STATUS_SUCCESS = 'success';
     const HANDLE_STATUS_WRONG_CUSTOMER = 'wrong_customer';
 
+    const CP12_JOB_ERROR = 'error';
+    const CP12_JOB_SUCCESS = 'success';
+    const CP12_JOB_FALSE = 'false';
+
     public function __construct()
     {
         $this->setRepository(TransactionLogRepository::class);
