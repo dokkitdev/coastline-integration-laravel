@@ -112,3 +112,6 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "date_triggered": "2019-12-22T07:58:37+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', null);
+
+INSERT INTO budget_codes(id, name, work_stream, external_id) VALUES
+  (34, 'Gas Responsive Repair', 'HeatCare', 'COSTCATEGORY-1016');
