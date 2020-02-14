@@ -56,7 +56,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'ItemValue' => Arr::get($job, 'Sections.0.CostCenters.0.Total.ExTax')
                 ]
             ],
-            'AutoCreateJobCodesForOrder' => true,
+            'AutoCreateJobCodesForOrder' => false,
             'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
             'WorkStream' => $budgetCode['external_id']
         ];
