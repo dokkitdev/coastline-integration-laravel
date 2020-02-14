@@ -2719,7 +2719,7 @@
                     "ItemValue": 0
                 }
             ],
-            "AutoCreateJobCodesForOrder": true,
+            "AutoCreateJobCodesForOrder": false,
             "TwoToAttend": false,
             "WorkStream": "COSTCATEGORY-1016"
         },
