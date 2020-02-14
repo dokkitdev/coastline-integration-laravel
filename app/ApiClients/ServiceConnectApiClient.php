@@ -2,6 +2,7 @@
 
 namespace App\ApiClients;
 
+use App\Services\BudgetCodeService;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 
@@ -12,6 +13,10 @@ class ServiceConnectApiClient extends BaseApiClient
     public function salesOrderPost($job, $site, $jobId)
     {
         $priority = $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID'), $job['DateIssued']);
+
+        $budgetCodeService = app(BudgetCodeService::class);
+        $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
+        $budgetCode = $budgetCodeService->find($costCenterId);
 
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
@@ -33,22 +38,24 @@ class ServiceConnectApiClient extends BaseApiClient
                     'EmailAddress' => $site['PrimaryContact']['Email']
                 ],
             ],
-            'ContractExternalId' => 'CHL Contractors',
+            'ContractExternalId' => (config('app.env') === 'production') ? 'CHL Blueflame' : 'CHL Contractors',
             'TargetDateUtc' => $priority['TargetDateUtc'],
             'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
             'JobDescription' => $this->getValue($job['Description'], 'null'),
             'JobCodes' => [
                 [
-                    'Code' => '001101',
-                    'Description' => Arr::get($job, 'Sections.0.CostCenters.0.Name'),
-                    'ShortDescription' => Arr::get($job, 'Sections.0.CostCenters.0.Name'),
+                    'Code' => $budgetCode['external_id'],
+                    'Description' => $budgetCode['work_stream'],
+                    'ShortDescription' => $budgetCode['name'],
                     'StandardMinuteValue' => 60,
-                    'Quantity' => 1
+                    'Quantity' => 1,
+                    'ItemValue' => Arr::get($job, 'Sections.0.CostCenters.0.Total.ExTax')
                 ]
             ],
             'AutoCreateJobCodesForOrder' => true,
-            'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value')
+            'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
+            'WorkStream' => $budgetCode['external_id']
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
