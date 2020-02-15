@@ -16,7 +16,10 @@ class ServiceConnectApiClient extends BaseApiClient
 
         $budgetCodeService = app(BudgetCodeService::class);
         $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
-        $budgetCode = $budgetCodeService->find($costCenterId);
+        $budgetCode = $budgetCodeService->first([
+            'code_id' => $costCenterId,
+            'sandbox' => !(config('app.env') === 'production')
+        ]);
 
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
@@ -38,7 +41,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'EmailAddress' => $site['PrimaryContact']['Email']
                 ],
             ],
-            'ContractExternalId' => (config('app.env') === 'production') ? 'CHL Blueflame' : 'CHL Contractors',
+            'ContractExternalId' => 'CHL Blueflame',
             'TargetDateUtc' => $priority['TargetDateUtc'],
             'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
@@ -53,7 +56,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'ItemValue' => Arr::get($job, 'Sections.0.CostCenters.0.Total.ExTax')
                 ]
             ],
-            'AutoCreateJobCodesForOrder' => true,
+            'AutoCreateJobCodesForOrder' => false,
             'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
             'WorkStream' => $budgetCode['external_id']
         ];

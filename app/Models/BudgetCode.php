@@ -10,9 +10,11 @@ class BudgetCode extends Model
     use ModelTrait;
 
     protected $fillable = [
+        'code_id',
         'name',
         'work_stream',
-        'external_id'
+        'external_id',
+        'sandbox'
     ];
 
     protected $hidden = ['pivot'];
