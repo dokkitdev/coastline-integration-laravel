@@ -59,22 +59,24 @@ class SimproWebhookHandler extends Command
                     ]);
                 }
 
-                try {
-                    if ($this->simproService->checkJobsCustomer($transactionLog)) {
-                        $this->simproService->webhookHandler($transactionLog);
+                if (config('app.simpro_job_do') === true) {
+                    try {
+                        if ($this->simproService->checkJobsCustomer($transactionLog)) {
+                            $this->simproService->webhookHandler($transactionLog);
+                            $this->transactionLogService->update($transactionLog->id, [
+                                'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
+                            ]);
+                        } else {
+                            $this->transactionLogService->update($transactionLog->id, [
+                                'handle_status' => TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER
+                            ]);
+                        }
+                    } catch (Exception $e) {
+                        report($e);
                         $this->transactionLogService->update($transactionLog->id, [
-                            'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
-                        ]);
-                    } else {
-                        $this->transactionLogService->update($transactionLog->id, [
-                            'handle_status' => TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER
+                            'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
                         ]);
                     }
-                } catch (Exception $e) {
-                    report($e);
-                    $this->transactionLogService->update($transactionLog->id, [
-                        'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
-                    ]);
                 }
             });
     }
