@@ -122,7 +122,7 @@ class SimproTest extends TestCase
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::whereBetween('id', [19, 27])->get()->toArray();
+        $transactionLog = TransactionLog::whereBetween('id', [19, 27])->orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('job_updated_webhook_success.json', $transactionLog);
     }
@@ -156,7 +156,7 @@ class SimproTest extends TestCase
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::whereBetween('id', [33, 39])->get()->toArray();
+        $transactionLog = TransactionLog::whereBetween('id', [33, 39])->orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('schedule_created_webhook_success.json', $transactionLog);
     }

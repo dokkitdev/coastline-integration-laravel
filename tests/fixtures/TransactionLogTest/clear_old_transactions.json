@@ -1246,6 +1246,8 @@
         "handler": "GetJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
     }
 ]

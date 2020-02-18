@@ -41,23 +41,43 @@ class SimproWebhookHandler extends Command
         $webhooks = $this->transactionLogService->getWebhooksForHandle($action);
 
         $webhooks->sortBy($sortBy)
-            ->each(function ($transactionLog) {
+            ->each(function ($transactionLog) use ($action) {
                 try {
-                    if ($this->simproService->checkJobsCustomer($transactionLog)) {
-                        $this->simproService->webhookHandler($transactionLog);
+                    if (($action === 'job.updated') && empty($transactionLog['cp12_job'])) {
+                        $result = $this->simproService->doCP12Job($transactionLog);
+
+                        $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
+
                         $this->transactionLogService->update($transactionLog->id, [
-                            'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
-                        ]);
-                    } else {
-                        $this->transactionLogService->update($transactionLog->id, [
-                            'handle_status' => TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER
+                            'cp12_job' => $transactionStatus
                         ]);
                     }
                 } catch (Exception $e) {
                     report($e);
                     $this->transactionLogService->update($transactionLog->id, [
-                        'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
+                        'cp12_job' => TransactionLogService::CP12_JOB_ERROR
                     ]);
+                }
+
+                if (config('app.simpro_job_do') === true) {
+                    try {
+                        if ($this->simproService->checkJobsCustomer($transactionLog)) {
+                            $this->simproService->webhookHandler($transactionLog);
+
+                            $transactionStatus = TransactionLogService::HANDLE_STATUS_SUCCESS;
+                        } else {
+                            $transactionStatus = TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER;
+                        }
+
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => $transactionStatus
+                        ]);
+                    } catch (Exception $e) {
+                        report($e);
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
+                        ]);
+                    }
                 }
             });
     }
