@@ -7,6 +7,7 @@ return [
 
     'simpro_asset_type_id' => env('SIMPRO_ASSET_TYPE_ID'),
     'cp12_job_do' => env('CP12_JOB_DO', false),
+    'simpro_job_do' => env('SIMPRO_JOB_DO', false),
 
     'simpro_api_url' => env('SIMPRO_API_URL'),
     'simpro_client_id' => env('SIMPRO_CLIENT_ID'),

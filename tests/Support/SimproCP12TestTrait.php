@@ -184,6 +184,112 @@ trait SimproCP12TestTrait
         ]);
     }
 
+    public function mockCP12JobUpdatedWithoutJobRequests()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/oauth2/token'),
+                    $this->equalTo([
+                        'grant_type' => 'client_credentials',
+                        'client_id' => '3f9f54e78b4adea956c14f6582b5cd',
+                        'client_secret' => 'e6acde1064',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetSimproToken_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
+                    $this->equalTo([
+                        'display' => 'all',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer f0c7096584aa8a24cff2e7293f08ceeb6acbd2ed',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetJob_4213.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/46974'),
+                    $this->equalTo([
+                        'display' => 'all',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetJob_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/customerAssets/'),
+                    $this->equalTo([
+                        'Site.ID' => 24106,
+                        'AssetType.ID' => 149
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAssetType_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235'),
+                    $this->equalTo(null),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAsset_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/serviceLevels/'),
+                    $this->equalTo(null),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAssetServiceLevels_success.json'
+                ]
+            ],
+        ]);
+    }
+
     protected function mockHttpRequestService(array $requestsChain = [], $className = HttpRequestService::class)
     {
         $mock = $this->createHttpRequestServiceMock([], $className);
