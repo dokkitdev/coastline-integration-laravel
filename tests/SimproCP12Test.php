@@ -18,9 +18,6 @@ class SimproCP12Test extends TestCase
         $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('cp_12_job_updated.json', $transactionLog);
-
-        $this->assertEquals(true, config('app.cp12_job_do'));
-        $this->assertEquals(true, config('app.simpro_job_do'));
     }
 
     public function testJobUpdatedWithoutJob()
@@ -35,8 +32,5 @@ class SimproCP12Test extends TestCase
         $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('cp_12_job_updated_without_job.json', $transactionLog);
-
-        $this->assertEquals(false, config('app.cp12_job_do'));
-        $this->assertEquals(false, config('app.simpro_job_do'));
     }
 }

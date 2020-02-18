@@ -63,14 +63,15 @@ class SimproWebhookHandler extends Command
                     try {
                         if ($this->simproService->checkJobsCustomer($transactionLog)) {
                             $this->simproService->webhookHandler($transactionLog);
-                            $this->transactionLogService->update($transactionLog->id, [
-                                'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS
-                            ]);
+
+                            $transactionStatus = TransactionLogService::HANDLE_STATUS_SUCCESS;
                         } else {
-                            $this->transactionLogService->update($transactionLog->id, [
-                                'handle_status' => TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER
-                            ]);
+                            $transactionStatus = TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER;
                         }
+
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => $transactionStatus
+                        ]);
                     } catch (Exception $e) {
                         report($e);
                         $this->transactionLogService->update($transactionLog->id, [
