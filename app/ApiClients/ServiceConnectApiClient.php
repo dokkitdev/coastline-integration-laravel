@@ -66,8 +66,8 @@ class ServiceConnectApiClient extends BaseApiClient
                     'Description' => $budgetCode['work_stream'],
                     'ShortDescription' => $budgetCode['name'],
                     'StandardMinuteValue' => 60,
-                    'Quantity' => 1,
-                    'ItemValue' => Arr::get($job, 'Total.ExTax', 0)
+                    'Quantity' => Arr::get($job, 'Total.ExTax', 0),
+                    'ItemValue' => 1
                 ]
             ],
             'AutoCreateJobCodesForOrder' => false,

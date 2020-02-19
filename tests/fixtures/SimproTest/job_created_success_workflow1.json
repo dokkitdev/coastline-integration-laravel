@@ -2715,8 +2715,8 @@
                     "Description": "HeatCare",
                     "ShortDescription": "Gas Responsive Repair",
                     "StandardMinuteValue": 60,
-                    "Quantity": 1,
-                    "ItemValue": 0
+                    "Quantity": 0,
+                    "ItemValue": 1
                 }
             ],
             "AutoCreateJobCodesForOrder": false,
