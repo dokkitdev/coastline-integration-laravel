@@ -10,6 +10,20 @@ class ServiceConnectApiClient extends BaseApiClient
 {
     protected $token = null;
 
+    protected $jobCodes = [
+        'COSTCATEGORY-1032' => 'BLF011',
+        'COSTCATEGORY-1064' => 'BLF011',
+        'COSTCATEGORY-1011' => 'EI001',
+        'COSTCATEGORY-1013' => 'BLF012',
+        'COSTCATEGORY-1041' => 'ELC001',
+        'COSTCATEGORY-1016' => 'BLF011',
+        'COSTCATEGORY-1051' => 'BLF014',
+        'COSTCATEGORY-1008' => 'GSCA001',
+        'COSTCATEGORY-1001' => 'GSC001',
+        'COSTCATEGORY-1810' => 'HC030',
+        'COSTCATEGORY-1067' => 'BLF013',
+    ];
+
     public function salesOrderPost($job, $site, $jobId)
     {
         $priority = $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID'), $job['DateIssued']);
@@ -48,7 +62,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'JobDescription' => $this->getValue($job['Description'], 'null'),
             'JobCodes' => [
                 [
-                    'Code' => $budgetCode['external_id'],
+                    'Code' => $this->getJobCode($budgetCode['external_id']),
                     'Description' => $budgetCode['work_stream'],
                     'ShortDescription' => $budgetCode['name'],
                     'StandardMinuteValue' => 60,
@@ -197,5 +211,16 @@ class ServiceConnectApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId)
         ];
+    }
+
+    protected function getJobCode($externalId)
+    {
+        if (!empty($this->jobCodes[$externalId])) {
+            $jobCode = $this->jobCodes[$externalId];
+        } else {
+            $jobCode = $externalId;
+        }
+
+        return $jobCode;
     }
 }
