@@ -54,6 +54,7 @@ tests:
     CP12_JOB_DO: "true"
     SIMPRO_JOB_DO: "true"
     SIMPRO_ASSET_TYPE_ID: 149
+    SIMPRO_ASSET_CUSTOM_FIELD_ID: 357
     SIMPRO_CUSTOMER_ID: 13107
     SIMPRO_WEBHOOK_SECRET: secret
     SIMPRO_API_URL: https://enterprise-sandbox-uk.simprosuite.com/
