@@ -391,9 +391,17 @@ class SimproService extends EntityService
 
         $lastTestDate = $asset['LastTest']['Date'];
 
-        $lastServiceDate = $asset['CustomFields'][0]['Value'];
+        $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
+        $lastServiceDate = $lastServiceDateCustomField['Value'];
 
         return [$assetId, $lastTestDate, $lastServiceDate];
+    }
+
+    protected function getLastServiceDateCustomField($assetCustomFields)
+    {
+        return collect($assetCustomFields)->first(function ($value) {
+            return $value['CustomField']['ID'] == config('app.simpro_asset_custom_field_id');
+        });
     }
 
     protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data)
