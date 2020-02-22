@@ -78,6 +78,10 @@ class SimproWebhookHandler extends Command
                             'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
                         ]);
                     }
+                } else {
+                    $this->transactionLogService->update($transactionLog->id, [
+                        'handle_status' => TransactionLogService::HANDLE_STATUS_TURNED_OFF
+                    ]);
                 }
             });
     }

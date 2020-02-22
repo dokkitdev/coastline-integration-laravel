@@ -18,7 +18,7 @@ class ServiceConnectTest extends TestCase
             'JobDescription' => 'Refurbish external...'
         ]);
 
-        $response->assertStatus(Response::HTTP_NO_CONTENT);
+        $response->assertStatus(Response::HTTP_OK);
 
         $this->assertMailEquals(AuthorizedOrderMail::class, [
             [
