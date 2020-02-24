@@ -70,6 +70,16 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'patch', 'PatchAssetServiceLevels', $data, $url);
     }
 
+    public function patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $customFieldId, $value)
+    {
+        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/assets/{$assetId}/customFields/{$customFieldId}");
+        $data = [
+            'Value' => (string) $value
+        ];
+
+        return $this->makeRequest($jobId, 'patch', 'PatchAssetCustomField', $data, $url);
+    }
+
     public function getJob($companyId, $jobId)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");

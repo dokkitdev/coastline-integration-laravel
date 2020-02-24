@@ -12,6 +12,6 @@ class ServiceConnectController extends Controller
     {
         $service->webhookHandler($request->onlyValidated());
 
-        return response('', Response::HTTP_NO_CONTENT);
+        return response('Success', Response::HTTP_OK);
     }
 }
