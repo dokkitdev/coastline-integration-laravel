@@ -289,7 +289,7 @@ class SimproService extends EntityService
             ($job['Type'] === 'Service') &&
             !empty($costCenter) &&
             !empty($customField) &&
-            empty($customFieldValue);
+            (empty($customFieldValue) || $customFieldValue != Carbon::now()->format('Y-m-d'));
     }
 
     protected function filterCP12CostCenter($jobSections)
@@ -416,6 +416,8 @@ class SimproService extends EntityService
         $nowDate = Carbon::now()->format('Y-m-d');
 
         if (config('app.cp12_job_do') === true) {
+            $assetCustomFieldId = config('app.simpro_asset_custom_field_id');
+            $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetCustomFieldId, $lastTestDate);
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
             $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $nowDate);
         }
