@@ -72,7 +72,11 @@ class ServiceConnectApiClient extends BaseApiClient
             ],
             'AutoCreateJobCodesForOrder' => false,
             'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
-            'WorkStream' => $budgetCode['external_id']
+            'WorkStream' => $budgetCode['external_id'],
+            'ContractorType' => 1,
+            'InvokeDiagnosis' => true,
+            'OutOfHours' => false,
+            'CodeTemplateId' => '1459'
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
@@ -94,7 +98,7 @@ class ServiceConnectApiClient extends BaseApiClient
     {
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
-            'ContractExternalId' => 'CHL Contractors',
+            'ContractExternalId' => 'CHL Blueflame',
             'SecondaryOrderNumber' => $job['ID']
         ];
 
@@ -153,7 +157,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     break;
                 case 1:
                     $responseTimeId = '01 Day Emergency';
-                    $days = 0;
+                    $hours = 4;
                     break;
                 case 2:
                     $responseTimeId = '05 Day Urgent';
@@ -175,7 +179,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     break;
                 case 66:
                     $responseTimeId = '01 Day Emergency';
-                    $days = 0;
+                    $hours = 4;
                     break;
                 case 67:
                     $responseTimeId = '05 Day Urgent';
@@ -191,11 +195,15 @@ class ServiceConnectApiClient extends BaseApiClient
             }
         }
 
-        $dateIssued = Carbon::createFromFormat('Y-m-d', $dateIssued);
+        if (!empty($hours)) {
+            $targetDateUtc = Carbon::createFromFormat('Y-m-d H:i:s', $dateIssued)->addHours($hours)->format('Y-m-d H:i:s');
+        } else {
+            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addDays($days)->format('Y-m-d');
+        }
 
         return [
             'PriorityExternalId' => $responseTimeId,
-            'TargetDateUtc' => $dateIssued->addDays($days)->format('Y-m-d')
+            'TargetDateUtc' => $targetDateUtc
         ];
     }
 

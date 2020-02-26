@@ -55,11 +55,13 @@ class SimproService extends EntityService
 
         $siteId = $job['Site']['ID'];
 
-        if (!$this->isCP12Job($job)) {
+        list($assetId, $lastTestDate, $lastServiceDate) = $this->getAsset($companyId, $jobId, $siteId);
+
+        if (!$this->isCP12Job($job, $lastTestDate)) {
             return false;
         }
 
-        $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data);
+        $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
 
         return true;
     }
@@ -178,54 +180,42 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if (($job['Stage'] != 'Archived') && ($job['Stage'] != $beforeLoggedJob['Stage'])) {
-            $this->stageChanged($job, $site, $jobId);
-        }
-
-        if ($job['Tags'] != $beforeLoggedJob['Tags']) {
-            $this->tagsChanged($job, $beforeLoggedJob, $site, $jobId);
+        if ($this->isJobComplete($job['Status'], $beforeLoggedJob['Status'])) {
+            list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
+            $this->jobComplete($job, $site, $jobId, $lastTestDate);
         }
     }
 
-    protected function stageChanged($job, $site, $jobId)
+    protected function isJobComplete($jobStatus, $beforeLoggedJobStatus)
     {
-        $categoryExternalId = $this->getCategoryExternalId($job['Stage']);
+        $jobCondition = stripos($jobStatus['Name'], 'complete') || stripos($jobStatus['Name'], 'no access');
 
+        $beforeLoggedJobCondition = stripos($beforeLoggedJobStatus['Name'], 'complete') || stripos($beforeLoggedJobStatus['Name'], 'no access');
+
+        return $jobCondition && !$beforeLoggedJobCondition;
+    }
+
+    protected function jobComplete($job, $site, $jobId, $lastTestDate)
+    {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+        $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
             'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
             'CategoryExternalId' => $categoryExternalId,
-            'Comments' => $categoryExternalId
+            'Comments' => $categoryExternalId,
+            'Codes' => [
+                [
+                    'CodeExternalId' => '001101',
+                    'Quantity' => Arr::get($job, 'Total.ExTax', 0)
+                ]
+            ]
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-    }
-
-    protected function tagsChanged($job, $beforeLoggedJob, $site, $jobId)
-    {
-        $tags = $job['Tags'];
-        $beforeLoggedTagIDs = Arr::pluck($beforeLoggedJob['Tags'], 'ID');
-
-        $filteredTags = collect($tags)
-            ->whereNotIn('ID', $beforeLoggedTagIDs)
-            ->whereIn('ID', self::NO_ACCESS_TAGS);
-
-        if ($filteredTags->isNotEmpty()) {
-            $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
-
-            $data = [
-                'PrimaryOrderNumber' => $job['OrderNo'],
-                'SubcontractOrderId' => $customField['Value'],
-                'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
-                'CategoryExternalId' => '03 No access',
-                'Comments' => '03 No access'
-            ];
-
-            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-        }
     }
 
     protected function jobCreated($data)
@@ -277,19 +267,6 @@ class SimproService extends EntityService
         return collect($jobCustomFields)->first(function ($value) {
             return $value['CustomField']['Name'] === 'SubcontractOrderID';
         });
-    }
-
-    protected function isCP12Job($job)
-    {
-        $customField = $this->filterCP12CustomField($job['CustomFields']);
-        $customFieldValue = $customField['Value'];
-        $costCenter = $this->filterCP12CostCenter($job['Sections']);
-
-        return ($job['Stage'] === 'Complete') &&
-            ($job['Type'] === 'Service') &&
-            !empty($costCenter) &&
-            !empty($customField) &&
-            (empty($customFieldValue) || $customFieldValue != Carbon::now()->format('Y-m-d'));
     }
 
     protected function filterCP12CostCenter($jobSections)
@@ -404,10 +381,21 @@ class SimproService extends EntityService
         });
     }
 
-    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data)
+    protected function isCP12Job($job, $lastTestDate)
     {
-        list($assetId, $lastTestDate, $lastServiceDate) = $this->getAsset($companyId, $jobId, $siteId);
+        $customField = $this->filterCP12CustomField($job['CustomFields']);
+        $customFieldValue = $customField['Value'];
+        $costCenter = $this->filterCP12CostCenter($job['Sections']);
 
+        return stripos($job['Status']['Name'], 'complete') &&
+            ($job['Type'] === 'Service') &&
+            !empty($costCenter) &&
+            !empty($customField) &&
+            (empty($customFieldValue) || $customFieldValue != $lastTestDate);
+    }
+
+    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate)
+    {
         $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
 
         $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId);

@@ -25,7 +25,7 @@ class TransactionLogRepository extends BaseRepository
             ->getSearchResults();
     }
 
-    public function getWebhooksForHandle($action)
+    public function getWebhooksForHandle($action, $limit = 10)
     {
         return $this
             ->getQuery()
@@ -34,7 +34,7 @@ class TransactionLogRepository extends BaseRepository
             ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
             ->where('response->ID', $action)
             ->orderBy('id', 'asc')
-            ->limit(3)
+            ->limit($limit)
             ->get();
     }
 
