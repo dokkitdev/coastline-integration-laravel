@@ -1377,6 +1377,78 @@
     },
     {
         "id": 5,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "Site.ID": 6023,
+            "AssetType.ID": "149"
+        },
+        "response": [
+            {
+                "ID": 235,
+                "AssetType": {
+                    "ID": 149,
+                    "Name": "Gas Boiler"
+                },
+                "Site": {
+                    "ID": 24106,
+                    "Name": "Dokkit Test Site"
+                }
+            }
+        ],
+        "status": 200,
+        "date": "2020-02-11 13:38:21",
+        "handler": "GetAssetType",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 6,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": null,
+        "response": {
+            "ID": 235,
+            "AssetType": {
+                "ID": 149,
+                "Name": "Gas Boiler"
+            },
+            "DisplayOrder": 1,
+            "CustomerContract": [],
+            "StartDate": "2020-01-28",
+            "LastTest": {
+                "Result": null,
+                "Date": "2019-07-26",
+                "ServiceLevel": []
+            },
+            "Archived": false,
+            "CustomFields": [
+                {
+                    "CustomField": {
+                        "ID": 357,
+                        "Name": "LastServiceDate",
+                        "Type": "Date",
+                        "ListItems": null
+                    },
+                    "Value": "2018-08-02"
+                }
+            ],
+            "ParentID": null
+        },
+        "status": 200,
+        "date": "2020-02-11 13:38:23",
+        "handler": "GetAsset",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 7,
         "job_id": 46974,
         "service_connect_id": "",
         "request": {
@@ -1413,7 +1485,7 @@
             "Stage": "Complete",
             "Status": {
                 "ID": 10,
-                "Name": "4a. Job : In Progress"
+                "Name": "Job : COMPLETE"
             },
             "ResponseTime": [],
             "IsVariation": false,
@@ -1671,7 +1743,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 6,
+        "id": 8,
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
@@ -1701,7 +1773,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 7,
+        "id": 9,
         "job_id": 46974,
         "service_connect_id": null,
         "request": null,
@@ -1743,7 +1815,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 8,
+        "id": 10,
         "job_id": 46974,
         "service_connect_id": null,
         "request": null,
