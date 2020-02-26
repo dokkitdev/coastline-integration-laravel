@@ -186,6 +186,39 @@ trait SimproTestTrait
                 ]
             ],
             [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/customerAssets/'),
+                    $this->equalTo([
+                        'Site.ID' => 24106,
+                        'AssetType.ID' => 149
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAssetType_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235'),
+                    $this->equalTo(null),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAsset_success.json'
+                ]
+            ],
+            [
                 'type' => 'post',
                 'arguments' => $this->getServiceConnectTokenArguments(),
                 'response' => [
@@ -202,27 +235,6 @@ trait SimproTestTrait
                         'CustomerExternalId' => 'PARCENY019',
                         'CategoryExternalId' => '02 Appointment made',
                         'Comments' => '02 Appointment made',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json; version=3',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'patch',
-                [
-                    $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
-                    $this->equalTo([
-                        'PrimaryOrderNumber' => 'CHX46445',
-                        'SubcontractOrderId' => '6544',
-                        'CustomerExternalId' => 'PARCENY019',
-                        'CategoryExternalId' => '03 No access',
-                        'Comments' => '03 No access',
                     ]),
                     $this->equalTo([
                         'Accept' => 'application/json; version=3',

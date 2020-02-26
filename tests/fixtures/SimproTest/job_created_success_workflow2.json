@@ -1373,7 +1373,7 @@
             "Stage": "Progress",
             "Status": {
                 "ID": 10,
-                "Name": "4a. Job : In Progress"
+                "Name": "Job : COMPLETE"
             },
             "ResponseTime": {
                 "ID": 68,
@@ -2601,7 +2601,7 @@
         "service_connect_id": null,
         "request": {
             "PrimaryOrderNumber": "CHX46445",
-            "ContractExternalId": "CHL Contractors",
+            "ContractExternalId": "CHL Blueflame",
             "SecondaryOrderNumber": 4213
         },
         "response": [],

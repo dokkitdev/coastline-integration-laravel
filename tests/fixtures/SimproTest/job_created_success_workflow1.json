@@ -2721,7 +2721,11 @@
             ],
             "AutoCreateJobCodesForOrder": false,
             "TwoToAttend": false,
-            "WorkStream": "COSTCATEGORY-1016"
+            "WorkStream": "COSTCATEGORY-1016",
+            "ContractorType": 1,
+            "InvokeDiagnosis": true,
+            "OutOfHours": false,
+            "CodeTemplateId": "1459"
         },
         "response": {
             "OrderCloudId": "0fccb039-459c-4f3d-bf69-efb19bdb76ed",
