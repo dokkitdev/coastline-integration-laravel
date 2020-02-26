@@ -83,8 +83,6 @@ class SimproWebhookHandler extends Command
                         'cp12_job' => TransactionLogService::CP12_JOB_ERROR
                     ]);
                 }
-
-
             });
     }
 }
