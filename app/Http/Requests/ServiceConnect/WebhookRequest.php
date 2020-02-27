@@ -13,7 +13,8 @@ class WebhookRequest extends Request
             'UPRNCustomField' => 'required|string',
             'DueDate' => 'required|string',
             'ResponseTime' => 'required|string',
-            'JobDescription' => 'required|string'
+            'JobDescription' => 'required|string',
+            'SubcontractOrderId' => 'string',
         ];
     }
 }

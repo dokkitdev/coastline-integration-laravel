@@ -188,11 +188,14 @@ class SimproService extends EntityService
 
     protected function isJobComplete($jobStatus, $beforeLoggedJobStatus)
     {
-        $jobCondition = stripos($jobStatus['Name'], 'complete') || stripos($jobStatus['Name'], 'no access');
+        $jobComplete = stripos($jobStatus['Name'], 'complete');
+        $jobNoAccess = stripos($jobStatus['Name'], 'no access');
 
-        $beforeLoggedJobCondition = stripos($beforeLoggedJobStatus['Name'], 'complete') || stripos($beforeLoggedJobStatus['Name'], 'no access');
+        $beforeLoggedJobComplete = stripos($beforeLoggedJobStatus['Name'], 'complete');
+        $beforeLoggedJobNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access');
 
-        return $jobCondition && !$beforeLoggedJobCondition;
+        return ($jobComplete !== false || $jobNoAccess !== false) &&
+            ($beforeLoggedJobComplete === false && $beforeLoggedJobNoAccess === false);
     }
 
     protected function jobComplete($job, $site, $jobId, $lastTestDate)
