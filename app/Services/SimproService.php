@@ -414,7 +414,7 @@ class SimproService extends EntityService
             $assetCustomFieldId = config('app.simpro_asset_custom_field_id');
             $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetCustomFieldId, $lastTestDate);
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
-            $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $nowDate);
+            $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $lastTestDate);
         }
 
         $this->transactionLogService->repository->update($data['id'], [
