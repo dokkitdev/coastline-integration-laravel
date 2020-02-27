@@ -180,6 +180,10 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
+        if ($job['Stage'] == 'Progress' && $beforeLoggedJob['Stage'] != 'Progress') {
+            $this->jobProgress($job, $site, $jobId);
+        }
+
         if ($this->isJobComplete($job['Status'], $beforeLoggedJob['Status'])) {
             list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
             $this->jobComplete($job, $site, $jobId, $lastTestDate);
@@ -216,6 +220,21 @@ class SimproService extends EntityService
                     'Quantity' => Arr::get($job, 'Total.ExTax', 0)
                 ]
             ]
+        ];
+
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+    }
+
+    protected function jobProgress($job, $site, $jobId)
+    {
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '01 Order Acknowlegement',
+            'Comments' => '01 Order Acknowlegement',
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
