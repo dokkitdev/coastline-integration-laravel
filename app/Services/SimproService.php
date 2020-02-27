@@ -225,9 +225,11 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
         if (empty($job['OrderNo'])) {
             $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
-        } else {
+        } elseif (empty($customField['Value'])) {
             $this->authorizedJobWorkflow($jobId, $companyId, $job);
         }
     }
@@ -334,15 +336,20 @@ class SimproService extends EntityService
     protected function getServiceDate($lastTestDateString, $lastServiceDateString, $serviceLevelId)
     {
         $lastTestDate = Carbon::createFromFormat('Y-m-d', $lastTestDateString);
-        $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastServiceDateString);
-
-        $startServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(10);
-        $finishServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(12);
 
         $months = $this->getServiceLevelMonths($serviceLevelId);
 
-        if ($lastTestDate->between($startServicePeriod, $finishServicePeriod)) {
-            $serviceDate = $lastServiceDate->addMonths(2 * $months);
+        if (!empty($lastServiceDateString)) {
+            $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastServiceDateString);
+
+            $startServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(10);
+            $finishServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(12);
+
+            if ($lastTestDate->between($startServicePeriod, $finishServicePeriod)) {
+                $serviceDate = $lastServiceDate->addMonths(2 * $months);
+            } else {
+                $serviceDate = $lastTestDate->addMonths($months);
+            }
         } else {
             $serviceDate = $lastTestDate->addMonths($months);
         }
