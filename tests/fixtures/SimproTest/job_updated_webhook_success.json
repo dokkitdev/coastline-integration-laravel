@@ -2531,7 +2531,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": "6544"
+                    "Value": null
                 }
             ],
             "CompletedDate": null
@@ -2734,7 +2734,7 @@
         "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46445",
-            "SubcontractOrderId": "6544",
+            "SubcontractOrderId": null,
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "04 Work completed",
             "Comments": "04 Work completed",

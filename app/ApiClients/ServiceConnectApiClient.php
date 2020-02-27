@@ -196,7 +196,7 @@ class ServiceConnectApiClient extends BaseApiClient
         }
 
         if (!empty($hours)) {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d H:i:s', $dateIssued)->addHours($hours)->format('Y-m-d H:i:s');
+            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addHours($hours)->format('Y-m-d H:i:s');
         } else {
             $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addDays($days)->format('Y-m-d');
         }

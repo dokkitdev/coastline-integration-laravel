@@ -1246,7 +1246,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": "6544"
+                    "Value": null
                 }
             ],
             "CompletedDate": null
