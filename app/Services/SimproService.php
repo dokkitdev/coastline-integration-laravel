@@ -211,7 +211,7 @@ class SimproService extends EntityService
         $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
         $budgetCode = $budgetCodeService->first([
             'code_id' => $costCenterId,
-            'sandbox' => !(config('app.env') === 'production')
+            'sandbox' => config('app.env') !== 'production'
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
