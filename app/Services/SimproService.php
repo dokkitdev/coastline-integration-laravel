@@ -180,7 +180,7 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if ($job['Stage'] == 'Progress' && $beforeLoggedJob['Stage'] != 'Progress') {
+        if (($job['Stage'] == 'Progress') && ($beforeLoggedJob['Stage'] != 'Progress')) {
             $this->jobProgress($job, $site, $jobId);
         }
 
@@ -192,14 +192,13 @@ class SimproService extends EntityService
 
     protected function isJobComplete($jobStatus, $beforeLoggedJobStatus)
     {
-        $jobComplete = stripos($jobStatus['Name'], 'complete');
-        $jobNoAccess = stripos($jobStatus['Name'], 'no access');
+        $jobComplete = stripos($jobStatus['Name'], 'complete') !== false;
+        $jobNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
 
-        $beforeLoggedJobComplete = stripos($beforeLoggedJobStatus['Name'], 'complete');
-        $beforeLoggedJobNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access');
+        $beforeLoggedJobComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
+        $beforeLoggedJobNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
 
-        return ($jobComplete !== false || $jobNoAccess !== false) &&
-            ($beforeLoggedJobComplete === false && $beforeLoggedJobNoAccess === false);
+        return ($jobComplete || $jobNoAccess) && ($beforeLoggedJobComplete && $beforeLoggedJobNoAccess);
     }
 
     protected function jobComplete($job, $site, $jobId, $lastTestDate)
@@ -207,6 +206,14 @@ class SimproService extends EntityService
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
         $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
+
+        $budgetCodeService = app(BudgetCodeService::class);
+        $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
+        $budgetCode = $budgetCodeService->first([
+            'code_id' => $costCenterId,
+            'sandbox' => !(config('app.env') === 'production')
+        ]);
+        $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -216,7 +223,7 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId,
             'Codes' => [
                 [
-                    'CodeExternalId' => '001101',
+                    'CodeExternalId' => $codeExternalId,
                     'Quantity' => Arr::get($job, 'Total.ExTax', 0)
                 ]
             ]

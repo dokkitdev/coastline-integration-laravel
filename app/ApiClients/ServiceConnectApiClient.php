@@ -147,6 +147,17 @@ class ServiceConnectApiClient extends BaseApiClient
         return $response['access_token'];
     }
 
+    public function getJobCode($externalId)
+    {
+        if (!empty($this->jobCodes[$externalId])) {
+            $jobCode = $this->jobCodes[$externalId];
+        } else {
+            $jobCode = $externalId;
+        }
+
+        return $jobCode;
+    }
+
     protected function getPriorityExternalId($responseTimeId, $dateIssued)
     {
         if (config('app.env') === 'production') {
@@ -219,16 +230,5 @@ class ServiceConnectApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId)
         ];
-    }
-
-    protected function getJobCode($externalId)
-    {
-        if (!empty($this->jobCodes[$externalId])) {
-            $jobCode = $this->jobCodes[$externalId];
-        } else {
-            $jobCode = $externalId;
-        }
-
-        return $jobCode;
     }
 }
