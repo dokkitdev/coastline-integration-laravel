@@ -180,6 +180,10 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
+        if (($job['Stage'] == 'Progress') && ($beforeLoggedJob['Stage'] != 'Progress')) {
+            $this->jobProgress($job, $site, $jobId);
+        }
+
         if ($this->isJobComplete($job['Status'], $beforeLoggedJob['Status'])) {
             list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
             $this->jobComplete($job, $site, $jobId, $lastTestDate);
@@ -188,11 +192,13 @@ class SimproService extends EntityService
 
     protected function isJobComplete($jobStatus, $beforeLoggedJobStatus)
     {
-        $jobCondition = stripos($jobStatus['Name'], 'complete') || stripos($jobStatus['Name'], 'no access');
+        $jobComplete = stripos($jobStatus['Name'], 'complete') !== false;
+        $jobNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
 
-        $beforeLoggedJobCondition = stripos($beforeLoggedJobStatus['Name'], 'complete') || stripos($beforeLoggedJobStatus['Name'], 'no access');
+        $beforeLoggedJobComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
+        $beforeLoggedJobNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
 
-        return $jobCondition && !$beforeLoggedJobCondition;
+        return ($jobComplete || $jobNoAccess) && ($beforeLoggedJobComplete && $beforeLoggedJobNoAccess);
     }
 
     protected function jobComplete($job, $site, $jobId, $lastTestDate)
@@ -200,6 +206,14 @@ class SimproService extends EntityService
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
         $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
+
+        $budgetCodeService = app(BudgetCodeService::class);
+        $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
+        $budgetCode = $budgetCodeService->first([
+            'code_id' => $costCenterId,
+            'sandbox' => config('app.env') !== 'production'
+        ]);
+        $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -209,10 +223,25 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId,
             'Codes' => [
                 [
-                    'CodeExternalId' => '001101',
+                    'CodeExternalId' => $codeExternalId,
                     'Quantity' => Arr::get($job, 'Total.ExTax', 0)
                 ]
             ]
+        ];
+
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+    }
+
+    protected function jobProgress($job, $site, $jobId)
+    {
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'SubcontractOrderId' => $customField['Value'],
+            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CategoryExternalId' => '01 Order Acknowlegement',
+            'Comments' => '01 Order Acknowlegement',
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -414,7 +443,7 @@ class SimproService extends EntityService
             $assetCustomFieldId = config('app.simpro_asset_custom_field_id');
             $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetCustomFieldId, $lastTestDate);
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
-            $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $nowDate);
+            $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $lastTestDate);
         }
 
         $this->transactionLogService->repository->update($data['id'], [
