@@ -15,7 +15,8 @@ class ServiceConnectTest extends TestCase
             'UPRNCustomField' => 'PARCENY019',
             'DueDate' => '2019-11-17',
             'ResponseTime' => 'Planned work - No response time required',
-            'JobDescription' => 'Refurbish external...'
+            'JobDescription' => 'Refurbish external...',
+            'SubcontractOrderId' => '10000'
         ]);
 
         $response->assertStatus(Response::HTTP_OK);
