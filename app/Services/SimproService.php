@@ -180,10 +180,6 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if (($job['Stage'] == 'Progress') && ($beforeLoggedJob['Stage'] != 'Progress')) {
-            $this->jobProgress($job, $site, $jobId);
-        }
-
         if ($this->isJobComplete($job['Status'], $beforeLoggedJob['Status'])) {
             list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
             $this->jobComplete($job, $site, $jobId, $lastTestDate);
@@ -205,7 +201,11 @@ class SimproService extends EntityService
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
-        $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
+        if (stripos($job['Status']['Name'], 'complete') !== false) {
+            $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
+        } else {
+            $categoryExternalId = '03 No access';
+        }
 
         $budgetCodeService = app(BudgetCodeService::class);
         $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
@@ -227,21 +227,6 @@ class SimproService extends EntityService
                     'Quantity' => Arr::get($job, 'Total.ExTax', 0)
                 ]
             ]
-        ];
-
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-    }
-
-    protected function jobProgress($job, $site, $jobId)
-    {
-        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
-
-        $data = [
-            'PrimaryOrderNumber' => $job['OrderNo'],
-            'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
-            'CategoryExternalId' => '01 Order Acknowlegement',
-            'Comments' => '01 Order Acknowlegement',
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -319,18 +304,6 @@ class SimproService extends EntityService
         $customField = $this->filterCP12CustomField($job['CustomFields']);
 
         return $customField['CustomField']['ID'];
-    }
-
-    protected function getCategoryExternalId($stage)
-    {
-        switch (trim($stage)) {
-            case 'Pending':
-                return '01 Order acknowledgement';
-            case 'Progress':
-                return '02 Appointment made';
-            case 'Complete':
-                return '04 Work completed';
-        }
     }
 
     protected function getServiceLevelMonths($serviceLevelId)
