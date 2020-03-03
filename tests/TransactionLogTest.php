@@ -14,4 +14,13 @@ class TransactionLogTest extends TestCase
 
         $this->assertEqualsFixture('clear_old_transactions.json', $transactionLog);
     }
+
+    public function testCheckDidNotHandleHooks()
+    {
+        $this->artisan('transactions:update-hooks', [])->assertExitCode(0);
+
+        $transactionLog = TransactionLog::all()->toArray();
+
+        $this->assertEqualsFixture('check_hooks_transactions.json', $transactionLog);
+    }
 }

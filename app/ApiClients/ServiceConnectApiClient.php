@@ -11,16 +11,16 @@ class ServiceConnectApiClient extends BaseApiClient
     protected $token = null;
 
     protected $jobCodes = [
-        'COSTCATEGORY-1032' => 'BLF011',
-        'COSTCATEGORY-1064' => 'BLF011',
-        'COSTCATEGORY-1011' => 'EI001',
+        'COSTCATEGORY-1032' => 'BLF018',
+        'COSTCATEGORY-1064' => 'BLF019',
+        'COSTCATEGORY-1011' => 'BLF021',
         'COSTCATEGORY-1013' => 'BLF012',
-        'COSTCATEGORY-1041' => 'ELC001',
+        'COSTCATEGORY-1041' => 'BLF022',
         'COSTCATEGORY-1016' => 'BLF011',
         'COSTCATEGORY-1051' => 'BLF014',
-        'COSTCATEGORY-1008' => 'GSCA001',
-        'COSTCATEGORY-1001' => 'GSC001',
-        'COSTCATEGORY-1810' => 'HC030',
+        'COSTCATEGORY-1008' => 'BLF023',
+        'COSTCATEGORY-1001' => 'BLF024',
+        'COSTCATEGORY-1810' => 'BLF020',
         'COSTCATEGORY-1067' => 'BLF013',
     ];
 
