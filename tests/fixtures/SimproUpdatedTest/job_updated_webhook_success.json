@@ -3753,6 +3753,58 @@
         "service_connect_id": null,
         "request": null,
         "response": {
+            "ID": "job.created",
+            "build": "enterprise-sandbox-uk.simprosuite.com",
+            "description": "Job #4213 has been created.",
+            "name": "Job",
+            "action": "created",
+            "reference": {
+                "companyID": 2,
+                "jobID": 4213
+            },
+            "date_triggered": "2019-12-18T12:35:47+00:00"
+        },
+        "status": 200,
+        "date": null,
+        "handler": "SimproWebhook",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "success",
+        "cp12_job": "success",
+        "cp12_job_result": null
+    },
+    {
+        "id": 5,
+        "job_id": 0,
+        "service_connect_id": null,
+        "request": null,
+        "response": {
+            "ID": "job.created",
+            "build": "enterprise-sandbox-uk.simprosuite.com",
+            "description": "Job #0 has been created.",
+            "name": "Job",
+            "action": "created",
+            "reference": {
+                "companyID": 2,
+                "jobID": 0
+            },
+            "date_triggered": "2019-12-18T12:35:47+00:00"
+        },
+        "status": 200,
+        "date": null,
+        "handler": "SimproWebhook",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "success",
+        "cp12_job": "success",
+        "cp12_job_result": null
+    },
+    {
+        "id": 6,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": null,
+        "response": {
             "ID": "job.updated",
             "build": "enterprise-sandbox-uk.simprosuite.com",
             "description": "Job #4213 has been updated.",
@@ -3774,7 +3826,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 5,
+        "id": 7,
         "job_id": 0,
         "service_connect_id": null,
         "request": null,
@@ -3800,7 +3852,33 @@
         "cp12_job_result": null
     },
     {
-        "id": 6,
+        "id": 8,
+        "job_id": 42777,
+        "service_connect_id": null,
+        "request": null,
+        "response": {
+            "ID": "job.updated",
+            "build": "enterprise-sandbox-uk.simprosuite.com",
+            "description": "Job #42777 has been updated.",
+            "name": "Job",
+            "action": "updated",
+            "reference": {
+                "companyID": 2,
+                "jobID": 42777
+            },
+            "date_triggered": "2019-12-19T15:05:32+00:00"
+        },
+        "status": 200,
+        "date": null,
+        "handler": "SimproWebhook",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "new",
+        "cp12_job": "false",
+        "cp12_job_result": null
+    },
+    {
+        "id": 9,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -3824,7 +3902,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 7,
+        "id": 10,
         "job_id": 4213,
         "service_connect_id": "",
         "request": {
@@ -5085,7 +5163,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 8,
+        "id": 11,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -5109,7 +5187,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 9,
+        "id": 12,
         "job_id": 4213,
         "service_connect_id": "CHX46445",
         "request": {
@@ -6370,7 +6448,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 10,
+        "id": 13,
         "job_id": 4213,
         "service_connect_id": null,
         "request": null,
@@ -6455,7 +6533,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 11,
+        "id": 14,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -6485,7 +6563,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 12,
+        "id": 15,
         "job_id": 4213,
         "service_connect_id": null,
         "request": null,
@@ -6527,7 +6605,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 13,
+        "id": 16,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -6553,7 +6631,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 14,
+        "id": 17,
         "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
@@ -6587,7 +6665,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 15,
+        "id": 18,
         "job_id": 4213,
         "service_connect_id": "",
         "request": {
@@ -7848,7 +7926,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 16,
+        "id": 19,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -7872,7 +7950,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 17,
+        "id": 20,
         "job_id": 4213,
         "service_connect_id": "CHX46445",
         "request": {

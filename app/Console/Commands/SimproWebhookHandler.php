@@ -38,23 +38,32 @@ class SimproWebhookHandler extends Command
 
     protected function processing($action, $sortBy)
     {
-        $webhooks = $this->transactionLogService->getWebhooksForHandle($action, 100);
+        $webhooks = $this->transactionLogService->getWebhooksForHandle($action, 200);
 
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) use ($action) {
                 if (config('app.simpro_job_do') === true) {
                     try {
-                        if ($this->simproService->checkJobsCustomer($transactionLog)) {
-                            $this->simproService->webhookHandler($transactionLog);
-
-                            $transactionStatus = TransactionLogService::HANDLE_STATUS_SUCCESS;
-                        } else {
-                            $transactionStatus = TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER;
+                        $handle = true;
+                        if (($action === 'job.updated' || $action === 'job.deleted') &&
+                            !$this->transactionLogService->createdWebhookHandled($transactionLog['job_id'])) {
+                            $handle = false;
                         }
 
-                        $this->transactionLogService->update($transactionLog->id, [
-                            'handle_status' => $transactionStatus
-                        ]);
+                        if ($handle) {
+                            if ($this->simproService->checkJobsCustomer($transactionLog)) {
+                                $this->simproService->webhookHandler($transactionLog);
+
+                                $transactionStatus = TransactionLogService::HANDLE_STATUS_SUCCESS;
+                            } else {
+                                $transactionStatus = TransactionLogService::HANDLE_STATUS_WRONG_CUSTOMER;
+                            }
+
+                            $this->transactionLogService->update($transactionLog->id, [
+                                'handle_status' => $transactionStatus
+                            ]);
+                        }
+
                     } catch (Exception $e) {
                         report($e);
                         $this->transactionLogService->update($transactionLog->id, [

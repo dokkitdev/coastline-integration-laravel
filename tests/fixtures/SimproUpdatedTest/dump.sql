@@ -13,6 +13,34 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null),
   (4, 4213, null, 'SimproWebhook', 200, null, null,
   '{
+        "ID": "job.created",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #4213 has been created.",
+        "name": "Job",
+        "action": "created",
+        "reference": {
+            "companyID": 2,
+            "jobID": 4213
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'success', 'success'),
+  (5, 0, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.created",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #0 has been created.",
+        "name": "Job",
+        "action": "created",
+        "reference": {
+            "companyID": 2,
+            "jobID": 0
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'success', 'success'),
+  (6, 4213, null, 'SimproWebhook', 200, null, null,
+  '{
         "ID": "job.updated",
         "build": "enterprise-sandbox-uk.simprosuite.com",
         "description": "Job #4213 has been updated.",
@@ -25,7 +53,7 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "date_triggered": "2019-12-19T15:05:32+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
-  (5, 0, null, 'SimproWebhook', 200, null, null,
+  (7, 0, null, 'SimproWebhook', 200, null, null,
   '{
         "ID": "job.updated",
         "build": "enterprise-sandbox-uk.simprosuite.com",
@@ -35,6 +63,20 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "reference": {
             "companyID": 2,
             "jobID": 4213
+        },
+        "date_triggered": "2019-12-19T15:05:32+00:00"
+  }',
+  '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
+  (8, 42777, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.updated",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #42777 has been updated.",
+        "name": "Job",
+        "action": "updated",
+        "reference": {
+            "companyID": 2,
+            "jobID": 42777
         },
         "date_triggered": "2019-12-19T15:05:32+00:00"
   }',
