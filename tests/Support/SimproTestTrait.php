@@ -108,7 +108,7 @@ trait SimproTestTrait
 
     public function mockJobDeletedSuccessRequests()
     {
-        return [
+        $this->mockHttpRequestService([
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -151,12 +151,19 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
-        ];
+        ]);
     }
 
     public function mockJobUpdatedSuccessRequests()
     {
-        return [
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
             [
                 'type' => 'get',
                 'arguments' => $this->getJobArguments(),
@@ -183,34 +190,6 @@ trait SimproTestTrait
                 'arguments' => $this->getSiteArguments(),
                 'response' => [
                     'fixture' => 'GetSite_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'post',
-                'arguments' => $this->getServiceConnectTokenArguments(),
-                'response' => [
-                    'fixture' => 'GetServiceConnectToken_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'patch',
-                'arguments' => [
-                    $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
-                    $this->equalTo([
-                        'PrimaryOrderNumber' => 'CHX46445',
-                        'SubcontractOrderId' => '6544',
-                        'CustomerExternalId' => 'PARCENY019',
-                        'CategoryExternalId' => '02 Appointment made',
-                        'Comments' => '02 Appointment made',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json; version=3',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
             [
@@ -247,6 +226,13 @@ trait SimproTestTrait
                 ]
             ],
             [
+                'type' => 'post',
+                'arguments' => $this->getServiceConnectTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetServiceConnectToken_response_success.json'
+                ]
+            ],
+            [
                 'type' => 'patch',
                 'arguments' => [
                     $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
@@ -288,12 +274,12 @@ trait SimproTestTrait
                     'fixture' => 'GetJob_response_success_Workflow2.json'
                 ]
             ],
-        ];
+        ]);
     }
 
     public function mockJobCreatedSuccessWorkflow2Requests()
     {
-        return [
+        $this->mockHttpRequestService([
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -383,12 +369,12 @@ trait SimproTestTrait
                     'fixture' => 'PatchJobCustomField_response_success.json'
                 ]
             ],
-        ];
+        ]);
     }
 
     public function mockJobCreatedSuccessWorkflow1Requests()
     {
-        return [
+        $this->mockHttpRequestService([
             [
                 'type' => 'post',
                 'arguments' => $this->getSimproTokenArguments(),
@@ -562,7 +548,7 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
-        ];
+        ]);
     }
 
     protected function getSimproTokenArguments()
