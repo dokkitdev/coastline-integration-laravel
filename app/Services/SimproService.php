@@ -201,7 +201,7 @@ class SimproService extends EntityService
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
-        if (stripos($job['Status']['Name'], 'complete') !== false) {
+        if (stripos($job['Status']['Name'], 'complete')) {
             $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
         } else {
             $categoryExternalId = '03 No access';
