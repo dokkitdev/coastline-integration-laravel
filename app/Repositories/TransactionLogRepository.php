@@ -71,7 +71,7 @@ class TransactionLogRepository extends BaseRepository
             ->first();
     }
 
-    public function checkOldHooks($date)
+    public function updateOldHooks($date)
     {
         return $this
             ->getQuery()

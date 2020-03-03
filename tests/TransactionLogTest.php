@@ -17,7 +17,7 @@ class TransactionLogTest extends TestCase
 
     public function testCheckDidNotHandleHooks()
     {
-        $this->artisan('transactions:check-hooks', [])->assertExitCode(0);
+        $this->artisan('transactions:update-hooks', [])->assertExitCode(0);
 
         $transactionLog = TransactionLog::all()->toArray();
 
