@@ -7,6 +7,7 @@ use App\ApiClients\SimproApiClient;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use RonasIT\Support\Services\EntityService;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -201,7 +202,7 @@ class SimproService extends EntityService
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
-        if (stripos($job['Status']['Name'], 'complete') !== false) {
+        if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
             $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
         } else {
             $categoryExternalId = '03 No access';

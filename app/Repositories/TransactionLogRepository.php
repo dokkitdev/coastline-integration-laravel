@@ -49,6 +49,16 @@ class TransactionLogRepository extends BaseRepository
             ->first();
     }
 
+    public function createdWebhookHandled($jobId)
+    {
+        return $this
+            ->getQuery()
+            ->where('job_id', $jobId)
+            ->where('handler', 'SimproWebhook')
+            ->where('handle_status', 'success')
+            ->exists();
+    }
+
     public function getLastModifiedJob($jobId, $date)
     {
         return $this
@@ -59,6 +69,17 @@ class TransactionLogRepository extends BaseRepository
             ->where('date', '<', $date)
             ->orderBy('date', 'desc')
             ->first();
+    }
+
+    public function checkOldHooks($date)
+    {
+        return $this
+            ->getQuery()
+            ->where('updated_at', '<', $date)
+            ->where('handle_status', 'new')
+            ->update([
+                'handle_status' => 'error'
+            ]);
     }
 
     public function deleteOld($date)
