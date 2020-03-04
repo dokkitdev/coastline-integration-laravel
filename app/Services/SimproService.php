@@ -181,24 +181,24 @@ class SimproService extends EntityService
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if ($this->isJobComplete($job['Status'], $beforeLoggedJob['Status'])) {
+        if ($this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])) {
             list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
-            $this->jobComplete($job, $site, $jobId, $lastTestDate);
+            $this->jobOrderUpdate($job, $site, $jobId, $lastTestDate);
         }
     }
 
-    protected function isJobComplete($jobStatus, $beforeLoggedJobStatus)
+    protected function isJobStatusChanged($jobStatus, $beforeLoggedJobStatus)
     {
-        $jobComplete = stripos($jobStatus['Name'], 'complete') !== false;
-        $jobNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
+        $jobIsComplete = stripos($jobStatus['Name'], 'complete') !== false;
+        $jobIsNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
 
-        $beforeLoggedJobComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
-        $beforeLoggedJobNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
+        $beforeLoggedJobIsNotComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
+        $beforeLoggedJobIsNotNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
 
-        return ($jobComplete || $jobNoAccess) && ($beforeLoggedJobComplete && $beforeLoggedJobNoAccess);
+        return ($jobIsComplete && $beforeLoggedJobIsNotComplete) || ($jobIsNoAccess && $beforeLoggedJobIsNotNoAccess);
     }
 
-    protected function jobComplete($job, $site, $jobId, $lastTestDate)
+    protected function jobOrderUpdate($job, $site, $jobId, $lastTestDate)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
