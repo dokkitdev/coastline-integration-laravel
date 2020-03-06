@@ -89,4 +89,20 @@ class TransactionLogRepository extends BaseRepository
             ->where('created_at', '<', $date)
             ->delete();
     }
+
+    public function isNotDoubleSCPatch($jobId, $handler, $categoryExternalId)
+    {
+        $lastPatch = $this
+            ->getQuery()
+            ->where('job_id', $jobId)
+            ->where('handler', $handler)
+            ->orderBy('id', 'desc')
+            ->first();
+
+        if ($lastPatch && $lastPatch['request']['CategoryExternalId'] === $categoryExternalId) {
+            return false;
+        }
+
+        return true;
+    }
 }
