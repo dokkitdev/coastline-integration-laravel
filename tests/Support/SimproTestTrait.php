@@ -274,6 +274,67 @@ trait SimproTestTrait
                     'fixture' => 'GetJob_response_success_Workflow2.json'
                 ]
             ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_Workflow2.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'GetSite_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/customerAssets/'),
+                    $this->equalTo([
+                        'Site.ID' => 24106,
+                        'AssetType.ID' => 149
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAssetType_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235'),
+                    $this->equalTo(null),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAsset_success.json'
+                ]
+            ],
         ]);
     }
 
