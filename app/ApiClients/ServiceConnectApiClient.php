@@ -72,7 +72,7 @@ class ServiceConnectApiClient extends BaseApiClient
             ],
             'AutoCreateJobCodesForOrder' => false,
             'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
-            'WorkStream' => $budgetCode['external_id'],
+            'WorkStream' => $budgetCode['name'],
             'ContractorType' => 1,
             'InvokeDiagnosis' => true,
             'OutOfHours' => false,
