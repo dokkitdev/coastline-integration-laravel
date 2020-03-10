@@ -182,8 +182,7 @@ class SimproService extends EntityService
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         if ($this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])) {
-            list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
-            $this->jobOrderUpdate($job, $site, $jobId, $lastTestDate);
+            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId);
         }
     }
 
@@ -198,11 +197,12 @@ class SimproService extends EntityService
         return ($jobIsComplete && $beforeLoggedJobIsNotComplete) || ($jobIsNoAccess && $beforeLoggedJobIsNotNoAccess);
     }
 
-    protected function jobOrderUpdate($job, $site, $jobId, $lastTestDate)
+    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
         if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
+            list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
             $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
         } else {
             $categoryExternalId = '03 No access';

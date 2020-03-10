@@ -6495,7 +6495,7 @@
             ],
             "AutoCreateJobCodesForOrder": false,
             "TwoToAttend": false,
-            "WorkStream": "COSTCATEGORY-1016",
+            "WorkStream": "Gas Responsive Repair",
             "ContractorType": 1,
             "InvokeDiagnosis": true,
             "OutOfHours": false,
