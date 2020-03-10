@@ -6495,7 +6495,7 @@
             ],
             "AutoCreateJobCodesForOrder": false,
             "TwoToAttend": false,
-            "WorkStream": "Gas Responsive Repair",
+            "WorkStream": "HeatCare",
             "ContractorType": 1,
             "InvokeDiagnosis": true,
             "OutOfHours": false,
