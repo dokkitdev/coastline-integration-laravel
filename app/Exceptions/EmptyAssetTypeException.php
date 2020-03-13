@@ -6,7 +6,7 @@ use Exception;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
-class AssetTypeIsEmptyException extends Exception
+class EmptyAssetTypeException extends Exception
 {
     public function __construct($message = '', $code = 0, Throwable $previous = null)
     {

@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
-use App\Exceptions\AssetTypeIsEmptyException;
+use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
@@ -206,7 +206,7 @@ class SimproService extends EntityService
             try {
                 list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
                 $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
-            } catch (AssetTypeIsEmptyException $e) {
+            } catch (EmptyAssetTypeException $e) {
                 $categoryExternalId = '04 Work completed';
             }
         } else {
@@ -380,7 +380,7 @@ class SimproService extends EntityService
         $assetType = $this->apiClient->getAssetType($companyId, $jobId, $siteId, $assetTypeId);
 
         if (empty($assetType)) {
-            throw new AssetTypeIsEmptyException();
+            throw new EmptyAssetTypeException();
         }
 
         $assetId = $assetType[0]['ID'];
