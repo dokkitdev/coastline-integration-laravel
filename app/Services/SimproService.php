@@ -221,6 +221,12 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
+        if ($categoryExternalId === '03 No access') {
+            $quantity = 0;
+        } else {
+            $quantity = Arr::get($job, 'Total.ExTax', 0);
+        }
+
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
@@ -230,7 +236,7 @@ class SimproService extends EntityService
             'Codes' => [
                 [
                     'CodeExternalId' => $codeExternalId,
-                    'Quantity' => Arr::get($job, 'Total.ExTax', 0)
+                    'Quantity' => $quantity
                 ]
             ]
         ];
