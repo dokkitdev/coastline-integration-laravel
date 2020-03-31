@@ -394,42 +394,7 @@ trait SimproTestTrait
                 'response' => [
                     'fixture' => 'SalesOrderPatch_response_success.json'
                 ]
-            ],
-            [
-                'type' => 'post',
-                'arguments' => [
-                    $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
-                    $this->equalTo([
-                        'PrimaryOrderNumber' => 'CHX46445',
-                        'SupplierExternalId' => 'S0452',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json; version=3',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'BookSubcontractorOrderPost_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'patch',
-                'arguments' => [
-                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213/customFields/44'),
-                    $this->equalTo([
-                        'Value' => '6545',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'PatchJobCustomField_response_success.json'
-                ]
-            ],
+            ]
         ]);
     }
 
