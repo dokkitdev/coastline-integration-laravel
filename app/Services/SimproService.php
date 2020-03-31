@@ -253,12 +253,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
-        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
-
         if (empty($job['OrderNo'])) {
             $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
-        } elseif (empty($customField['Value'])) {
-            $this->authorizedJobWorkflow($jobId, $companyId, $job);
+        } else {
+            $this->authorizedJobWorkflow($jobId, $job);
         }
     }
 
@@ -282,14 +280,9 @@ class SimproService extends EntityService
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
     }
 
-    protected function authorizedJobWorkflow($jobId, $companyId, $job)
+    protected function authorizedJobWorkflow($jobId, $job)
     {
         $this->serviceConnectApiClient->salesOrderPatch($job, $jobId);
-
-        $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($job['OrderNo'], $jobId);
-
-        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
-        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
     }
 
     protected function filterSubcontractOrderIdCustomField($jobCustomFields)

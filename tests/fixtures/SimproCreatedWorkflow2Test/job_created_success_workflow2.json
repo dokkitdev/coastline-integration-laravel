@@ -6387,46 +6387,5 @@
         "handle_status": null,
         "cp12_job": null,
         "cp12_job_result": null
-    },
-    {
-        "id": 12,
-        "job_id": 4213,
-        "service_connect_id": "CHX46446",
-        "request": {
-            "PrimaryOrderNumber": "CHX46445",
-            "SupplierExternalId": "S0452"
-        },
-        "response": {
-            "PrimaryOrderNumber": "CHX46446",
-            "SupplierExternalId": "S0452",
-            "SupplierName": "Blue Flame - CHL",
-            "SubcontractOrderId": 6545,
-            "CustomerExternalId": "PARCENY019"
-        },
-        "status": 200,
-        "date": "2019-12-23 16:15:58",
-        "handler": "BookSubcontractorOrderPost",
-        "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null,
-        "cp12_job": null,
-        "cp12_job_result": null
-    },
-    {
-        "id": 13,
-        "job_id": 4213,
-        "service_connect_id": null,
-        "request": {
-            "Value": "6545"
-        },
-        "response": "No Content",
-        "status": 204,
-        "date": "2019-12-23 16:15:57",
-        "handler": "PatchJobCustomField",
-        "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null,
-        "cp12_job": null,
-        "cp12_job_result": null
     }
 ]
