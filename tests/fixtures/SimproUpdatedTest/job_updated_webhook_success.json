@@ -6692,12 +6692,12 @@
             "PrimaryOrderNumber": "CHX46445",
             "SubcontractOrderId": null,
             "CustomerExternalId": "PARCENY019",
-            "CategoryExternalId": "04 Work completed",
-            "Comments": "04 Work completed",
+            "CategoryExternalId": "07 Ready To Invoice",
+            "Comments": "07 Ready To Invoice",
             "Codes": [
                 {
                     "CodeExternalId": "BLF044",
-                    "Quantity": 0
+                    "Quantity": 1
                 }
             ]
         },
