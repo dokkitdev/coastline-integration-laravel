@@ -225,6 +225,8 @@ class SimproService extends EntityService
             $quantity = 0;
         } else {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
+
+            $codeExternalId = $this->zeroValueOrderComplete($quantity, $codeExternalId);
         }
 
         $data = [
@@ -244,6 +246,20 @@ class SimproService extends EntityService
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
+    }
+
+    protected function zeroValueOrderComplete($quantity, $codeExternalId)
+    {
+        if ($quantity === 0) {
+            if ($codeExternalId === 'BLF011') {
+                $codeExternalId = 'BLF044';
+            }
+            if ($codeExternalId === 'BLF012') {
+                $codeExternalId = 'BLF045';
+            }
+        }
+
+        return $codeExternalId;
     }
 
     protected function jobCreated($data)
