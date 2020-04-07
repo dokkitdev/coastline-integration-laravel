@@ -205,9 +205,9 @@ class SimproService extends EntityService
         if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
             try {
                 list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
-                $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work completed';
+                $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '07 Ready To Invoice';
             } catch (EmptyAssetTypeException $e) {
-                $categoryExternalId = '04 Work completed';
+                $categoryExternalId = '07 Ready To Invoice';
             }
         } else {
             $categoryExternalId = '03 No access';
@@ -226,7 +226,7 @@ class SimproService extends EntityService
         } else {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
-            $codeExternalId = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+            list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
         }
 
         $data = [
@@ -257,9 +257,10 @@ class SimproService extends EntityService
             if ($codeExternalId === 'BLF012') {
                 $codeExternalId = 'BLF045';
             }
+            $quantity = 1;
         }
 
-        return $codeExternalId;
+        return [$quantity, $codeExternalId];
     }
 
     protected function jobCreated($data)
