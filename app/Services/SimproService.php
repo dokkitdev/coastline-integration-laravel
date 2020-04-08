@@ -244,6 +244,12 @@ class SimproService extends EntityService
         ];
 
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
+            if ($categoryExternalId === '07 Ready To Invoice') {
+                $data['CategoryExternalId'] = '04 Work Completed';
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+            }
+
+            $data['CategoryExternalId'] = '07 Ready To Invoice';
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
     }
