@@ -19,8 +19,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
-    const NO_ACCESS_TAGS = [54, 55, 56];
-
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
@@ -246,8 +244,12 @@ class SimproService extends EntityService
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
             if ($categoryExternalId === '07 Ready To Invoice') {
                 $data['CategoryExternalId'] = '04 Work Completed';
+                $data['Comments'] = '04 Work Completed';
+                $data['Codes'][0]['Quantity'] = 0;
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 $data['CategoryExternalId'] = '07 Ready To Invoice';
+                $data['Comments'] = '07 Ready To Invoice';
+                $data['Codes'][0]['Quantity'] = $quantity;
             }
 
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);

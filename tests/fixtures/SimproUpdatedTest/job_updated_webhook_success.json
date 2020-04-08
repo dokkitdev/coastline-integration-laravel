@@ -6693,11 +6693,11 @@
             "SubcontractOrderId": null,
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "04 Work Completed",
-            "Comments": "07 Ready To Invoice",
+            "Comments": "04 Work Completed",
             "Codes": [
                 {
                     "CodeExternalId": "BLF044",
-                    "Quantity": 1
+                    "Quantity": 0
                 }
             ]
         },
