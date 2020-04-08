@@ -247,9 +247,9 @@ class SimproService extends EntityService
             if ($categoryExternalId === '07 Ready To Invoice') {
                 $data['CategoryExternalId'] = '04 Work Completed';
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+                $data['CategoryExternalId'] = '07 Ready To Invoice';
             }
 
-            $data['CategoryExternalId'] = '07 Ready To Invoice';
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
     }
