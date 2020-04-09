@@ -76,7 +76,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'ContractorType' => 1,
             'InvokeDiagnosis' => true,
             'OutOfHours' => false,
-            'CodeTemplateId' => '1459'
+            'CodeTemplateId' => '1466'
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
