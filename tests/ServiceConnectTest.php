@@ -25,7 +25,7 @@ class ServiceConnectTest extends TestCase
             [
                 'emails' => config('app.blueflame_email'),
                 'fixture' => 'authorised_order.html',
-                'subject' => 'Authorized CHL Work Order',
+                'subject' => 'CHL works order > 500',
             ]
         ]);
 
