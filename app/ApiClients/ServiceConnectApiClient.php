@@ -35,11 +35,13 @@ class ServiceConnectApiClient extends BaseApiClient
             'sandbox' => !(config('app.env') === 'production')
         ]);
 
+        $uprnCustomField = $this->filterUPRNCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
             'Customer' => [
-                'ExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                'ExternalId' => $uprnCustomField['Value'],
                 'OrganisationExternalId' => 'CHL',
                 'Name' => $job['Site']['Name'],
                 'PrimaryAddress' => [
@@ -49,7 +51,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'PostCode' => $site['Address']['PostalCode'],
                 ],
                 'PrimaryContact' => [
-                    'ExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                    'ExternalId' => $uprnCustomField['Value'],
                     'FirstName' => $site['PrimaryContact']['GivenName'],
                     'LastName' => $site['PrimaryContact']['FamilyName'],
                     'EmailAddress' => $site['PrimaryContact']['Email']
@@ -80,6 +82,13 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
+    }
+
+    protected function filterUPRNCustomField($customFields)
+    {
+        return collect($customFields)->first(function ($value) {
+            return $value['CustomField']['ID'] === 4;
+        });
     }
 
     protected function getValue($value, $default)
