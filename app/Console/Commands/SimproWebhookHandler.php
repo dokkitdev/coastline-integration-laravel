@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
 use Illuminate\Console\Command;
@@ -10,6 +11,7 @@ use Exception;
 /**
  * @property TransactionLogService $transactionLogService
  * @property SimproService $simproService
+ * @property SimproApiClient $simproApiClient
  */
 class SimproWebhookHandler extends Command
 {
@@ -18,12 +20,16 @@ class SimproWebhookHandler extends Command
     protected $description = 'Simpro webhook handler';
 
     protected $simproService;
+    protected $simproApiClient;
     protected $transactionLogService;
 
     public function handle()
     {
         $this->transactionLogService = app(TransactionLogService::class);
         $this->simproService = app(SimproService::class);
+        $this->simproApiClient = app(SimproApiClient::class);
+
+        $this->retry();
 
         $this->processing('job.created', 'response.reference.jobID');
 
@@ -47,6 +53,10 @@ class SimproWebhookHandler extends Command
                         $handle = true;
                         if (($action === 'job.updated' || $action === 'job.deleted') &&
                             !$this->transactionLogService->createdWebhookHandled($transactionLog['job_id'])) {
+                            $handle = false;
+                        }
+
+                        if ($handle && $this->transactionLogService->retryTransactionExists($transactionLog['job_id'])) {
                             $handle = false;
                         }
 
@@ -93,5 +103,36 @@ class SimproWebhookHandler extends Command
                     ]);
                 }
             });
+    }
+
+    public function retry()
+    {
+        $transactionLogs = $this->transactionLogService->getForRetry();
+
+        $transactionLogs->each(function ($transactionLog) {
+            try {
+                $companyId = 0;
+                $jobId = $transactionLog['job_id'];
+
+                if ($transactionLog['handler'] === 'PatchJob') {
+                    $orderData['PrimaryOrderNumber'] = $transactionLog['request']['OrderNo'];
+                    $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
+                }
+
+                if ($transactionLog['handler'] === 'PatchJobCustomField') {
+                    $customFieldId = 10;
+                    $value = $transactionLog['request']['Value'];
+                    $result = $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
+                }
+
+                if (empty($result)) {
+                    $this->transactionLogService->update($transactionLog->id, [
+                        'handle_status' => null
+                    ]);
+                }
+            } catch (Exception $e) {
+                report($e);
+            }
+        });
     }
 }

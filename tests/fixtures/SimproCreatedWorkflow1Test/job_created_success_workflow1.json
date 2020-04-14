@@ -6416,6 +6416,19 @@
                         "ListItems": []
                     },
                     "Value": null
+                },
+                {
+                    "CustomField": {
+                        "ID": 3,
+                        "Name": "~2 Person Attend",
+                        "Type": "List",
+                        "IsMandatory": false,
+                        "ListItems": [
+                            "2 MAN ATTEND",
+                            "2 MAN ATTEND NO FEMALES"
+                        ]
+                    },
+                    "Value": true
                 }
             ]
         },
@@ -6494,7 +6507,7 @@
                 }
             ],
             "AutoCreateJobCodesForOrder": false,
-            "TwoToAttend": false,
+            "TwoToAttend": true,
             "WorkStream": "HeatCare",
             "ContractorType": 1,
             "InvokeDiagnosis": true,
@@ -6611,23 +6624,6 @@
     {
         "id": 12,
         "job_id": 4213,
-        "service_connect_id": null,
-        "request": {
-            "OrderNo": "CHX46446"
-        },
-        "response": "No Content",
-        "status": 204,
-        "date": "2019-12-23 16:15:55",
-        "handler": "PatchJob",
-        "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null,
-        "cp12_job": null,
-        "cp12_job_result": null
-    },
-    {
-        "id": 13,
-        "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46446",
@@ -6650,24 +6646,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 14,
-        "job_id": 4213,
-        "service_connect_id": null,
-        "request": {
-            "Value": "6545"
-        },
-        "response": "No Content",
-        "status": 204,
-        "date": "2019-12-23 16:15:57",
-        "handler": "PatchJobCustomField",
-        "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null,
-        "cp12_job": null,
-        "cp12_job_result": null
-    },
-    {
-        "id": 15,
+        "id": 13,
         "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
@@ -6690,6 +6669,48 @@
         "status": 200,
         "date": "2019-12-23 16:16:01",
         "handler": "BookSubcontractorOrderPatch",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 14,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "OrderNo": "CHX46446"
+        },
+        "response": {
+            "errors": [
+                {
+                    "path": null,
+                    "message": "This job is currently opened by Christopher Hughes . Please try again later",
+                    "value": null
+                }
+            ]
+        },
+        "status": 422,
+        "date": "2019-12-24 15:56:33",
+        "handler": "PatchJob",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "retry",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 15,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "Value": "6545"
+        },
+        "response": "No Content",
+        "status": 204,
+        "date": "2019-12-23 16:15:57",
+        "handler": "PatchJobCustomField",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": null,
