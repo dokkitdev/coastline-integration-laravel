@@ -37,6 +37,8 @@ class ServiceConnectApiClient extends BaseApiClient
 
         $uprnCustomField = $this->filterUPRNCustomField($site['CustomFields']);
 
+        $twoToAttendCustomField = $this->filterTwoToAttendCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
@@ -73,7 +75,7 @@ class ServiceConnectApiClient extends BaseApiClient
                 ]
             ],
             'AutoCreateJobCodesForOrder' => false,
-            'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
+            'TwoToAttend' => (bool) $twoToAttendCustomField['Value'],
             'WorkStream' => $budgetCode['work_stream'],
             'ContractorType' => 1,
             'InvokeDiagnosis' => true,
@@ -84,7 +86,14 @@ class ServiceConnectApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
     }
 
-    protected function filterUPRNCustomField($customFields)
+    public function filterTwoToAttendCustomField($customFields)
+    {
+        return collect($customFields)->first(function ($value) {
+            return $value['CustomField']['ID'] === 3;
+        });
+    }
+
+    public function filterUPRNCustomField($customFields)
     {
         return collect($customFields)->first(function ($value) {
             return $value['CustomField']['ID'] === 4;
@@ -239,5 +248,10 @@ class ServiceConnectApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId)
         ];
+    }
+
+    protected function isRetriable($handler)
+    {
+        return false;
     }
 }

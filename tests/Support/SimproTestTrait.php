@@ -521,23 +521,6 @@ trait SimproTestTrait
                 ]
             ],
             [
-                'type' => 'patch',
-                'arguments' => [
-                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
-                    $this->equalTo([
-                        'OrderNo' => 'CHX46446',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'PatchJob_response_success.json'
-                ]
-            ],
-            [
                 'type' => 'post',
                 'arguments' => [
                     $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
@@ -553,23 +536,6 @@ trait SimproTestTrait
                 ],
                 'response' => [
                     'fixture' => 'BookSubcontractorOrderPost_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'patch',
-                'arguments' => [
-                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213/customFields/44'),
-                    $this->equalTo([
-                        'Value' => '6545',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'PatchJobCustomField_response_success.json'
                 ]
             ],
             [
@@ -593,6 +559,87 @@ trait SimproTestTrait
                 ],
                 'response' => [
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
+                    $this->equalTo([
+                        'OrderNo' => 'CHX46446',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJob_response_error.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213/customFields/44'),
+                    $this->equalTo([
+                        'Value' => '6545',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJobCustomField_response_success.json'
+                ]
+            ],
+        ]);
+    }
+
+    public function mockRetryTransactionsRequests()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
+                    $this->equalTo([
+                        'OrderNo' => 'CHX46446',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJob_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213/customFields/44'),
+                    $this->equalTo([
+                        'Value' => '6545',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJobCustomField_response_error.json'
                 ]
             ],
         ]);

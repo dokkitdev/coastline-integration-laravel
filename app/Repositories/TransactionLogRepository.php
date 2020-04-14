@@ -49,6 +49,25 @@ class TransactionLogRepository extends BaseRepository
             ->first();
     }
 
+    public function getForRetry($limit = 100)
+    {
+        return $this
+            ->getQuery()
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_RETRY)
+            ->orderBy('id', 'asc')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function retryTransactionExists($jobId)
+    {
+        return $this
+            ->getQuery()
+            ->where('job_id', $jobId)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_RETRY)
+            ->exists();
+    }
+
     public function createdWebhookHandled($jobId)
     {
         return $this
