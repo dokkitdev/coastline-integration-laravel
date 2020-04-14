@@ -81,10 +81,7 @@ abstract class BaseApiClient
         return $content;
     }
 
-    protected function isRetriable($handler)
-    {
-        return false;
-    }
+    abstract protected function isRetriable($handler);
 
     abstract protected function getUrl($action);
 
