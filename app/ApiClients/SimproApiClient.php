@@ -100,16 +100,6 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
     }
 
-    public function patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse)
-    {
-        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customField['CustomField']['ID']}");
-        $data = [
-            'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
-        ];
-
-        return $this->makeRequest($jobId, 'patch', 'PatchJobCustomField', $data, $url);
-    }
-
     public function patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customFieldId}");
@@ -139,5 +129,10 @@ class SimproApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId),
         ];
+    }
+
+    protected function isRetriable($handler)
+    {
+        return in_array($handler, ['PatchJob', 'PatchJobCustomField']);
     }
 }

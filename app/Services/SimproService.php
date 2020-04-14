@@ -119,10 +119,12 @@ class SimproService extends EntityService
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
+        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CustomerExternalId' => $uprnCustomField['Value'],
             'CategoryExternalId' => '02 Appointment made',
             'Comments' => '02 Appointment made'
         ];
@@ -148,10 +150,12 @@ class SimproService extends EntityService
 
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
+        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CustomerExternalId' => $uprnCustomField['Value'],
             'CategoryExternalId' => '06 Cancel Order',
             'Comments' => '06 Cancel Order'
         ];
@@ -227,10 +231,12 @@ class SimproService extends EntityService
             list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
         }
 
+        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+            'CustomerExternalId' => $uprnCustomField['Value'],
             'CategoryExternalId' => $categoryExternalId,
             'Comments' => $categoryExternalId,
             'Codes' => [
@@ -293,16 +299,18 @@ class SimproService extends EntityService
 
         $salesOrder = $this->serviceConnectApiClient->salesOrderPost($job, $site, $jobId);
 
-        $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
-
         $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber'], $jobId);
-
-        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
-        $this->apiClient->patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse);
 
         $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
         $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
+
+        $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
+
+        $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
+        $customFieldId = $customField['CustomField']['ID'];
+        $value = $bookSubContractorOrderResponse['SubcontractOrderId'];
+        $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
     }
 
     protected function authorizedJobWorkflow($jobId, $job)
