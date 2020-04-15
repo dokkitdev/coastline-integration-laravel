@@ -63,7 +63,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'TargetDateUtc' => $priority['TargetDateUtc'],
             'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
-            'JobDescription' => $this->getValue($job['Description'], 'null'),
+            'JobDescription' => $this->getDescription($job),
             'JobCodes' => [
                 [
                     'Code' => $this->getJobCode($budgetCode['external_id']),
@@ -84,6 +84,19 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
+    }
+
+    protected function getDescription($job)
+    {
+        $description = strip_tags($this->getValue($job['Description'], 'null'));
+
+        if ($description) {
+            $exploded = explode('.', $description);
+            $trimmed = array_map('trim', $exploded);
+            $description = implode('. ', $trimmed);
+        }
+
+        return $description;
     }
 
     public function filterTwoToAttendCustomField($customFields)
@@ -120,7 +133,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'SecondaryOrderNumber' => $job['ID']
         ];
 
-        return $this->makeRequest($jobId, 'patch', 'SalesOrder', $data);
+        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
     }
 
     public function bookSubcontractorOrderPost($orderNo, $jobId)
