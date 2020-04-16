@@ -67,8 +67,10 @@ tests:
     SERVICE_CONNECT_GRANT_TYPE: password
     SENTRY_LARAVEL_DSN: https://4e3fa8d336564f22b957b1498455eb8a@sentry.io/1868301
     BLUEFLAME_EMAIL: eshaft@gmail.com
+    BLUEFLAME_CC_EMAIL: eshaft@gmail.com
     MAIL_FROM_ADDRESS: hello@example.com
     MAIL_FROM_NAME: Coastline Integration App
+    COUNT_WEBHOOKS_HANDLE: 2
   image: ronasit/php-nginx:7.3
   services:
     - name: ronasit/postgres:9.6

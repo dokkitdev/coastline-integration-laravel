@@ -90,14 +90,32 @@ class TransactionLogRepository extends BaseRepository
             ->first();
     }
 
-    public function updateOldHooks($date)
+    public function countUpdateHooks()
     {
         return $this
             ->getQuery()
-            ->where('updated_at', '<', $date)
-            ->where('handle_status', 'new')
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->count();
+    }
+
+    public function getLastHook($limit = 200)
+    {
+        return $this
+            ->getQuery()
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->orderBy('id')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function updateOldHooks($lastHookId)
+    {
+        return $this
+            ->getQuery()
+            ->where('id', '<', $lastHookId)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
             ->update([
-                'handle_status' => 'error'
+                'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
             ]);
     }
 
