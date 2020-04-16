@@ -1,0 +1,30 @@
+# install python
+- name: check existing python
+  strategy: linear
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - main.yml
+  tasks:
+    - name: Check for Python
+      raw: test -e /usr/bin/python
+      changed_when: false
+      failed_when: false
+      register: check_python
+      when: python == true
+    - name: Install Python
+      raw: test -e /usr/bin/apt && (apt install -y python-minimal) || (yum -y install python libselinux-python)
+      when:
+        - check_python.rc is defined
+  tags:
+    - python
+
+# prepare env and deploy app
+- name: deploy app
+  hosts: all
+  vars_files:
+    - main.yml
+  roles:
+    - { role: "laravel-deploy" }
+  tags:
+    - deploy

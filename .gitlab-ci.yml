@@ -20,6 +20,9 @@ include:
   - project: 'k8s-tools/charts/laravel'
     ref: *ref
     file: '/helpers/.gitlab-ci-template.yml'
+  - project: "ansible/laravel"
+    ref: drubtsov/refactoring
+    file: "/helpers/.gitlab-ci-template.yml"
 
 php_dependencies:
   stage: prepare
@@ -134,3 +137,11 @@ deploy_staging:
   only:
     - master
 
+deploy_production:
+  extends: .deploy_ansible
+  environment:
+    name: "production"
+    url: https://api.bfcannon.co.uk
+  only:
+    - tags
+    
