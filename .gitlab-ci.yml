@@ -141,5 +141,5 @@ deploy_production:
     name: "production"
     url: https://api.bfcannon.co.uk
   only:
-    - production
+    - tags
     
