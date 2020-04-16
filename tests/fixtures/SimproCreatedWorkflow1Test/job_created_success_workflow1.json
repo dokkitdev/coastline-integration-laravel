@@ -6680,7 +6680,9 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
-            "OrderNo": "CHX46446"
+            "OrderNo": "CHX46446",
+            "DueDate": "2018-05-09",
+            "DueTime": "00:00:00"
         },
         "response": {
             "errors": [
