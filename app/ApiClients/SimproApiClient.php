@@ -105,7 +105,7 @@ class SimproApiClient extends BaseApiClient
         try {
             $targetDateUtc = Carbon::createFromFormat('Y-m-d\TH:i:s', Arr::get($salesOrder, 'TargetDateUtc'));
             $data['DueDate'] = $targetDateUtc->format('Y-m-d');
-            $data['DueTime'] = $targetDateUtc->format('H:i:s');
+            $data['DueTime'] = $targetDateUtc->format('H:i');
         } catch (Exception $e) {}
 
         return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
