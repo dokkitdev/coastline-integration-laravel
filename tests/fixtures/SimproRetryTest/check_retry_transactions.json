@@ -6,7 +6,7 @@
         "request": {
             "OrderNo": "BF61728",
             "DueDate": "2018-09-09",
-            "DueTime": "13:00:15"
+            "DueTime": "13:00"
         },
         "response": {
             "errors": [
