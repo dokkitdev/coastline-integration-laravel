@@ -4,7 +4,9 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
-            "OrderNo": "BF61728"
+            "OrderNo": "BF61728",
+            "DueDate": "2018-09-09",
+            "DueTime": "13:00:15"
         },
         "response": {
             "errors": [
