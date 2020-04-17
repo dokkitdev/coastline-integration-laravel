@@ -118,12 +118,8 @@ class SimproWebhookHandler extends Command
                 if ($transactionLog['handler'] === 'PatchJob') {
                     $orderData['PrimaryOrderNumber'] = $transactionLog['request']['OrderNo'];
 
-                    if (Arr::has($transactionLog, 'request.DueDate')) {
-                        $orderData['DueDate'] = $transactionLog['request']['DueDate'];
-                    }
-
-                    if (Arr::has($transactionLog, 'request.DueTime')) {
-                        $orderData['DueTime'] = $transactionLog['request']['DueTime'];
+                    if (Arr::has($transactionLog, 'request.DueDate') && Arr::has($transactionLog, 'request.DueTime')) {
+                        $orderData['TargetDateUtc'] = $transactionLog['request']['DueDate'] .'T'. $transactionLog['request']['DueTime'];
                     }
 
                     $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
