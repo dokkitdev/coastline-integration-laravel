@@ -7,6 +7,7 @@ use App\Services\SimproService;
 use App\Services\TransactionLogService;
 use Illuminate\Console\Command;
 use Exception;
+use Illuminate\Support\Arr;
 
 /**
  * @property TransactionLogService $transactionLogService
@@ -116,6 +117,15 @@ class SimproWebhookHandler extends Command
 
                 if ($transactionLog['handler'] === 'PatchJob') {
                     $orderData['PrimaryOrderNumber'] = $transactionLog['request']['OrderNo'];
+
+                    if (Arr::has($transactionLog, 'request.DueDate')) {
+                        $orderData['DueDate'] = $transactionLog['request']['DueDate'];
+                    }
+
+                    if (Arr::has($transactionLog, 'request.DueTime')) {
+                        $orderData['DueTime'] = $transactionLog['request']['DueTime'];
+                    }
+
                     $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
                 }
 
