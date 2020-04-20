@@ -49,6 +49,23 @@ class SimproWebhookHandler extends Command
 
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) use ($action) {
+                try {
+                    if (($action === 'job.updated') && empty($transactionLog['cp12_job'])) {
+                        $result = $this->simproService->doCP12Job($transactionLog);
+
+                        $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
+
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'cp12_job' => $transactionStatus
+                        ]);
+                    }
+                } catch (Exception $e) {
+                    report($e);
+                    $this->transactionLogService->update($transactionLog->id, [
+                        'cp12_job' => TransactionLogService::CP12_JOB_ERROR
+                    ]);
+                }
+
                 if (config('app.simpro_job_do') === true) {
                     try {
                         $handle = true;
@@ -84,23 +101,6 @@ class SimproWebhookHandler extends Command
                 } else {
                     $this->transactionLogService->update($transactionLog->id, [
                         'handle_status' => TransactionLogService::HANDLE_STATUS_TURNED_OFF
-                    ]);
-                }
-
-                try {
-                    if (($action === 'job.updated') && empty($transactionLog['cp12_job'])) {
-                        $result = $this->simproService->doCP12Job($transactionLog);
-
-                        $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
-
-                        $this->transactionLogService->update($transactionLog->id, [
-                            'cp12_job' => $transactionStatus
-                        ]);
-                    }
-                } catch (Exception $e) {
-                    report($e);
-                    $this->transactionLogService->update($transactionLog->id, [
-                        'cp12_job' => TransactionLogService::CP12_JOB_ERROR
                     ]);
                 }
             });
