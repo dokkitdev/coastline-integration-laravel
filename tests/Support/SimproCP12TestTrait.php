@@ -34,23 +34,6 @@ trait SimproCP12TestTrait
             [
                 'type' => 'get',
                 'arguments' => [
-                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/46974'),
-                    $this->equalTo([
-                        'display' => 'all',
-                    ]),
-                    $this->equalTo([
-                        'Accept' => 'application/json',
-                        'Content-Type' => 'application/json',
-                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
-                    ])
-                ],
-                'response' => [
-                    'fixture' => 'GetJob_success.json'
-                ]
-            ],
-            [
-                'type' => 'get',
-                'arguments' => [
                     $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
                     $this->equalTo([
                         'display' => 'all',
@@ -231,6 +214,26 @@ trait SimproCP12TestTrait
                     'fixture' => 'PatchJobCustomField_success.json'
                 ]
             ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/46974'),
+                    $this->equalTo([
+                        'display' => 'all',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetJob_success.json'
+                ]
+            ],
+
+
+
         ]);
     }
 
