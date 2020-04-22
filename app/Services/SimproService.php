@@ -284,6 +284,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
+        if ($job['Type'] === 'Project') {
+            return;
+        }
+
         if (!Str::startsWith($job['OrderNo'], 'BF')) {
             $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
         } else {

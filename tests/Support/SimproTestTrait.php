@@ -359,6 +359,40 @@ trait SimproTestTrait
         ]);
     }
 
+    public function mockJobCreatedSuccessProjectJobRequests()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_project_job.json'
+                ]
+            ],
+        ]);
+    }
+
     public function mockJobCreatedSuccessWorkflow2Requests()
     {
         $this->mockHttpRequestService([

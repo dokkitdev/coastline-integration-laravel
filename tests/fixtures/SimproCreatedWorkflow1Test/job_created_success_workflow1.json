@@ -5091,7 +5091,7 @@
         },
         "response": {
             "ID": 4213,
-            "Type": "Project",
+            "Type": "Service",
             "Customer": {
                 "ID": 13083,
                 "CompanyName": "Obama, Michelle",
