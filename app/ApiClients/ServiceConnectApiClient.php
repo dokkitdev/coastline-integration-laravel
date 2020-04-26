@@ -136,6 +136,19 @@ class ServiceConnectApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
     }
 
+    public function salesOrderPatchCancelled($job, $jobId)
+    {
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalId' => "CHL BlueFlame",
+            'OrderStatus' => 11,
+            'CancelReason' => 'Job Cancelled',
+            'CancelDescription' => 'Job Cancelled'
+        ];
+
+        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
+    }
+
     public function bookSubcontractorOrderPost($orderNo, $jobId)
     {
         $data = [

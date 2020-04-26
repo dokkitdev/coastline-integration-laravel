@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SimproService extends EntityService
 {
     const COMPLETED_STATUSES= [61,145,163];
+    const JOB_CANCELLED = 134;
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -217,6 +218,10 @@ class SimproService extends EntityService
             }
         }
 
+        if ($job['Status']['ID'] === self::JOB_CANCELLED) {
+            $categoryExternalId = '06 Cancel Order';
+        }
+
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $categoryExternalId = '07 Ready To Invoice';
         }
@@ -229,12 +234,12 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
-        if ($categoryExternalId === '03 No access' || $categoryExternalId === '04 Work Completed') {
-            $quantity = 0;
-        } else {
+        if ($categoryExternalId === '07 Ready To Invoice') {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
             list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+        } else {
+            $quantity = 0;
         }
 
         $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
@@ -254,6 +259,12 @@ class SimproService extends EntityService
         ];
 
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
+            if ($categoryExternalId === '06 Cancel Order') {
+                $data = Arr::except($data, 'Codes');
+
+                $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
+            }
+
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
     }
