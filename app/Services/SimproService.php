@@ -19,6 +19,8 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
+    const COMPLETED_STATUSES= [61,145,163];
+
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
@@ -204,15 +206,19 @@ class SimproService extends EntityService
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
+        $categoryExternalId = '03 No access';
+
         if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
             try {
                 list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
-                $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '07 Ready To Invoice';
+                $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '04 Work Completed';
             } catch (EmptyAssetTypeException $e) {
-                $categoryExternalId = '07 Ready To Invoice';
+                $categoryExternalId = '04 Work Completed';
             }
-        } else {
-            $categoryExternalId = '03 No access';
+        }
+
+        if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
+            $categoryExternalId = '07 Ready To Invoice';
         }
 
         $budgetCodeService = app(BudgetCodeService::class);
@@ -223,7 +229,7 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
-        if ($categoryExternalId === '03 No access') {
+        if ($categoryExternalId === '03 No access' || $categoryExternalId === '04 Work Completed') {
             $quantity = 0;
         } else {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
@@ -248,16 +254,6 @@ class SimproService extends EntityService
         ];
 
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
-            if ($categoryExternalId === '07 Ready To Invoice') {
-                $data['CategoryExternalId'] = '04 Work Completed';
-                $data['Comments'] = '04 Work Completed';
-                $data['Codes'][0]['Quantity'] = 0;
-                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                $data['CategoryExternalId'] = '07 Ready To Invoice';
-                $data['Comments'] = '07 Ready To Invoice';
-                $data['Codes'][0]['Quantity'] = $quantity;
-            }
-
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
         }
     }
