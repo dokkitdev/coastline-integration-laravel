@@ -7,6 +7,7 @@ return [
 
     'simpro_asset_type_id' => env('SIMPRO_ASSET_TYPE_ID'),
     'simpro_asset_custom_field_id' => env('SIMPRO_ASSET_CUSTOM_FIELD_ID'),
+    'simpro_asset_preceed_custom_field_id' => env('SIMPRO_ASSET_PRECEED_CUSTOM_FIELD_ID', 1912),
     'cp12_job_do' => env('CP12_JOB_DO', false),
     'simpro_job_do' => env('SIMPRO_JOB_DO', false),
 

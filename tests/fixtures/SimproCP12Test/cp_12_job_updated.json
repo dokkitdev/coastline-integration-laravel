@@ -3203,6 +3203,23 @@
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
+            "Value": "2018-08-02"
+        },
+        "response": "No Content",
+        "status": 204,
+        "date": "2020-02-21 13:16:09",
+        "handler": "PatchAssetCustomField",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 16,
+        "job_id": 46974,
+        "service_connect_id": null,
+        "request": {
             "ServiceDate": "2020-08-02"
         },
         "response": "No Content",
@@ -3216,7 +3233,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 16,
+        "id": 17,
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
@@ -3233,7 +3250,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 17,
+        "id": 18,
         "job_id": 46974,
         "service_connect_id": "",
         "request": {

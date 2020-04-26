@@ -458,6 +458,8 @@ class SimproService extends EntityService
         if (config('app.cp12_job_do') === true) {
             $assetCustomFieldId = config('app.simpro_asset_custom_field_id');
             $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetCustomFieldId, $lastTestDate);
+            $assetPreceedCustomFieldId = config('app.simpro_asset_preceed_custom_field_id');
+            $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetPreceedCustomFieldId, $lastServiceDate);
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
             $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $lastTestDate);
         }
