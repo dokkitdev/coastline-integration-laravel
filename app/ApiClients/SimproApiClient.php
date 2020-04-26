@@ -94,6 +94,17 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'GetJob', $query, $url);
     }
 
+    public function getSchedules($companyId, $jobId)
+    {
+        $url = $this->getUrl("companies/{$companyId}/schedules/");
+        $query = [
+            'pageSize' => 1,
+            'Reference' => $jobId . '%'
+        ];
+
+        return $this->makeRequest($jobId, 'get', 'GetSchedule', $query, $url);
+    }
+
     public function patchJob($companyId, $jobId, $salesOrder)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");

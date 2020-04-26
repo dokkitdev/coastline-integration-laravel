@@ -552,6 +552,24 @@ trait SimproTestTrait
                 ]
             ],
             [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/schedules/'),
+                    $this->equalTo([
+                        'pageSize' => 1,
+                        'Reference' => '4213%'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetSchedule_response_success.json'
+                ]
+            ],
+            [
                 'type' => 'patch',
                 'arguments' => [
                     $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
@@ -561,8 +579,8 @@ trait SimproTestTrait
                         'SupplierName' => 'Blue Flame - CHL',
                         'SubcontractOrderId' => 6545,
                         'CustomerExternalId' => 'PARCENY019',
-                        'CategoryExternalId' => '01 Order acknowledgement',
-                        'Comments' => '01 Order acknowledgement',
+                        'CategoryExternalId' => '02 Appointment made',
+                        'Comments' => '02 Appointment made',
                     ]),
                     $this->equalTo([
                         'Accept' => 'application/json; version=3',
