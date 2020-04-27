@@ -102,13 +102,15 @@
         "handle_status": "turned_off",
         "cp12_job": "success",
         "cp12_job_result": {
-            "last_test_date": "2019-07-26",
-            "last_service_date": "2018-08-02",
-            "service_level_id": 75,
-            "service_date": "2020-08-02",
-            "assetId": 235,
-            "custom_field_id": 47,
-            "custom_field_value": "2018-11-11"
+            "235": {
+                "last_test_date": "2018-11-11",
+                "last_service_date": "2018-08-02",
+                "service_level_id": 75,
+                "service_date": "2019-11-11",
+                "assetId": 235,
+                "custom_field_id": 47,
+                "custom_field_value": "2018-11-11"
+            }
         }
     },
     {
@@ -1840,7 +1842,7 @@
             "StartDate": "2020-01-28",
             "LastTest": {
                 "Result": null,
-                "Date": "2019-07-26",
+                "Date": "2018-11-11",
                 "ServiceLevel": []
             },
             "Archived": false,
