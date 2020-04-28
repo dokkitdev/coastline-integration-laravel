@@ -140,7 +140,7 @@ class ServiceConnectApiClient extends BaseApiClient
     {
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
-            'ContractExternalId' => "CHL BlueFlame",
+            'ContractExternalId' => 'CHL BlueFlame',
             'OrderStatus' => 11,
             'CancelReason' => 'Job Cancelled',
             'CancelDescription' => 'Job Cancelled'
