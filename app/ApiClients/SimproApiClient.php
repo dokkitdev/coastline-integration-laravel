@@ -2,10 +2,6 @@
 
 namespace App\ApiClients;
 
-use Carbon\Carbon;
-use Illuminate\Support\Arr;
-use Exception;
-
 class SimproApiClient extends BaseApiClient
 {
     protected $token = null;
@@ -112,12 +108,6 @@ class SimproApiClient extends BaseApiClient
         $data = [
             'OrderNo' => $salesOrder['PrimaryOrderNumber'],
         ];
-
-        try {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d\TH:i:s', Arr::get($salesOrder, 'TargetDateUtc'));
-            $data['DueDate'] = $targetDateUtc->format('Y-m-d');
-            $data['DueTime'] = $targetDateUtc->format('H:i');
-        } catch (Exception $e) {}
 
         return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
     }
