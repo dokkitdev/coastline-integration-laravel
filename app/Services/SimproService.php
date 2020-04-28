@@ -203,11 +203,14 @@ class SimproService extends EntityService
     {
         $jobIsComplete = stripos($jobStatus['Name'], 'complete') !== false;
         $jobIsNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
+        $jobIsCompleted = in_array($jobStatus['ID'], self::COMPLETED_STATUSES);
 
         $beforeLoggedJobIsNotComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
         $beforeLoggedJobIsNotNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
+        $beforeLoggedJobIsNotCompleted = !in_array($beforeLoggedJobStatus['ID'], self::COMPLETED_STATUSES);
 
-        return ($jobIsComplete && $beforeLoggedJobIsNotComplete) || ($jobIsNoAccess && $beforeLoggedJobIsNotNoAccess);
+        return ($jobIsComplete && $beforeLoggedJobIsNotComplete) || ($jobIsNoAccess && $beforeLoggedJobIsNotNoAccess) ||
+            ($jobIsCompleted && $beforeLoggedJobIsNotCompleted);
     }
 
     protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId)
