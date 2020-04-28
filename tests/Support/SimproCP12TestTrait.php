@@ -130,7 +130,22 @@ trait SimproCP12TestTrait
                     ])
                 ],
                 'response' => [
-                    'fixture' => 'GetAssetType_success.json'
+                    'fixture' => 'GetAssetType_success_two_asset.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235'),
+                    $this->equalTo(null),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'GetAsset_success_today.json'
                 ]
             ],
             [
@@ -169,6 +184,23 @@ trait SimproCP12TestTrait
                     $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/customFields/357'),
                     $this->equalTo([
                         'Value' => '2019-07-26'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchAssetCustomField_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/customFields/1912'),
+                    $this->equalTo([
+                        'Value' => '2018-08-02'
                     ]),
                     $this->equalTo([
                         'Accept' => 'application/json',
@@ -355,7 +387,7 @@ trait SimproCP12TestTrait
                     ])
                 ],
                 'response' => [
-                    'fixture' => 'GetAsset_success.json'
+                    'fixture' => 'GetAsset_success_today.json'
                 ]
             ],
             [

@@ -70,7 +70,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'Description' => $budgetCode['work_stream'],
                     'ShortDescription' => $budgetCode['name'],
                     'StandardMinuteValue' => 60,
-                    'Quantity' => Arr::get($job, 'Total.ExTax', 0),
+                    'Quantity' => 0,
                     'ItemValue' => 1
                 ]
             ],
@@ -131,6 +131,19 @@ class ServiceConnectApiClient extends BaseApiClient
             'PrimaryOrderNumber' => $job['OrderNo'],
             'ContractExternalId' => 'CHL Blueflame',
             'SecondaryOrderNumber' => $job['ID']
+        ];
+
+        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
+    }
+
+    public function salesOrderPatchCancelled($job, $jobId)
+    {
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalId' => 'CHL BlueFlame',
+            'OrderStatus' => 11,
+            'CancelReason' => 'Job Cancelled',
+            'CancelDescription' => 'Job Cancelled'
         ];
 
         return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);

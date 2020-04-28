@@ -102,13 +102,15 @@
         "handle_status": "wrong_customer",
         "cp12_job": "success",
         "cp12_job_result": {
-            "last_test_date": "2019-07-26",
-            "last_service_date": "2018-08-02",
-            "service_level_id": 75,
-            "service_date": "2020-08-02",
-            "assetId": 235,
-            "custom_field_id": 47,
-            "custom_field_value": "2018-11-11"
+            "235": {
+                "last_test_date": "2018-11-11",
+                "last_service_date": "2018-08-02",
+                "service_level_id": 75,
+                "service_date": "2019-11-11",
+                "assetId": 235,
+                "custom_field_id": 47,
+                "custom_field_value": "2018-11-11"
+            }
         }
     },
     {
@@ -3096,14 +3098,25 @@
         },
         "response": [
             {
-                "ID": 235,
+                "ID": 32831,
                 "AssetType": {
-                    "ID": 149,
-                    "Name": "Gas Boiler"
+                    "ID": 95,
+                    "Name": "Gas Appliance"
                 },
                 "Site": {
-                    "ID": 24106,
-                    "Name": "Dokkit Test Site"
+                    "ID": 34724,
+                    "Name": "1 Coronation Terrace Truro"
+                }
+            },
+            {
+                "ID": 97132,
+                "AssetType": {
+                    "ID": 95,
+                    "Name": "Gas Appliance"
+                },
+                "Site": {
+                    "ID": 34724,
+                    "Name": "1 Coronation Terrace Truro"
                 }
             }
         ],
@@ -3118,6 +3131,48 @@
     },
     {
         "id": 12,
+        "job_id": 46974,
+        "service_connect_id": null,
+        "request": null,
+        "response": {
+            "ID": 235,
+            "AssetType": {
+                "ID": 149,
+                "Name": "Gas Boiler"
+            },
+            "DisplayOrder": 1,
+            "CustomerContract": [],
+            "StartDate": "2020-01-28",
+            "LastTest": {
+                "Result": null,
+                "Date": "2018-11-11",
+                "ServiceLevel": []
+            },
+            "Archived": false,
+            "CustomFields": [
+                {
+                    "CustomField": {
+                        "ID": 357,
+                        "Name": "LastServiceDate",
+                        "Type": "Date",
+                        "ListItems": null
+                    },
+                    "Value": "2018-08-02"
+                }
+            ],
+            "ParentID": null
+        },
+        "status": 200,
+        "date": "2020-02-11 13:38:23",
+        "handler": "GetAsset",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 13,
         "job_id": 46974,
         "service_connect_id": null,
         "request": null,
@@ -3159,7 +3214,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 13,
+        "id": 14,
         "job_id": 46974,
         "service_connect_id": null,
         "request": null,
@@ -3182,11 +3237,11 @@
         "cp12_job_result": null
     },
     {
-        "id": 14,
+        "id": 15,
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
-            "Value": "2019-07-26"
+            "Value": "2018-11-11"
         },
         "response": "No Content",
         "status": 204,
@@ -3199,11 +3254,28 @@
         "cp12_job_result": null
     },
     {
-        "id": 15,
+        "id": 16,
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
-            "ServiceDate": "2020-08-02"
+            "Value": "2018-08-02"
+        },
+        "response": "No Content",
+        "status": 204,
+        "date": "2020-02-21 13:16:09",
+        "handler": "PatchAssetCustomField",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 17,
+        "job_id": 46974,
+        "service_connect_id": null,
+        "request": {
+            "ServiceDate": "2019-11-11"
         },
         "response": "No Content",
         "status": 204,
@@ -3216,11 +3288,11 @@
         "cp12_job_result": null
     },
     {
-        "id": 16,
+        "id": 18,
         "job_id": 46974,
         "service_connect_id": null,
         "request": {
-            "Value": "2019-07-26"
+            "Value": "2018-11-11"
         },
         "response": "No Content",
         "status": 204,
@@ -3233,7 +3305,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 17,
+        "id": 19,
         "job_id": 46974,
         "service_connect_id": "",
         "request": {
