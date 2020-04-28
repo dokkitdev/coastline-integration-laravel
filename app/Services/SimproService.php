@@ -19,6 +19,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
+    const COMPLETED_STATUSES= [61,145,163];
+    const JOB_CANCELLED = 134;
+
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
@@ -55,15 +58,22 @@ class SimproService extends EntityService
 
         $siteId = $job['Site']['ID'];
 
-        list($assetId, $lastTestDate, $lastServiceDate) = $this->getAsset($companyId, $jobId, $siteId);
+        $assets = $this->getAsset($companyId, $jobId, $siteId);
 
-        if (!$this->isCP12Job($job, $lastTestDate)) {
-            return false;
-        }
+        $status = false;
 
-        $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
+        collect($assets)->each(function ($asset) use ($companyId, $jobId, $siteId, $job, $data, &$status) {
+            $lastTestDate = $asset['LastTest']['Date'];
+            $assetId = $asset['ID'];
+            $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
+            $lastServiceDate = $lastServiceDateCustomField['Value'];
+            if ($this->isCP12Job($job, $lastTestDate)) {
+                $status = true;
+                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
+            }
+        });
 
-        return true;
+        return $status;
     }
 
     public function checkJobsCustomer($data)
@@ -204,15 +214,33 @@ class SimproService extends EntityService
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
+        $categoryExternalId = '03 No access';
+
         if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
             try {
-                list(, $lastTestDate, ) = $this->getAsset($companyId, $jobId, $siteId);
-                $categoryExternalId = $this->isCP12Job($job, $lastTestDate) ? '03 No access' : '07 Ready To Invoice';
+                $assets = $this->getAsset($companyId, $jobId, $siteId);
+                $isCP12Job = false;
+                collect($assets)->each(function ($asset) use ($job, &$isCP12Job) {
+                    $lastTestDate = $asset['LastTest']['Date'];
+                    $isCP12Job = $this->isCP12Job($job, $lastTestDate);
+
+                    if ($isCP12Job === true) {
+                        return false;
+                    }
+                });
+
+                $categoryExternalId = $isCP12Job === true ? '03 No access' : '04 Work Completed';
             } catch (EmptyAssetTypeException $e) {
-                $categoryExternalId = '07 Ready To Invoice';
+                $categoryExternalId = '04 Work Completed';
             }
-        } else {
-            $categoryExternalId = '03 No access';
+        }
+
+        if ($job['Status']['ID'] === self::JOB_CANCELLED) {
+            $categoryExternalId = '06 Cancel Order';
+        }
+
+        if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
+            $categoryExternalId = '07 Ready To Invoice';
         }
 
         $budgetCodeService = app(BudgetCodeService::class);
@@ -223,12 +251,12 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
-        if ($categoryExternalId === '03 No access') {
-            $quantity = 0;
-        } else {
+        if ($categoryExternalId === '07 Ready To Invoice') {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
             list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+        } else {
+            $quantity = 0;
         }
 
         $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
@@ -248,14 +276,10 @@ class SimproService extends EntityService
         ];
 
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
-            if ($categoryExternalId === '07 Ready To Invoice') {
-                $data['CategoryExternalId'] = '04 Work Completed';
-                $data['Comments'] = '04 Work Completed';
-                $data['Codes'][0]['Quantity'] = 0;
-                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                $data['CategoryExternalId'] = '07 Ready To Invoice';
-                $data['Comments'] = '07 Ready To Invoice';
-                $data['Codes'][0]['Quantity'] = $quantity;
+            if ($categoryExternalId === '06 Cancel Order') {
+                $data = Arr::except($data, 'Codes');
+
+                $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
             }
 
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -304,8 +328,16 @@ class SimproService extends EntityService
 
         $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber'], $jobId);
 
-        $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
-        $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
+        $schedule = $this->apiClient->getSchedules($companyId, $jobId);
+
+        if (empty($schedule)) {
+            $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
+            $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
+        } else {
+            $bookSubContractorOrderResponse['CategoryExternalId'] = '02 Appointment made';
+            $bookSubContractorOrderResponse['Comments'] = '02 Appointment made';
+        }
+
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
 
         $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
@@ -412,22 +444,21 @@ class SimproService extends EntityService
     protected function getAsset($companyId, $jobId, $siteId)
     {
         $assetTypeId = config('app.simpro_asset_type_id');
-        $assetType = $this->apiClient->getAssetType($companyId, $jobId, $siteId, $assetTypeId);
+        $assetTypes = $this->apiClient->getAssetType($companyId, $jobId, $siteId, $assetTypeId);
 
-        if (empty($assetType)) {
+        if (empty($assetTypes)) {
             throw new EmptyAssetTypeException();
         }
 
-        $assetId = $assetType[0]['ID'];
+        $assetIds = collect($assetTypes)->pluck('ID');
 
-        $asset = $this->apiClient->getAsset($companyId, $jobId, $siteId, $assetId);
+        $assets = [];
 
-        $lastTestDate = $asset['LastTest']['Date'];
+        $assetIds->each(function ($assetId) use ($companyId, $jobId, $siteId, &$assets) {
+            $assets[] = $this->apiClient->getAsset($companyId, $jobId, $siteId, $assetId);
+        });
 
-        $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
-        $lastServiceDate = $lastServiceDateCustomField['Value'];
-
-        return [$assetId, $lastTestDate, $lastServiceDate];
+        return $assets;
     }
 
     protected function getLastServiceDateCustomField($assetCustomFields)
@@ -443,11 +474,14 @@ class SimproService extends EntityService
         $customFieldValue = $customField['Value'];
         $costCenter = $this->filterCP12CostCenter($job['Sections']);
 
+        $todayDate = Carbon::now()->format('Y-m-d');
+
         return stripos($job['Status']['Name'], 'complete') &&
             ($job['Type'] === 'Service') &&
             !empty($costCenter) &&
             !empty($customField) &&
-            (empty($customFieldValue) || $customFieldValue != $lastTestDate);
+            (empty($customFieldValue) || $customFieldValue != $lastTestDate) &&
+            ($lastTestDate === $todayDate);
     }
 
     protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate)
@@ -462,20 +496,27 @@ class SimproService extends EntityService
         if (config('app.cp12_job_do') === true) {
             $assetCustomFieldId = config('app.simpro_asset_custom_field_id');
             $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetCustomFieldId, $lastTestDate);
+            $assetPreceedCustomFieldId = config('app.simpro_asset_preceed_custom_field_id');
+            $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetPreceedCustomFieldId, $lastServiceDate);
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
             $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $lastTestDate);
         }
 
+        $transactionLog = $this->transactionLogService->repository->find($data['id']);
+
+        $cp12JobResult = $transactionLog['cp12_job_result'];
+        $cp12JobResult[$assetId] = [
+            'last_test_date' => $lastTestDate,
+            'last_service_date' => $lastServiceDate,
+            'service_level_id' => $serviceLevelId,
+            'service_date' => $serviceDate->format('Y-m-d'),
+            'assetId' => $assetId,
+            'custom_field_id' => $customFieldId,
+            'custom_field_value' => $nowDate
+        ];
+
         $this->transactionLogService->repository->update($data['id'], [
-            'cp12_job_result' => [
-                'last_test_date' => $lastTestDate,
-                'last_service_date' => $lastServiceDate,
-                'service_level_id' => $serviceLevelId,
-                'service_date' => $serviceDate->format('Y-m-d'),
-                'assetId' => $assetId,
-                'custom_field_id' => $customFieldId,
-                'custom_field_value' => $nowDate
-            ]
+            'cp12_job_result' => $cp12JobResult
         ]);
     }
 }
