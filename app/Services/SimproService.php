@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
+use App\Exceptions\BadResponseException;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use Carbon\Carbon;
@@ -253,6 +254,7 @@ class SimproService extends EntityService
             'sandbox' => config('app.env') !== 'production'
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
+        $codeExternalIdCopy = $codeExternalId;
 
         if ($categoryExternalId === '07 Ready To Invoice') {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
@@ -285,7 +287,24 @@ class SimproService extends EntityService
                 $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
             }
 
-            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+            if ($categoryExternalId === '07 Ready To Invoice') {
+                try {
+                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+                } catch (BadResponseException $e) {
+                    $data['CategoryExternalId'] = '04 Work Completed';
+                    $data['Comments'] = '04 Work Completed';
+                    $data['Codes'][0]['Quantity'] = 0;
+                    $data['Codes'][0]['CodeExternalId'] = $codeExternalIdCopy;
+                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+                    $data['CategoryExternalId'] = '07 Ready To Invoice';
+                    $data['Comments'] = '07 Ready To Invoice';
+                    $data['Codes'][0]['Quantity'] = $quantity;
+                    $data['Codes'][0]['CodeExternalId'] = $codeExternalId;
+                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+                }
+            } else {
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+            }
         }
     }
 
