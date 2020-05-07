@@ -283,12 +283,6 @@ class SimproService extends EntityService
         ];
 
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
-            if ($categoryExternalId === '06 Cancel Order') {
-                $data = Arr::except($data, 'Codes');
-
-                $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
-            }
-
             if ($categoryExternalId === '07 Ready To Invoice') {
                 try {
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -305,7 +299,14 @@ class SimproService extends EntityService
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 }
             } else {
+                if ($categoryExternalId === '06 Cancel Order') {
+                    $data = Arr::except($data, 'Codes');
+                }
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+            }
+
+            if ($categoryExternalId === '06 Cancel Order') {
+                $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
             }
         }
     }

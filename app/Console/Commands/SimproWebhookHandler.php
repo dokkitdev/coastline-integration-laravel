@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Exception;
 
@@ -68,9 +69,16 @@ class SimproWebhookHandler extends Command
                 if (config('app.simpro_job_do') === true) {
                     try {
                         $handle = true;
-                        if (($action === 'job.updated' || $action === 'job.deleted') &&
-                            !$this->transactionLogService->createdWebhookHandled($transactionLog['job_id'])) {
-                            $handle = false;
+                        if (($action === 'job.updated') || ($action === 'job.deleted')) {
+                            if (!$this->transactionLogService->createdWebhookHandled($transactionLog['job_id'])) {
+                                $handle = false;
+                                $dateEdge = Carbon::now()->subMinutes(20);
+                                if ($transactionLog['created_at'] < $dateEdge->format('Y-m-d H:i:s')) {
+                                    $this->transactionLogService->update($transactionLog->id, [
+                                        'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
+                                    ]);
+                                }
+                            }
                         }
 
                         if ($handle && $this->transactionLogService->retryTransactionExists($transactionLog['job_id'])) {
