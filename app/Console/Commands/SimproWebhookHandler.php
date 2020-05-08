@@ -128,8 +128,9 @@ class SimproWebhookHandler extends Command
                     $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
                 }
 
-                if ($transactionLog['handler'] === 'PatchJobCustomField') {
-                    $customFieldId = 10;
+                if (($transactionLog['handler'] === 'PatchJobCustomField_9') || ($transactionLog['handler'] === 'PatchJobCustomField_10')) {
+                    $exploded = explode('_', $transactionLog['handler']);
+                    $customFieldId = $exploded[1];
                     $value = $transactionLog['request']['Value'];
                     $result = $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
                 }
