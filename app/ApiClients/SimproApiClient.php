@@ -119,7 +119,9 @@ class SimproApiClient extends BaseApiClient
             'Value' => (string) $value
         ];
 
-        return $this->makeRequest($jobId, 'patch', 'PatchJobCustomField', $data, $url);
+        $handler = "PatchJobCustomField_{$customFieldId}";
+
+        return $this->makeRequest($jobId, 'patch', $handler, $data, $url);
     }
 
     public function getSite($companyId, $siteId, $jobId)
@@ -145,6 +147,6 @@ class SimproApiClient extends BaseApiClient
 
     protected function isRetriable($handler)
     {
-        return in_array($handler, ['PatchJob', 'PatchJobCustomField']);
+        return in_array($handler, ['PatchJob', 'PatchJobCustomField_9', 'PatchJobCustomField_10']);
     }
 }
