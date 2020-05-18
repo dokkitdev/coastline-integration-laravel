@@ -85,6 +85,32 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
+            "PrimaryOrderNumber": "BF64427",
+            "ContractExternalId": "CHL BlueFlame",
+            "OrderStatus": 11,
+            "CancelReason": "Job Cancelled",
+            "CancelDescription": "Job Cancelled"
+        },
+        "response": {
+            "Message": "An error has occurred.",
+            "ExceptionMessage": "Value cannot be null.\r\nParameter name: key",
+            "ExceptionType": "System.ArgumentNullException",
+            "StackTrace": "   at System.ThrowHelper.ThrowArgumentNullException(ExceptionArgument argument)\r\n   at System.Collections.Generic.Dictionary`2.FindEntry(TKey key)\r\n   at System.Collections.Generic.Dictionary`2.TryGetValue(TKey key, TValue& value)\r\n   at CD.WebServices.Services.ApiControllerSelector.SelectController(HttpRequestMessage request)\r\n   at System.Web.Http.Dispatcher.HttpControllerDispatcher.<SendAsync>d__1.MoveNext()"
+        },
+        "status": 500,
+        "date": null,
+        "handler": "SalesOrderPatch",
+        "created_at": "2018-11-05 10:40:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": "false",
+        "cp12_job_result": null
+    },
+    {
+        "id": 5,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
             "grant_type": "client_credentials",
             "client_id": "3f9f54e78b4adea956c14f6582b5cd",
             "client_secret": "e6acde1064"
@@ -105,7 +131,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 5,
+        "id": 6,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -122,7 +148,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 6,
+        "id": 7,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -140,6 +166,53 @@
         "status": 422,
         "date": "2019-12-24 15:56:33",
         "handler": "PatchJobCustomField_10",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 8,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "password",
+            "username": "coastline-qa@clouddialogs.com",
+            "password": "b707hy&IZoc$^hO2xDBv"
+        },
+        "response": {
+            "access_token": "3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1",
+            "token_type": "bearer",
+            "expires_in": 86399,
+            "userName": "coastline-qa@clouddialogs.com",
+            ".issued": "Mon, 23 Dec 2019 16:15:55 GMT",
+            ".expires": "Tue, 24 Dec 2019 16:15:55 GMT"
+        },
+        "status": 200,
+        "date": "2019-12-23 16:15:55",
+        "handler": "GetServiceConnectToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 9,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "PrimaryOrderNumber": "BF64427",
+            "ContractExternalId": "CHL BlueFlame",
+            "OrderStatus": 11,
+            "CancelReason": "Job Cancelled",
+            "CancelDescription": "Job Cancelled"
+        },
+        "response": [],
+        "status": 200,
+        "date": "2019-12-24 10:06:13",
+        "handler": "SalesOrderPatch",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": null,
