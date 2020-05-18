@@ -151,6 +151,27 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/SalesOrder'),
+                    $this->equalTo([
+                        'PrimaryOrderNumber' => 'CHX46445',
+                        'ContractExternalId' => 'CHL BlueFlame',
+                        'OrderStatus' => 11,
+                        'CancelReason' => 'Job Cancelled',
+                        'CancelDescription' => 'Job Cancelled'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json; version=3',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'SalesOrderPatch_response_success.json'
+                ]
+            ]
         ]);
     }
 
@@ -715,6 +736,34 @@ trait SimproTestTrait
                     'fixture' => 'PatchJobCustomField_response_error.json'
                 ]
             ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getServiceConnectTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetServiceConnectToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/SalesOrder'),
+                    $this->equalTo([
+                        'PrimaryOrderNumber' => 'CHX46445',
+                        'ContractExternalId' => 'CHL BlueFlame',
+                        'OrderStatus' => 11,
+                        'CancelReason' => 'Job Cancelled',
+                        'CancelDescription' => 'Job Cancelled'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json; version=3',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'SalesOrderPatch_response_success.json'
+                ]
+            ]
         ]);
     }
 

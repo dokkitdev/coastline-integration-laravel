@@ -68,7 +68,7 @@ class SimproService extends EntityService
             $assetId = $asset['ID'];
             $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
             $lastServiceDate = $lastServiceDateCustomField['Value'];
-            if ($this->isCP12Job($job, $lastTestDate)) {
+            if ($this->isCP12Job($job, $lastTestDate, $lastServiceDate)) {
                 $status = true;
                 $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
             }
@@ -172,6 +172,16 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+
+        $data = [
+            'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
+            'ContractExternalId' => 'CHL BlueFlame',
+            'OrderStatus' => 11,
+            'CancelReason' => 'Job Cancelled',
+            'CancelDescription' => 'Job Cancelled'
+        ];
+
+        $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
     }
 
     protected function jobUpdated($data)
@@ -228,7 +238,9 @@ class SimproService extends EntityService
                 $isCP12Job = false;
                 collect($assets)->each(function ($asset) use ($job, &$isCP12Job) {
                     $lastTestDate = $asset['LastTest']['Date'];
-                    $isCP12Job = $this->isCP12Job($job, $lastTestDate);
+                    $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
+                    $lastServiceDate = $lastServiceDateCustomField['Value'];
+                    $isCP12Job = $this->isCP12Job($job, $lastTestDate, $lastServiceDate);
 
                     if ($isCP12Job === true) {
                         return false;
@@ -306,7 +318,15 @@ class SimproService extends EntityService
             }
 
             if ($categoryExternalId === '06 Cancel Order') {
-                $this->serviceConnectApiClient->salesOrderPatchCancelled($job, $jobId);
+                $data = [
+                    'PrimaryOrderNumber' => $job['OrderNo'],
+                    'ContractExternalId' => 'CHL BlueFlame',
+                    'OrderStatus' => 11,
+                    'CancelReason' => 'Job Cancelled',
+                    'CancelDescription' => 'Job Cancelled'
+                ];
+
+                $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
             }
         }
     }
@@ -375,7 +395,13 @@ class SimproService extends EntityService
 
     protected function authorizedJobWorkflow($jobId, $job)
     {
-        $this->serviceConnectApiClient->salesOrderPatch($job, $jobId);
+        $data = [
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalId' => 'CHL Blueflame',
+            'SecondaryOrderNumber' => $job['ID']
+        ];
+
+        $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
     }
 
     protected function filterSubcontractOrderIdCustomField($jobCustomFields)
@@ -493,20 +519,18 @@ class SimproService extends EntityService
         });
     }
 
-    protected function isCP12Job($job, $lastTestDate)
+    protected function isCP12Job($job, $lastTestDate, $lastServiceDate)
     {
         $customField = $this->filterCP12CustomField($job['CustomFields']);
         $customFieldValue = $customField['Value'];
         $costCenter = $this->filterCP12CostCenter($job['Sections']);
-
-        $todayDate = Carbon::now()->format('Y-m-d');
 
         return stripos($job['Status']['Name'], 'complete') &&
             ($job['Type'] === 'Service') &&
             !empty($costCenter) &&
             !empty($customField) &&
             (empty($customFieldValue) || $customFieldValue != $lastTestDate) &&
-            ($lastTestDate === $todayDate);
+            ($lastTestDate !== $lastServiceDate);
     }
 
     protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate)

@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
@@ -13,6 +14,7 @@ use Exception;
  * @property TransactionLogService $transactionLogService
  * @property SimproService $simproService
  * @property SimproApiClient $simproApiClient
+ * @property ServiceConnectApiClient $serviceConnectApiClient
  */
 class SimproWebhookHandler extends Command
 {
@@ -23,12 +25,14 @@ class SimproWebhookHandler extends Command
     protected $simproService;
     protected $simproApiClient;
     protected $transactionLogService;
+    protected $serviceConnectApiClient;
 
     public function handle()
     {
         $this->transactionLogService = app(TransactionLogService::class);
         $this->simproService = app(SimproService::class);
         $this->simproApiClient = app(SimproApiClient::class);
+        $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
 
         $this->retry();
 
@@ -133,6 +137,12 @@ class SimproWebhookHandler extends Command
                     $customFieldId = $exploded[1];
                     $value = $transactionLog['request']['Value'];
                     $result = $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
+                }
+
+                if ($transactionLog['handler'] === 'SalesOrderPatch') {
+                    $data = $transactionLog['request'];
+
+                    $result = $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
                 }
 
                 if (empty($result)) {
