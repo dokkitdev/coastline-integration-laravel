@@ -8,8 +8,8 @@ variables:
   DOMAIN: api.coastline.dokkit.co.uk
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
-  CHART_VERSION: &ref 7.3.2
-  CHART_VALUES: k8s/values.yaml
+  CHART_VERSION: &ref 8.0.2
+  CHART_VALUES: k8s/dev.yaml
   DOCKER_CONTAINER_REGISTRY: gcr.io/ronas-it-development/${CI_PROJECT_NAME}-${CI_ENVIRONMENT_SLUG}
   APP_NAME: coastline-integration-laravel
   FILESYSTEM_DRIVER: local
