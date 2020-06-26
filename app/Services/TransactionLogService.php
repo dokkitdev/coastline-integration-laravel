@@ -7,6 +7,7 @@ use RonasIT\Support\Services\EntityService;
 
 /**
  * @property TransactionLogRepository $repository
+ * @mixin TransactionLogRepository
  */
 class TransactionLogService extends EntityService
 {
