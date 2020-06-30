@@ -66,7 +66,8 @@ class SimproWebhookHandler extends Command
                 } catch (Exception $e) {
                     report($e);
                     $this->transactionLogService->update($transactionLog->id, [
-                        'cp12_job' => TransactionLogService::CP12_JOB_ERROR
+                        'cp12_job' => TransactionLogService::CP12_JOB_ERROR,
+                        'cp12_job_result' => ['error' => $e->getMessage()]
                     ]);
                 }
 
