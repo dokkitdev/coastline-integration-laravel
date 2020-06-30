@@ -71,10 +71,56 @@ class SimproService extends EntityService
             if ($this->isCP12Job($job, $lastTestDate, $lastServiceDate)) {
                 $status = true;
                 $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
+            } else {
+                $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId);
             }
         });
 
         return $status;
+    }
+
+    protected function saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId)
+    {
+        $customField = $this->filterCP12CustomField($job['CustomFields']);
+        $customFieldValue = $customField['Value'];
+        $costCenter = $this->filterCP12CostCenter($job['Sections']);
+
+        $falseMessage = [];
+
+        if (!stripos($job['Status']['Name'], 'complete')) {
+            $falseMessage['errors']['job_status'] = $job['Status']['Name'];
+        }
+
+        if ($job['Type'] !== 'Service') {
+            $falseMessage['errors']['job_type'] = $job['Type'];
+        }
+
+        if (empty($costCenter)) {
+            $falseMessage['errors']['cp12_cost_center'] = null;
+        }
+
+        if (empty($customField)) {
+            $falseMessage['errors']['cp12_custom_field'] = null;
+        }
+
+        if (!empty($customFieldValue) && ($customFieldValue === $lastTestDate)) {
+            $falseMessage['errors']['cp12_custom_field_value'] = $customFieldValue;
+            $falseMessage['errors']['last_test_date'] = $lastTestDate;
+        }
+
+        if ($lastTestDate === $lastServiceDate) {
+            $falseMessage['errors']['last_test_date'] = $lastTestDate;
+            $falseMessage['errors']['last_service_date'] = $lastServiceDate;
+        }
+
+        $transactionLog = $this->transactionLogService->repository->find($data['id']);
+
+        $cp12JobResult = $transactionLog['cp12_job_result'];
+        $cp12JobResult[$assetId] = $falseMessage;
+
+        $this->transactionLogService->repository->update($data['id'], [
+            'cp12_job_result' => $cp12JobResult
+        ]);
     }
 
     public function checkJobsCustomer($data)
@@ -529,7 +575,7 @@ class SimproService extends EntityService
             ($job['Type'] === 'Service') &&
             !empty($costCenter) &&
             !empty($customField) &&
-            (empty($customFieldValue) || $customFieldValue != $lastTestDate) &&
+            (empty($customFieldValue) || ($customFieldValue !== $lastTestDate)) &&
             ($lastTestDate !== $lastServiceDate);
     }
 

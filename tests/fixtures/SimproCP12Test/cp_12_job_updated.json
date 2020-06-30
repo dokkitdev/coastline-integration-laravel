@@ -75,7 +75,17 @@
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": "wrong_customer",
         "cp12_job": "false",
-        "cp12_job_result": null
+        "cp12_job_result": {
+            "235": {
+                "errors": {
+                    "job_status": "4a. Job : In Progress",
+                    "job_type": "Project",
+                    "cp12_cost_center": null,
+                    "last_test_date": "2019-07-26",
+                    "last_service_date": "2019-07-26"
+                }
+            }
+        }
     },
     {
         "id": 4,
@@ -103,13 +113,10 @@
         "cp12_job": "success",
         "cp12_job_result": {
             "235": {
-                "last_test_date": "2018-11-11",
-                "last_service_date": "2018-08-02",
-                "service_level_id": 75,
-                "service_date": "2019-11-11",
-                "assetId": 235,
-                "custom_field_id": 47,
-                "custom_field_value": "2018-11-11"
+                "errors": {
+                    "last_test_date": "2019-07-26",
+                    "last_service_date": "2019-07-26"
+                }
             }
         }
     },
