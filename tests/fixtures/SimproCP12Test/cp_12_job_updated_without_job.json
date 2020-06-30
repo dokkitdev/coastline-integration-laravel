@@ -78,7 +78,7 @@
         "cp12_job_result": {
             "235": {
                 "errors": {
-                    "job_status": "4a. Job : In Progress",
+                    "job_status": 10,
                     "job_type": "Project",
                     "cp12_cost_center": null,
                     "last_test_date": "2019-07-26",
@@ -1548,7 +1548,7 @@
             "Technician": [],
             "Stage": "Complete",
             "Status": {
-                "ID": 10,
+                "ID": 59,
                 "Name": "Job : COMPLETE"
             },
             "ResponseTime": [],
