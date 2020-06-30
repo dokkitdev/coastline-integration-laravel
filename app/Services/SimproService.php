@@ -20,8 +20,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
-    const COMPLETED_STATUSES= [61,145,163];
+    const COMPLETED_STATUSES = [61, 145, 163];
     const JOB_CANCELLED = 134;
+    const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -87,8 +88,8 @@ class SimproService extends EntityService
 
         $falseMessage = [];
 
-        if (!stripos($job['Status']['Name'], 'complete')) {
-            $falseMessage['errors']['job_status'] = $job['Status']['Name'];
+        if (!in_array($job['Status']['ID'], self::CP12_JOB_STATUSES)) {
+            $falseMessage['errors']['job_status'] = $job['Status']['ID'];
         }
 
         if ($job['Type'] !== 'Service') {
@@ -571,7 +572,7 @@ class SimproService extends EntityService
         $customFieldValue = $customField['Value'];
         $costCenter = $this->filterCP12CostCenter($job['Sections']);
 
-        return stripos($job['Status']['Name'], 'complete') &&
+        return in_array($job['Status']['ID'], self::CP12_JOB_STATUSES) &&
             ($job['Type'] === 'Service') &&
             !empty($costCenter) &&
             !empty($customField) &&
