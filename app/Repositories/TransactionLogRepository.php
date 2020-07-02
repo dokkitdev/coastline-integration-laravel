@@ -38,6 +38,16 @@ class TransactionLogRepository extends BaseRepository
             ->get();
     }
 
+    public function getForCp12Reparse($limit = 500)
+    {
+        return $this
+            ->getQuery()
+            ->where('cp12_job', TransactionLogService::CP12_JOB_REPARSE)
+            ->orderBy('id', 'asc')
+            ->limit($limit)
+            ->get();
+    }
+
     public function getBeforeLoggedJob($jobId)
     {
         return $this

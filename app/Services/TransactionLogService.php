@@ -21,6 +21,7 @@ class TransactionLogService extends EntityService
     const CP12_JOB_ERROR = 'error';
     const CP12_JOB_SUCCESS = 'success';
     const CP12_JOB_FALSE = 'false';
+    const CP12_JOB_REPARSE = 'reparse';
 
     public function __construct()
     {
