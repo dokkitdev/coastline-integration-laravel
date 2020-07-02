@@ -34,6 +34,8 @@ class SimproWebhookHandler extends Command
         $this->simproApiClient = app(SimproApiClient::class);
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
 
+        $this->cp12Reparse();
+
         $this->retry();
 
         $this->processing('job.created', 'response.reference.jobID');
@@ -43,6 +45,35 @@ class SimproWebhookHandler extends Command
         $this->processing('job.deleted', 'response.reference.jobID');
 
         $this->processing('job.schedule.created', 'response.reference.scheduleID');
+
+        return true;
+    }
+
+    protected function cp12Reparse()
+    {
+        if (config('app.cp12_job_reparse') === false) {
+            return true;
+        }
+
+        $webhooks = $this->transactionLogService->getForCp12Reparse();
+
+        $webhooks->each(function ($transactionLog) {
+            try {
+                $result = $this->simproService->doCP12Job($transactionLog);
+
+                $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
+
+                $this->transactionLogService->update($transactionLog->id, [
+                    'cp12_job' => $transactionStatus
+                ]);
+            } catch (Exception $e) {
+                report($e);
+                $this->transactionLogService->update($transactionLog->id, [
+                    'cp12_job' => TransactionLogService::CP12_JOB_ERROR,
+                    'cp12_job_result' => ['error' => $e->getMessage()]
+                ]);
+            }
+        });
 
         return true;
     }
