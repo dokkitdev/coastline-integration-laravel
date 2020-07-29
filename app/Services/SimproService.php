@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
-    const COMPLETED_STATUSES = [59, 61, 145, 163, 181, 185];
+    const COMPLETED_STATUSES = [61, 145, 163];
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
 
