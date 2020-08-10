@@ -125,6 +125,11 @@ class ServiceConnectApiClient extends BaseApiClient
         $this->token = null;
     }
 
+    public function getSalesOrder($data, $jobId)
+    {
+        return $this->makeRequest($jobId, 'get', 'SalesOrder', $data);
+    }
+
     public function salesOrderPatch($data, $jobId)
     {
         return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
@@ -181,6 +186,15 @@ class ServiceConnectApiClient extends BaseApiClient
         }
 
         return $jobCode;
+    }
+
+    public function filterCodeExternalId($quantity, $jobCodes)
+    {
+        $jobCode = collect($jobCodes)->first(function ($jobCode) use ($quantity) {
+            return $jobCode['Quantity'] == $quantity;
+        });
+
+        return $jobCode['Code'];
     }
 
     protected function getPriorityExternalId($responseTimeId, $dateIssued)
