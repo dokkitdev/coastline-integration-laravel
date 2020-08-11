@@ -378,6 +378,27 @@ trait SimproTestTrait
             ],
             [
                 'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_CheckCustomer.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'GetJob_response_success_Workflow2.json'
+                ]
+            ],
+            [
+                'type' => 'get',
                 'arguments' => $this->getSiteArguments(),
                 'response' => [
                     'fixture' => 'GetSite_response_success.json'
