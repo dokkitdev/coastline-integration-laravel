@@ -327,6 +327,7 @@ class SimproService extends EntityService
                 ], $jobId);
 
                 $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
+                $codeExternalIdCopy = $codeExternalId;
             } else {
                 list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
             }
