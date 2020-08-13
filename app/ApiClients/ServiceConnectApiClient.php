@@ -194,6 +194,10 @@ class ServiceConnectApiClient extends BaseApiClient
             return $jobCode['Quantity'] == $quantity;
         });
 
+        if (!$jobCode) {
+            $jobCode = collect($jobCodes)->first();
+        }
+
         return $jobCode['Code'];
     }
 
