@@ -23,6 +23,8 @@ class SimproService extends EntityService
     const COMPLETED_STATUSES = [61, 145, 163];
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
+    const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
+    const EXCLUDED_COST_CENTERS = [118, 119, 120];
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -172,6 +174,11 @@ class SimproService extends EntityService
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
+
+        if ($this->isExcludedCostCenter($job)) {
+            return;
+        }
+
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
@@ -201,6 +208,10 @@ class SimproService extends EntityService
         }
 
         $beforeLoggedJob = $beforeLogged['response'];
+
+        if ($this->isExcludedCostCenter($beforeLoggedJob)) {
+            return;
+        }
 
         $siteId = $beforeLoggedJob['Site']['ID'];
         $companyId = $data['response']['reference']['companyID'];
@@ -238,6 +249,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
+        if ($this->isExcludedCostCenter($job)) {
+            return;
+        }
+
         $date = Carbon::createFromFormat('Y-m-d\TH:i:s+', Arr::get($job, 'DateModified'))
             ->format('Y-m-d H:i:s');
 
@@ -263,14 +278,17 @@ class SimproService extends EntityService
         $jobIsNoAccess = stripos($jobStatus['Name'], 'no access') !== false;
         $jobIsCompleted = in_array($jobStatus['ID'], self::COMPLETED_STATUSES);
         $jobIsCancelled = $jobStatus['ID'] === self::JOB_CANCELLED;
+        $jobIsWorkCompleted = in_array($jobStatus['ID'], self::WORK_COMPLETED_STATUSES);
 
         $beforeLoggedJobIsNotComplete = stripos($beforeLoggedJobStatus['Name'], 'complete') === false;
         $beforeLoggedJobIsNotNoAccess = stripos($beforeLoggedJobStatus['Name'], 'no access') === false;
         $beforeLoggedJobIsNotCompleted = !in_array($beforeLoggedJobStatus['ID'], self::COMPLETED_STATUSES);
         $beforeLoggedJobIsNotCancelled = $beforeLoggedJobStatus['ID'] !== self::JOB_CANCELLED;
+        $beforeLoggedJobIsNotWorkCompleted = !in_array($beforeLoggedJobStatus['ID'], self::WORK_COMPLETED_STATUSES);
 
         return ($jobIsComplete && $beforeLoggedJobIsNotComplete) || ($jobIsNoAccess && $beforeLoggedJobIsNotNoAccess) ||
-            ($jobIsCompleted && $beforeLoggedJobIsNotCompleted) || ($jobIsCancelled && $beforeLoggedJobIsNotCancelled);
+            ($jobIsCompleted && $beforeLoggedJobIsNotCompleted) || ($jobIsCancelled && $beforeLoggedJobIsNotCancelled) ||
+            ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
     protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId)
@@ -279,7 +297,7 @@ class SimproService extends EntityService
 
         $categoryExternalId = '03 No access';
 
-        if (Str::contains(Str::lower($job['Status']['Name']), 'complete')) {
+        if (Str::contains(Str::lower($job['Status']['Name']), 'complete') || in_array($job['Status']['ID'], self::WORK_COMPLETED_STATUSES)) {
             try {
                 $assets = $this->getAsset($companyId, $jobId, $siteId);
                 $isCP12Job = false;
@@ -410,6 +428,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
+        if ($this->isExcludedCostCenter($job)) {
+            return;
+        }
+
         if (!Str::startsWith($job['OrderNo'], 'BF')) {
             if ($job['Type'] === 'Project') {
                 return;
@@ -418,6 +440,11 @@ class SimproService extends EntityService
         } else {
             $this->authorizedJobWorkflow($jobId, $job);
         }
+    }
+
+    protected function isExcludedCostCenter($job)
+    {
+        return in_array(Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID'), self::EXCLUDED_COST_CENTERS);
     }
 
     protected function requiringAuthorizationJobWorkflow($jobId, $companyId, $job)
