@@ -24,7 +24,6 @@ class SimproService extends EntityService
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
     const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
-    const EXCLUDED_COST_CENTERS = [118, 119, 120];
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -175,10 +174,6 @@ class SimproService extends EntityService
         $jobId = $data['response']['reference']['jobID'];
         $job = $this->apiClient->getJob($companyId, $jobId);
 
-        if ($this->isExcludedCostCenter($job)) {
-            return;
-        }
-
         $siteId = $job['Site']['ID'];
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
@@ -208,10 +203,6 @@ class SimproService extends EntityService
         }
 
         $beforeLoggedJob = $beforeLogged['response'];
-
-        if ($this->isExcludedCostCenter($beforeLoggedJob)) {
-            return;
-        }
 
         $siteId = $beforeLoggedJob['Site']['ID'];
         $companyId = $data['response']['reference']['companyID'];
@@ -248,10 +239,6 @@ class SimproService extends EntityService
         $jobId = $data['response']['reference']['jobID'];
 
         $job = $this->apiClient->getJob($companyId, $jobId);
-
-        if ($this->isExcludedCostCenter($job)) {
-            return;
-        }
 
         $date = Carbon::createFromFormat('Y-m-d\TH:i:s+', Arr::get($job, 'DateModified'))
             ->format('Y-m-d H:i:s');
@@ -428,10 +415,6 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
-        if ($this->isExcludedCostCenter($job)) {
-            return;
-        }
-
         if (!Str::startsWith($job['OrderNo'], 'BF')) {
             if ($job['Type'] === 'Project') {
                 return;
@@ -440,11 +423,6 @@ class SimproService extends EntityService
         } else {
             $this->authorizedJobWorkflow($jobId, $job);
         }
-    }
-
-    protected function isExcludedCostCenter($job)
-    {
-        return in_array(Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID'), self::EXCLUDED_COST_CENTERS);
     }
 
     protected function requiringAuthorizationJobWorkflow($jobId, $companyId, $job)
