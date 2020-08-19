@@ -195,7 +195,7 @@ class ServiceConnectApiClient extends BaseApiClient
         });
 
         if (!$jobCode) {
-            $jobCode = collect($jobCodes)->first();
+            $jobCode = collect($jobCodes)->last();
         }
 
         return $jobCode['Code'];
