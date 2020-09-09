@@ -130,8 +130,6 @@ deploy_development:
     
 deploy_staging:
   extends: .deploy
-  variables:
-    SECRET_PREFIX: K8S_SECRET_STG_
   environment:
     name: "staging"
     url: https://stg.${DOMAIN}
