@@ -9,7 +9,6 @@ variables:
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
   CHART_VERSION: &ref 8.0.6
-  CHART_VALUES: k8s/dev.yaml
   DOCKER_CONTAINER_REGISTRY: gcr.io/ronas-it-development/${CI_PROJECT_NAME}-${CI_ENVIRONMENT_SLUG}
   APP_NAME: coastline-integration-laravel
   FILESYSTEM_DRIVER: local
@@ -122,6 +121,8 @@ stop:
         
 deploy_development:
   extends: .deploy
+  variables:
+    CHART_VALUES: k8s/dev.yaml
   environment:
     name: "development"
     url: https://dev.${DOMAIN}
