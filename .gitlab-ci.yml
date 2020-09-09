@@ -8,8 +8,8 @@ variables:
   DOMAIN: api.coastline.dokkit.co.uk
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
-  CHART_VERSION: &ref 7.0.7
-  CHART_VALUES: k8s/values.yaml
+  CHART_VERSION: &ref 8.0.6
+  CHART_VALUES: k8s/dev.yaml
   DOCKER_CONTAINER_REGISTRY: gcr.io/ronas-it-development/${CI_PROJECT_NAME}-${CI_ENVIRONMENT_SLUG}
   APP_NAME: coastline-integration-laravel
   FILESYSTEM_DRIVER: local
@@ -20,6 +20,9 @@ include:
   - project: 'k8s-tools/charts/laravel'
     ref: *ref
     file: '/helpers/.gitlab-ci-template.yml'
+  - project: "ansible/laravel"
+    ref: drubtsov/refactoring
+    file: "/helpers/.gitlab-ci-template.yml"
 
 php_dependencies:
   stage: prepare
@@ -52,6 +55,7 @@ tests:
     DATA_COLLECTOR_KEY: coastline-integration-laravel
     APP_NAME: Laravel
     CP12_JOB_DO: "true"
+    CP12_JOB_REPARSE: "true"
     SIMPRO_JOB_DO: "true"
     SIMPRO_ASSET_TYPE_ID: 149
     SIMPRO_ASSET_CUSTOM_FIELD_ID: 357
@@ -67,8 +71,10 @@ tests:
     SERVICE_CONNECT_GRANT_TYPE: password
     SENTRY_LARAVEL_DSN: https://4e3fa8d336564f22b957b1498455eb8a@sentry.io/1868301
     BLUEFLAME_EMAIL: eshaft@gmail.com
+    BLUEFLAME_CC_EMAIL: eshaft@gmail.com
     MAIL_FROM_ADDRESS: hello@example.com
     MAIL_FROM_NAME: Coastline Integration App
+    COUNT_WEBHOOKS_HANDLE: 2
   image: ronasit/php-nginx:7.3
   services:
     - name: ronasit/postgres:9.6
@@ -121,7 +127,7 @@ deploy_development:
     url: https://dev.${DOMAIN}
   only:
     - development
-
+    
 deploy_staging:
   extends: .deploy
   environment:
@@ -137,3 +143,4 @@ deploy_production:
     url: https://api.bfcannon.co.uk
   only:
     - tags
+    
