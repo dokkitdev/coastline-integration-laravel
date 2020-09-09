@@ -131,6 +131,8 @@ deploy_development:
     
 deploy_staging:
   extends: .deploy
+  variables:
+    CHART_VALUES: k8s/values.yaml
   environment:
     name: "staging"
     url: https://stg.${DOMAIN}
