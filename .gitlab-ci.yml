@@ -122,6 +122,8 @@ stop:
         
 deploy_development:
   extends: .deploy
+  variables:
+    CHART_VALUES: k8s/dev.yaml
   environment:
     name: "development"
     url: https://dev.${DOMAIN}
