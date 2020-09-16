@@ -147,4 +147,3 @@ deploy_production:
     url: https://api.bfcannon.co.uk
   only:
     - tags
-    

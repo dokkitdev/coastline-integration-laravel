@@ -38,6 +38,16 @@ class TransactionLogRepository extends BaseRepository
             ->get();
     }
 
+    public function getForCp12Reparse($limit = 500)
+    {
+        return $this
+            ->getQuery()
+            ->where('cp12_job', TransactionLogService::CP12_JOB_REPARSE)
+            ->orderBy('id', 'asc')
+            ->limit($limit)
+            ->get();
+    }
+
     public function getBeforeLoggedJob($jobId)
     {
         return $this
@@ -47,6 +57,25 @@ class TransactionLogRepository extends BaseRepository
             ->where('status', Response::HTTP_OK)
             ->orderBy('id', 'desc')
             ->first();
+    }
+
+    public function getForRetry($limit = 100)
+    {
+        return $this
+            ->getQuery()
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_RETRY)
+            ->orderBy('id', 'asc')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function retryTransactionExists($jobId)
+    {
+        return $this
+            ->getQuery()
+            ->where('job_id', $jobId)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_RETRY)
+            ->exists();
     }
 
     public function createdWebhookHandled($jobId)
@@ -71,14 +100,32 @@ class TransactionLogRepository extends BaseRepository
             ->first();
     }
 
-    public function updateOldHooks($date)
+    public function countUpdateHooks()
     {
         return $this
             ->getQuery()
-            ->where('updated_at', '<', $date)
-            ->where('handle_status', 'new')
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->count();
+    }
+
+    public function getLastHook($limit = 200)
+    {
+        return $this
+            ->getQuery()
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->orderBy('id')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function updateOldHooks($lastHookId)
+    {
+        return $this
+            ->getQuery()
+            ->where('id', '<', $lastHookId)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
             ->update([
-                'handle_status' => 'error'
+                'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
             ]);
     }
 

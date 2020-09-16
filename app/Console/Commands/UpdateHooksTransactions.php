@@ -3,7 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Services\TransactionLogService;
-use Carbon\Carbon;
 use Illuminate\Console\Command;
 
 class UpdateHooksTransactions extends Command
@@ -14,8 +13,14 @@ class UpdateHooksTransactions extends Command
 
     public function handle()
     {
-        $date = Carbon::now()->subDays(5);
+        $service = app(TransactionLogService::class);
 
-        return (bool) app(TransactionLogService::class)->updateOldHooks($date);
+        if ($service->countUpdateHooks() > config('app.count_webhooks_handle')) {
+            $lastHook = $service->getLastHook(config('app.count_webhooks_handle'))->last();
+
+            return (bool) $service->updateOldHooks($lastHook->id);
+        }
+
+        return true;
     }
 }

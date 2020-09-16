@@ -19,7 +19,7 @@ class TransactionLogTest extends TestCase
     {
         $this->artisan('transactions:update-hooks', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::all()->toArray();
+        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('check_hooks_transactions.json', $transactionLog);
     }

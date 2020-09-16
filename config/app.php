@@ -7,7 +7,9 @@ return [
 
     'simpro_asset_type_id' => env('SIMPRO_ASSET_TYPE_ID'),
     'simpro_asset_custom_field_id' => env('SIMPRO_ASSET_CUSTOM_FIELD_ID'),
+    'simpro_asset_preceed_custom_field_id' => env('SIMPRO_ASSET_PRECEED_CUSTOM_FIELD_ID', 1912),
     'cp12_job_do' => env('CP12_JOB_DO', false),
+    'cp12_job_reparse' => env('CP12_JOB_REPARSE', false),
     'simpro_job_do' => env('SIMPRO_JOB_DO', false),
 
     'simpro_api_url' => env('SIMPRO_API_URL'),
@@ -21,6 +23,9 @@ return [
     'service_connect_grant_type' => env('SERVICE_CONNECT_GRANT_TYPE'),
 
     'blueflame_email' => env('BLUEFLAME_EMAIL'),
+    'blueflame_cc_email' => env('BLUEFLAME_CC_EMAIL'),
+
+    'count_webhooks_handle' => env('COUNT_WEBHOOKS_HANDLE', 200),
 
     /*
     |--------------------------------------------------------------------------
@@ -96,7 +101,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Europe/London',
 
     /*
     |--------------------------------------------------------------------------

@@ -51,6 +51,18 @@ abstract class BaseApiClient
             $date = null;
         }
 
+        $handleStatus = null;
+
+        if (($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) && ($response->getStatusCode() < Response::HTTP_INTERNAL_SERVER_ERROR) && $this->isRetriable($handler)) {
+            $exists = $this->transactionLogService->exists([
+                'job_id' => $jobId,
+                'handler' => $handler,
+                'handle_status' => TransactionLogService::HANDLE_STATUS_RETRY
+            ]);
+
+            $handleStatus = $exists ? null : TransactionLogService::HANDLE_STATUS_RETRY;
+        }
+
         $this->transactionLogService->create([
             'status' => $response->getStatusCode(),
             'date' => $date,
@@ -58,15 +70,18 @@ abstract class BaseApiClient
             'response' => $content ?? $response->getReasonPhrase(),
             'handler' => $handler,
             'service_connect_id' => Arr::get($content, 'OrderNo') ?? Arr::get($content, 'PrimaryOrderNumber'),
-            'job_id' => $jobId
+            'job_id' => $jobId,
+            'handle_status' => $handleStatus
         ]);
 
-        if ($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) {
+        if (($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) && !$this->isRetriable($handler)) {
             throw new BadResponseException($response->getReasonPhrase(), $response->getStatusCode());
         }
 
         return $content;
     }
+
+    abstract protected function isRetriable($handler);
 
     abstract protected function getUrl($action);
 

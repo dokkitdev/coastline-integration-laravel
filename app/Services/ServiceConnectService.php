@@ -32,6 +32,7 @@ class ServiceConnectService
         ]);
 
         $mail = new AuthorizedOrderMail(config('app.blueflame_email'), $data);
+        //$mail->cc(config('app.blueflame_cc_email'));
         dispatch(new SendMailJob($mail));
 
         return true;

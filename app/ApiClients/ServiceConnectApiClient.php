@@ -35,11 +35,15 @@ class ServiceConnectApiClient extends BaseApiClient
             'sandbox' => !(config('app.env') === 'production')
         ]);
 
+        $uprnCustomField = $this->filterUPRNCustomField($site['CustomFields']);
+
+        $twoToAttendCustomField = $this->filterTwoToAttendCustomField($site['CustomFields']);
+
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
             'Customer' => [
-                'ExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                'ExternalId' => $uprnCustomField['Value'],
                 'OrganisationExternalId' => 'CHL',
                 'Name' => $job['Site']['Name'],
                 'PrimaryAddress' => [
@@ -49,7 +53,7 @@ class ServiceConnectApiClient extends BaseApiClient
                     'PostCode' => $site['Address']['PostalCode'],
                 ],
                 'PrimaryContact' => [
-                    'ExternalId' => Arr::get($site, 'CustomFields.0.Value'),
+                    'ExternalId' => $uprnCustomField['Value'],
                     'FirstName' => $site['PrimaryContact']['GivenName'],
                     'LastName' => $site['PrimaryContact']['FamilyName'],
                     'EmailAddress' => $site['PrimaryContact']['Email']
@@ -59,19 +63,19 @@ class ServiceConnectApiClient extends BaseApiClient
             'TargetDateUtc' => $priority['TargetDateUtc'],
             'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
-            'JobDescription' => $this->getValue($job['Description'], 'null'),
+            'JobDescription' => $this->getDescription($job),
             'JobCodes' => [
                 [
                     'Code' => $this->getJobCode($budgetCode['external_id']),
                     'Description' => $budgetCode['work_stream'],
                     'ShortDescription' => $budgetCode['name'],
                     'StandardMinuteValue' => 60,
-                    'Quantity' => Arr::get($job, 'Total.ExTax', 0),
+                    'Quantity' => 0,
                     'ItemValue' => 1
                 ]
             ],
             'AutoCreateJobCodesForOrder' => false,
-            'TwoToAttend' => (bool) Arr::get($site, 'CustomFields.1.Value'),
+            'TwoToAttend' => (bool) $twoToAttendCustomField['Value'],
             'WorkStream' => $budgetCode['work_stream'],
             'ContractorType' => 1,
             'InvokeDiagnosis' => true,
@@ -80,6 +84,33 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
+    }
+
+    protected function getDescription($job)
+    {
+        $description = strip_tags($this->getValue($job['Description'], 'null'));
+
+        if ($description) {
+            $exploded = explode('.', $description);
+            $trimmed = array_map('trim', $exploded);
+            $description = implode('. ', $trimmed);
+        }
+
+        return $description;
+    }
+
+    public function filterTwoToAttendCustomField($customFields)
+    {
+        return collect($customFields)->first(function ($value) {
+            return $value['CustomField']['ID'] === 3;
+        });
+    }
+
+    public function filterUPRNCustomField($customFields)
+    {
+        return collect($customFields)->first(function ($value) {
+            return $value['CustomField']['ID'] === 4;
+        });
     }
 
     protected function getValue($value, $default)
@@ -94,15 +125,14 @@ class ServiceConnectApiClient extends BaseApiClient
         $this->token = null;
     }
 
-    public function salesOrderPatch($job, $jobId)
+    public function getSalesOrder($data, $jobId)
     {
-        $data = [
-            'PrimaryOrderNumber' => $job['OrderNo'],
-            'ContractExternalId' => 'CHL Blueflame',
-            'SecondaryOrderNumber' => $job['ID']
-        ];
+        return $this->makeRequest($jobId, 'get', 'SalesOrder', $data);
+    }
 
-        return $this->makeRequest($jobId, 'patch', 'SalesOrder', $data);
+    public function salesOrderPatch($data, $jobId)
+    {
+        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
     }
 
     public function bookSubcontractorOrderPost($orderNo, $jobId)
@@ -156,6 +186,19 @@ class ServiceConnectApiClient extends BaseApiClient
         }
 
         return $jobCode;
+    }
+
+    public function filterCodeExternalId($quantity, $jobCodes)
+    {
+        $jobCode = collect($jobCodes)->first(function ($jobCode) use ($quantity) {
+            return $jobCode['Quantity'] == $quantity;
+        });
+
+        if (!$jobCode) {
+            $jobCode = collect($jobCodes)->last();
+        }
+
+        return $jobCode['Code'];
     }
 
     protected function getPriorityExternalId($responseTimeId, $dateIssued)
@@ -230,5 +273,10 @@ class ServiceConnectApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId)
         ];
+    }
+
+    protected function isRetriable($handler)
+    {
+        return in_array($handler, ['SalesOrderPatch']);
     }
 }

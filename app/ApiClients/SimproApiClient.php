@@ -90,24 +90,26 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'GetJob', $query, $url);
     }
 
+    public function getSchedules($companyId, $jobId)
+    {
+        $url = $this->getUrl("companies/{$companyId}/schedules/");
+        $query = [
+            'pageSize' => 1,
+            'Reference' => $jobId . '%'
+        ];
+
+        return $this->makeRequest($jobId, 'get', 'GetSchedule', $query, $url);
+    }
+
     public function patchJob($companyId, $jobId, $salesOrder)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
+
         $data = [
-            'OrderNo' => $salesOrder['PrimaryOrderNumber']
+            'OrderNo' => $salesOrder['PrimaryOrderNumber'],
         ];
 
         return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
-    }
-
-    public function patchJobCustomField($companyId, $jobId, $customField, $bookSubContractorOrderResponse)
-    {
-        $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customField['CustomField']['ID']}");
-        $data = [
-            'Value' => (string) $bookSubContractorOrderResponse['SubcontractOrderId']
-        ];
-
-        return $this->makeRequest($jobId, 'patch', 'PatchJobCustomField', $data, $url);
     }
 
     public function patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value)
@@ -117,7 +119,9 @@ class SimproApiClient extends BaseApiClient
             'Value' => (string) $value
         ];
 
-        return $this->makeRequest($jobId, 'patch', 'PatchJobCustomField', $data, $url);
+        $handler = "PatchJobCustomField_{$customFieldId}";
+
+        return $this->makeRequest($jobId, 'patch', $handler, $data, $url);
     }
 
     public function getSite($companyId, $siteId, $jobId)
@@ -139,5 +143,10 @@ class SimproApiClient extends BaseApiClient
             'Content-Type' => 'application/json',
             'Authorization' => 'Bearer ' . $this->getToken($jobId),
         ];
+    }
+
+    protected function isRetriable($handler)
+    {
+        return in_array($handler, ['PatchJob', 'PatchJobCustomField_9', 'PatchJobCustomField_10']);
     }
 }

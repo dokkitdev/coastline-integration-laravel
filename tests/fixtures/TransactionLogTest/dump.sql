@@ -35,4 +35,18 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         },
         "date_triggered": "2019-12-19T15:05:32+00:00"
   }',
+  '2018-11-05 10:40:11', '2018-11-05 10:40:11', 'new', 'false'),
+  (10, 42777, null, 'SimproWebhook', 200, null, null,
+  '{
+        "ID": "job.updated",
+        "build": "enterprise-sandbox-uk.simprosuite.com",
+        "description": "Job #42777 has been updated.",
+        "name": "Job",
+        "action": "updated",
+        "reference": {
+            "companyID": 2,
+            "jobID": 42777
+        },
+        "date_triggered": "2019-12-19T15:05:32+00:00"
+  }',
   '2018-11-05 10:40:11', '2018-11-05 10:40:11', 'new', 'false');

@@ -5085,13 +5085,13 @@
     {
         "id": 8,
         "job_id": 4213,
-        "service_connect_id": "",
+        "service_connect_id": "CHL 2020",
         "request": {
             "display": "all"
         },
         "response": {
             "ID": 4213,
-            "Type": "Project",
+            "Type": "Service",
             "Customer": {
                 "ID": 13083,
                 "CompanyName": "Obama, Michelle",
@@ -5109,7 +5109,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "",
+            "OrderNo": "CHL 2020",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
@@ -6399,7 +6399,7 @@
             "CustomFields": [
                 {
                     "CustomField": {
-                        "ID": 112,
+                        "ID": 4,
                         "Name": "~UPRN",
                         "Type": "Text",
                         "IsMandatory": false,
@@ -6416,6 +6416,19 @@
                         "ListItems": []
                     },
                     "Value": null
+                },
+                {
+                    "CustomField": {
+                        "ID": 3,
+                        "Name": "~2 Person Attend",
+                        "Type": "List",
+                        "IsMandatory": false,
+                        "ListItems": [
+                            "2 MAN ATTEND",
+                            "2 MAN ATTEND NO FEMALES"
+                        ]
+                    },
+                    "Value": true
                 }
             ]
         },
@@ -6482,7 +6495,7 @@
             "TargetDateUtc": "2018-05-21",
             "PriorityExternalId": "20 Day Routine",
             "OrderStatus": 4,
-            "JobDescription": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
+            "JobDescription": "This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. ",
             "JobCodes": [
                 {
                     "Code": "BLF011",
@@ -6494,7 +6507,7 @@
                 }
             ],
             "AutoCreateJobCodesForOrder": false,
-            "TwoToAttend": false,
+            "TwoToAttend": true,
             "WorkStream": "HeatCare",
             "ContractorType": 1,
             "InvokeDiagnosis": true,
@@ -6611,23 +6624,6 @@
     {
         "id": 12,
         "job_id": 4213,
-        "service_connect_id": null,
-        "request": {
-            "OrderNo": "CHX46446"
-        },
-        "response": "No Content",
-        "status": 204,
-        "date": "2019-12-23 16:15:55",
-        "handler": "PatchJob",
-        "created_at": "2018-11-11 11:11:11",
-        "updated_at": "2018-11-11 11:11:11",
-        "handle_status": null,
-        "cp12_job": null,
-        "cp12_job_result": null
-    },
-    {
-        "id": 13,
-        "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46446",
@@ -6650,16 +6646,72 @@
         "cp12_job_result": null
     },
     {
-        "id": 14,
+        "id": 13,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
-            "Value": "6545"
+            "pageSize": 1,
+            "Reference": "4213%"
         },
-        "response": "No Content",
-        "status": 204,
-        "date": "2019-12-23 16:15:57",
-        "handler": "PatchJobCustomField",
+        "response": {
+            "ID": 530,
+            "Type": "job",
+            "Reference": "4213-2634",
+            "TotalHours": 0.5,
+            "Staff": {
+                "ID": 885,
+                "Name": "Graham Sweeney",
+                "Type": "employee",
+                "TypeId": 885
+            },
+            "Date": "2019-12-22",
+            "Blocks": [
+                {
+                    "Hrs": 0.5,
+                    "StartTime": "12:30",
+                    "ISO8601StartTime": "2019-12-22T12:30:00+00:00",
+                    "EndTime": "13:00",
+                    "ISO8601EndTime": "2019-12-22T13:00:00+00:00",
+                    "ScheduleRate": {
+                        "ID": 22,
+                        "Name": "Normal Time"
+                    }
+                }
+            ]
+        },
+        "status": 200,
+        "date": "2019-12-23 16:15:51",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 14,
+        "job_id": 4213,
+        "service_connect_id": "CHX46446",
+        "request": {
+            "PrimaryOrderNumber": "CHX46446",
+            "SupplierExternalId": "S0452",
+            "SupplierName": "Blue Flame - CHL",
+            "SubcontractOrderId": 6545,
+            "CustomerExternalId": "PARCENY019",
+            "CategoryExternalId": "02 Appointment made",
+            "Comments": "02 Appointment made"
+        },
+        "response": {
+            "PrimaryOrderNumber": "CHX46446",
+            "SubcontractOrderId": 6545,
+            "CustomerExternalId": "PARCENY019",
+            "CategoryExternalId": "02 Appointment made",
+            "Comments": "02 Appointment made",
+            "Codes": []
+        },
+        "status": 200,
+        "date": "2019-12-23 16:16:01",
+        "handler": "BookSubcontractorOrderPatch",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": null,
@@ -6669,27 +6721,39 @@
     {
         "id": 15,
         "job_id": 4213,
-        "service_connect_id": "CHX46446",
+        "service_connect_id": null,
         "request": {
-            "PrimaryOrderNumber": "CHX46446",
-            "SupplierExternalId": "S0452",
-            "SupplierName": "Blue Flame - CHL",
-            "SubcontractOrderId": 6545,
-            "CustomerExternalId": "PARCENY019",
-            "CategoryExternalId": "01 Order acknowledgement",
-            "Comments": "01 Order acknowledgement"
+            "OrderNo": "CHX46446"
         },
         "response": {
-            "PrimaryOrderNumber": "CHX46446",
-            "SubcontractOrderId": 6545,
-            "CustomerExternalId": "PARCENY019",
-            "CategoryExternalId": "01 Order acknowledgement",
-            "Comments": "01 Order acknowledgement",
-            "Codes": []
+            "errors": [
+                {
+                    "path": null,
+                    "message": "This job is currently opened by Christopher Hughes . Please try again later",
+                    "value": null
+                }
+            ]
         },
-        "status": 200,
-        "date": "2019-12-23 16:16:01",
-        "handler": "BookSubcontractorOrderPatch",
+        "status": 422,
+        "date": "2019-12-24 15:56:33",
+        "handler": "PatchJob",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "retry",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 16,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "Value": "6545"
+        },
+        "response": "No Content",
+        "status": 204,
+        "date": "2019-12-23 16:15:57",
+        "handler": "PatchJobCustomField_44",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": null,
