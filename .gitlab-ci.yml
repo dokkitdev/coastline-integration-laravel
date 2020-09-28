@@ -8,7 +8,7 @@ variables:
   DOMAIN: api.coastline.dokkit.co.uk
   DOCKERFILE: ./Dockerfile
   CHART_REPO: ronasit/laravel
-  CHART_VERSION: &ref 8.0.2
+  CHART_VERSION: &ref 8.0.6
   CHART_VALUES: k8s/dev.yaml
   DOCKER_CONTAINER_REGISTRY: gcr.io/ronas-it-development/${CI_PROJECT_NAME}-${CI_ENVIRONMENT_SLUG}
   APP_NAME: coastline-integration-laravel
@@ -122,6 +122,8 @@ stop:
         
 deploy_development:
   extends: .deploy
+  variables:
+    CHART_VALUES: k8s/dev.yaml
   environment:
     name: "development"
     url: https://dev.${DOMAIN}
@@ -131,7 +133,7 @@ deploy_development:
 deploy_staging:
   extends: .deploy
   variables:
-    SECRET_PREFIX: K8S_SECRET_STG_
+    CHART_VALUES: k8s/stg.yaml
   environment:
     name: "staging"
     url: https://stg.${DOMAIN}
@@ -145,4 +147,3 @@ deploy_production:
     url: https://api.bfcannon.co.uk
   only:
     - tags
-    

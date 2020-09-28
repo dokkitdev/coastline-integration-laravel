@@ -361,8 +361,8 @@ class SimproService extends EntityService
                 try {
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 } catch (BadResponseException $e) {
-                    $data['CategoryExternalId'] = '04 Work Completed';
-                    $data['Comments'] = '04 Work Completed';
+                    $data['CategoryExternalId'] = '08 Add Costs';
+                    $data['Comments'] = '08 Add Costs';
                     $data['Codes'][0]['Quantity'] = 0;
                     $data['Codes'][0]['CodeExternalId'] = $codeExternalIdCopy;
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -415,8 +415,10 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
+        $quantity = Arr::get($job, 'Total.ExTax', 0);
+
         if (!Str::startsWith($job['OrderNo'], 'BF')) {
-            if ($job['Type'] === 'Project') {
+            if (($job['Type'] === 'Project') && ($quantity > 500)) {
                 return;
             }
             $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);

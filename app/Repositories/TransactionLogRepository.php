@@ -139,15 +139,31 @@ class TransactionLogRepository extends BaseRepository
 
     public function isNotDoubleSCPatch($jobId, $handler, $categoryExternalId)
     {
-        $lastPatch = $this
-            ->getQuery()
-            ->where('job_id', $jobId)
-            ->where('handler', $handler)
-            ->orderBy('id', 'desc')
-            ->first();
+        if ($categoryExternalId === '04 Work Completed') {
+            $patches = $this
+                ->getQuery()
+                ->where('job_id', $jobId)
+                ->where('handler', $handler)
+                ->get();
 
-        if ($lastPatch && $lastPatch['request']['CategoryExternalId'] === $categoryExternalId) {
-            return false;
+            if ($patches) {
+                foreach ($patches as $patch) {
+                    if ($patch['request']['CategoryExternalId'] === $categoryExternalId) {
+                        return false;
+                    }
+                }
+            }
+        } else {
+            $lastPatch = $this
+                ->getQuery()
+                ->where('job_id', $jobId)
+                ->where('handler', $handler)
+                ->orderBy('id', 'desc')
+                ->first();
+
+            if ($lastPatch && $lastPatch['request']['CategoryExternalId'] === $categoryExternalId) {
+                return false;
+            }
         }
 
         return true;
