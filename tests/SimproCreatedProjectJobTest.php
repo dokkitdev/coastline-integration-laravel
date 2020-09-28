@@ -19,4 +19,15 @@ class SimproCreatedProjectJobTest extends TestCase
 
         $this->assertEqualsFixture('job_created_success_project_job.json', $transactionLog);
     }
+
+    public function testJobCreatedSuccessWorkflow1Over500()
+    {
+        $this->mockJobCreatedSuccessProjectJobRequestsOver500();
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('job_created_success_project_job_over_500.json', $transactionLog);
+    }
 }
