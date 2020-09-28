@@ -3995,7 +3995,13 @@
             "SubcontractOrderId": "6530",
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "06 Cancel Order",
-            "Comments": "06 Cancel Order"
+            "Comments": "06 Cancel Order",
+            "Codes": [
+                {
+                    "Quantity": 1,
+                    "CodeExternalId": "BLF046"
+                }
+            ]
         },
         "response": {
             "PrimaryOrderNumber": "CHX46446",
