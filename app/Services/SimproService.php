@@ -217,7 +217,13 @@ class SimproService extends EntityService
             'SubcontractOrderId' => $customField['Value'],
             'CustomerExternalId' => $uprnCustomField['Value'],
             'CategoryExternalId' => '06 Cancel Order',
-            'Comments' => '06 Cancel Order'
+            'Comments' => '06 Cancel Order',
+            'Codes' => [
+                [
+                    'Quantity' => 1,
+                    'CodeExternalId' => 'BLF046'
+                ]
+            ]
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
@@ -374,7 +380,8 @@ class SimproService extends EntityService
                 }
             } else {
                 if ($categoryExternalId === '06 Cancel Order') {
-                    $data = Arr::except($data, 'Codes');
+                    $data['Codes'][0]['Quantity'] = 1;
+                    $data['Codes'][0]['CodeExternalId'] = 'BLF046';
                 }
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
             }
