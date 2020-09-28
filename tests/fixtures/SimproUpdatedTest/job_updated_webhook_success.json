@@ -6891,8 +6891,8 @@
             "PrimaryOrderNumber": "CHX46445",
             "SubcontractOrderId": null,
             "CustomerExternalId": "PARCENY019",
-            "CategoryExternalId": "04 Work Completed",
-            "Comments": "04 Work Completed",
+            "CategoryExternalId": "08 Add Costs",
+            "Comments": "08 Add Costs",
             "Codes": [
                 {
                     "CodeExternalId": "BLF022",

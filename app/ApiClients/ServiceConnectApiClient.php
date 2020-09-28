@@ -80,7 +80,13 @@ class ServiceConnectApiClient extends BaseApiClient
             'ContractorType' => 1,
             'InvokeDiagnosis' => true,
             'OutOfHours' => false,
-            'CodeTemplateId' => '1466'
+            'CodeTemplateId' => '1466',
+            'OrderContact' => [
+                'HomePhone' => Arr::get($site, 'PrimaryContact.WorkPhone'),
+                'MobilePhone' => Arr::get($site, 'PrimaryContact.CellPhone'),
+                'EmailAddress' => Arr::get($site, 'PrimaryContact.Email'),
+                'MessagingPreference' => 'Message',
+            ]
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);

@@ -6512,7 +6512,13 @@
             "ContractorType": 1,
             "InvokeDiagnosis": true,
             "OutOfHours": false,
-            "CodeTemplateId": "1466"
+            "CodeTemplateId": "1466",
+            "OrderContact": {
+                "HomePhone": "",
+                "MobilePhone": "",
+                "EmailAddress": "",
+                "MessagingPreference": "Message"
+            }
         },
         "response": {
             "OrderCloudId": "0fccb039-459c-4f3d-bf69-efb19bdb76ed",
