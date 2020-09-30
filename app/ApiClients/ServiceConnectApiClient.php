@@ -87,6 +87,7 @@ class ServiceConnectApiClient extends BaseApiClient
                 'MobilePhone' => Arr::get($site, 'PrimaryContact.CellPhone'),
                 'EmailAddress' => Arr::get($site, 'PrimaryContact.Email'),
                 'MessagingPreference' => 'Message',
+                'ContactPreference' => 4
             ]
         ];
 
