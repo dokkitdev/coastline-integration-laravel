@@ -82,6 +82,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'OutOfHours' => false,
             'CodeTemplateId' => '1466',
             'OrderContact' => [
+                'ContactName' => $this->getContactName($site),
                 'HomePhone' => Arr::get($site, 'PrimaryContact.WorkPhone'),
                 'MobilePhone' => Arr::get($site, 'PrimaryContact.CellPhone'),
                 'EmailAddress' => Arr::get($site, 'PrimaryContact.Email'),
@@ -90,6 +91,15 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
+    }
+
+    protected function getContactName($site)
+    {
+        $names = [];
+        $names[] = Arr::get($site, 'PrimaryContact.GivenName');
+        $names[] = Arr::get($site, 'PrimaryContact.FamilyName');
+
+        return trim(implode(' ', $names));
     }
 
     protected function getDescription($job)
