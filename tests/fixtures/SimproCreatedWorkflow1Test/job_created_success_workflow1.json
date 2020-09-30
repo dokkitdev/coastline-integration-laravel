@@ -6518,7 +6518,8 @@
                 "HomePhone": "",
                 "MobilePhone": "",
                 "EmailAddress": "",
-                "MessagingPreference": "Message"
+                "MessagingPreference": "Message",
+                "ContactPreference": 4
             }
         },
         "response": {
