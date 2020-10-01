@@ -424,7 +424,7 @@ class SimproService extends EntityService
 
         $quantity = Arr::get($job, 'Total.ExTax', 0);
 
-        if (!Str::startsWith($job['OrderNo'], 'BF')) {
+        if (!Str::startsWith($job['OrderNo'], 'BF') && !Str::startsWith($job['OrderNo'], 'CHL')) {
             if (($job['Type'] === 'Project') && ($quantity > 500)) {
                 return;
             }
