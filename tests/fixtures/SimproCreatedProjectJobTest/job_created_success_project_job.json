@@ -5085,7 +5085,7 @@
     {
         "id": 8,
         "job_id": 4213,
-        "service_connect_id": "CHL 2020",
+        "service_connect_id": "2020",
         "request": {
             "display": "all"
         },
@@ -5109,7 +5109,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "CHL 2020",
+            "OrderNo": "2020",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
