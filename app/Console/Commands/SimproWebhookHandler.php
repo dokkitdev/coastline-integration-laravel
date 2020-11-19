@@ -80,7 +80,9 @@ class SimproWebhookHandler extends Command
 
     protected function processing($action, $sortBy)
     {
-        $webhooks = $this->transactionLogService->getWebhooksForHandle($action, 200);
+        $limit = config('app.count_webhooks_handle');
+
+        $webhooks = $this->transactionLogService->getWebhooksForHandle($action, $limit);
 
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) use ($action) {
