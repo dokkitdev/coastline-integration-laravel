@@ -25,7 +25,7 @@ return [
     'blueflame_email' => env('BLUEFLAME_EMAIL'),
     'blueflame_cc_email' => env('BLUEFLAME_CC_EMAIL'),
 
-    'count_webhooks_handle' => env('COUNT_WEBHOOKS_HANDLE', 200),
+    'count_webhooks_handle' => env('COUNT_WEBHOOKS_HANDLE', 1000),
 
     /*
     |--------------------------------------------------------------------------
