@@ -1,7 +1,7 @@
 ansible_pkg_mgr: apt
 
 python: true
-caddy: true
+caddy: false
 php: true
 composer: true
 migrations: true
