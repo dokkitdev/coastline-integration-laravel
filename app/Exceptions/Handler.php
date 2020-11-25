@@ -40,7 +40,7 @@ class Handler extends ExceptionHandler
 
         Log::channel('app')->info($exception);
 
-        if (!($exception instanceof EmptyAssetTypeException)) {
+        if (!($exception instanceof EmptyAssetTypeException) && !($exception instanceof UprnDoesntExistException)) {
             app('sentry')->captureException($exception);
         }
     }
