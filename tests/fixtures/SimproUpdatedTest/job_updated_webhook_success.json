@@ -5243,7 +5243,7 @@
     {
         "id": 14,
         "job_id": 4213,
-        "service_connect_id": "CHX46445",
+        "service_connect_id": "BFCHX46445",
         "request": {
             "display": "all"
         },
@@ -5267,7 +5267,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "CHX46445",
+            "OrderNo": "BFCHX46445",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
@@ -6487,7 +6487,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": null
+                    "Value": "TEST"
                 }
             ],
             "CompletedDate": null
@@ -6689,7 +6689,7 @@
         "job_id": 4213,
         "service_connect_id": "BF73190",
         "request": {
-            "PrimaryOrderNumber": "CHX46445",
+            "PrimaryOrderNumber": "BFCHX46445",
             "ContractExternalID": "CHL Blueflame"
         },
         "response": {
@@ -6854,8 +6854,8 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
-            "PrimaryOrderNumber": "CHX46445",
-            "SubcontractOrderId": null,
+            "PrimaryOrderNumber": "BFCHX46445",
+            "SubcontractOrderId": "TEST",
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "07 Ready To Invoice",
             "Comments": "07 Ready To Invoice",
@@ -6888,8 +6888,8 @@
         "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
-            "PrimaryOrderNumber": "CHX46445",
-            "SubcontractOrderId": null,
+            "PrimaryOrderNumber": "BFCHX46445",
+            "SubcontractOrderId": "TEST",
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "08 Add Costs",
             "Comments": "08 Add Costs",
@@ -6922,8 +6922,8 @@
         "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
-            "PrimaryOrderNumber": "CHX46445",
-            "SubcontractOrderId": null,
+            "PrimaryOrderNumber": "BFCHX46445",
+            "SubcontractOrderId": "TEST",
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "07 Ready To Invoice",
             "Comments": "07 Ready To Invoice",
@@ -8239,7 +8239,7 @@
     {
         "id": 25,
         "job_id": 4213,
-        "service_connect_id": "CHX46445",
+        "service_connect_id": "BFCHX46445",
         "request": {
             "display": "all"
         },
@@ -8263,7 +8263,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "CHX46445",
+            "OrderNo": "BFCHX46445",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
@@ -9483,7 +9483,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": null
+                    "Value": "TEST"
                 }
             ],
             "CompletedDate": null
@@ -10785,7 +10785,7 @@
     {
         "id": 28,
         "job_id": 42777,
-        "service_connect_id": "CHX46445",
+        "service_connect_id": "BFCHX46445",
         "request": {
             "display": "all"
         },
@@ -10809,7 +10809,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "CHX46445",
+            "OrderNo": "BFCHX46445",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
@@ -12029,7 +12029,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": null
+                    "Value": "TEST"
                 }
             ],
             "CompletedDate": null
@@ -13331,7 +13331,7 @@
     {
         "id": 31,
         "job_id": 4213,
-        "service_connect_id": "CHX46445",
+        "service_connect_id": "BFCHX46445",
         "request": {
             "display": "all"
         },
@@ -13355,7 +13355,7 @@
                 "GivenName": "",
                 "FamilyName": ""
             },
-            "OrderNo": "CHX46445",
+            "OrderNo": "BFCHX46445",
             "RequestNo": "",
             "Name": "",
             "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
@@ -14575,7 +14575,7 @@
                         "IsMandatory": false,
                         "ListItems": []
                     },
-                    "Value": null
+                    "Value": "TEST"
                 }
             ],
             "CompletedDate": null
@@ -14777,7 +14777,7 @@
         "job_id": 4213,
         "service_connect_id": "BF73190",
         "request": {
-            "PrimaryOrderNumber": "CHX46445",
+            "PrimaryOrderNumber": "BFCHX46445",
             "ContractExternalID": "CHL Blueflame"
         },
         "response": {

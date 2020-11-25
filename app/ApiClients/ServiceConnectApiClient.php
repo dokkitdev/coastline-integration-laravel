@@ -2,9 +2,14 @@
 
 namespace App\ApiClients;
 
+use App\Exceptions\UprnDoesntExistException;
+use App\Jobs\SendMailJob;
+use App\Mails\CannonMissingSubcontractOrderIdMail;
+use App\Mails\CannonMissingUprnMail;
 use App\Services\BudgetCodeService;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 
 class ServiceConnectApiClient extends BaseApiClient
 {
@@ -91,6 +96,16 @@ class ServiceConnectApiClient extends BaseApiClient
             ]
         ];
 
+        if (!$uprnCustomField['Value']) {
+            $mail = new CannonMissingUprnMail(config('app.blueflame_adminteam_email'), [
+                'siteId' => $site['ID'],
+                'jobId' => $job['ID'],
+            ]);
+            dispatch(new SendMailJob($mail));
+
+            throw new UprnDoesntExistException();
+        }
+
         return $this->makeRequest($jobId, 'post', 'SalesOrder', $data);
     }
 
@@ -149,7 +164,9 @@ class ServiceConnectApiClient extends BaseApiClient
 
     public function salesOrderPatch($data, $jobId)
     {
-        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data);
+        $url = $this->getUrl('SalesOrder');
+
+        return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data, $url);
     }
 
     public function bookSubcontractorOrderPost($orderNo, $jobId)
@@ -167,6 +184,19 @@ class ServiceConnectApiClient extends BaseApiClient
     public function bookSubcontractorOrderPatch($data, $jobId)
     {
         $url = $this->getUrl('BookSubcontractorOrder');
+
+        if (!$data['SubcontractOrderId']) {
+            $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), [
+                'jobId' => $jobId,
+            ]);
+            dispatch(new SendMailJob($mail));
+
+            return false;
+        }
+
+        if (!$data['PrimaryOrderNumber'] || !Str::startsWith($data['PrimaryOrderNumber'], 'BF')) {
+            return false;
+        }
 
         return $this->makeRequest($jobId, 'patch', 'BookSubcontractorOrderPatch', $data, $url);
     }
