@@ -4,7 +4,6 @@ namespace App\Tests;
 
 use App\Models\TransactionLog;
 use App\Tests\Support\SimproTestTrait;
-use Symfony\Component\HttpFoundation\Response;
 
 class SimproScheduleTest extends TestCase
 {

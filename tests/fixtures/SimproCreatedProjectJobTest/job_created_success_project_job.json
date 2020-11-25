@@ -6632,13 +6632,13 @@
     {
         "id": 12,
         "job_id": 4213,
-        "service_connect_id": "CHX46446",
+        "service_connect_id": "BFCHX46446",
         "request": {
             "PrimaryOrderNumber": "CHX46446",
             "SupplierExternalId": "S0452"
         },
         "response": {
-            "PrimaryOrderNumber": "CHX46446",
+            "PrimaryOrderNumber": "BFCHX46446",
             "SupplierExternalId": "S0452",
             "SupplierName": "Blue Flame - CHL",
             "SubcontractOrderId": 6545,
@@ -6701,7 +6701,7 @@
         "job_id": 4213,
         "service_connect_id": "CHX46446",
         "request": {
-            "PrimaryOrderNumber": "CHX46446",
+            "PrimaryOrderNumber": "BFCHX46446",
             "SupplierExternalId": "S0452",
             "SupplierName": "Blue Flame - CHL",
             "SubcontractOrderId": 6545,
