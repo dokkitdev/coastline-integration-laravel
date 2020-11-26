@@ -185,16 +185,16 @@ class ServiceConnectApiClient extends BaseApiClient
     {
         $url = $this->getUrl('BookSubcontractorOrder');
 
+        if (!$data['PrimaryOrderNumber'] || !Str::startsWith($data['PrimaryOrderNumber'], 'BF')) {
+            return false;
+        }
+
         if (!$data['SubcontractOrderId']) {
             $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), [
                 'jobId' => $jobId,
             ]);
             dispatch(new SendMailJob($mail));
 
-            return false;
-        }
-
-        if (!$data['PrimaryOrderNumber'] || !Str::startsWith($data['PrimaryOrderNumber'], 'BF')) {
             return false;
         }
 
