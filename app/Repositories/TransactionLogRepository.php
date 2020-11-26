@@ -139,11 +139,12 @@ class TransactionLogRepository extends BaseRepository
 
     public function isNotDoubleSCPatch($jobId, $handler, $categoryExternalId)
     {
-        if ($categoryExternalId === '04 Work Completed') {
+        if (in_array($categoryExternalId, ['04 Work Completed', '07 Ready To Invoice'])) {
             $patches = $this
                 ->getQuery()
                 ->where('job_id', $jobId)
                 ->where('handler', $handler)
+                ->where('status', Response::HTTP_OK)
                 ->get();
 
             if ($patches) {
@@ -158,6 +159,7 @@ class TransactionLogRepository extends BaseRepository
                 ->getQuery()
                 ->where('job_id', $jobId)
                 ->where('handler', $handler)
+                ->where('status', Response::HTTP_OK)
                 ->orderBy('id', 'desc')
                 ->first();
 
