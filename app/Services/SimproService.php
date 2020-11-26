@@ -189,7 +189,7 @@ class SimproService extends EntityService
             'Comments' => '02 Appointment made'
         ];
 
-        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+        $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId, false);
     }
 
     protected function jobDeleted($data)

@@ -181,7 +181,7 @@ class ServiceConnectApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'post', 'BookSubcontractorOrderPost', $data, $url);
     }
 
-    public function bookSubcontractorOrderPatch($data, $jobId)
+    public function bookSubcontractorOrderPatch($data, $jobId, $isSendEmail = true)
     {
         $url = $this->getUrl('BookSubcontractorOrder');
 
@@ -190,10 +190,12 @@ class ServiceConnectApiClient extends BaseApiClient
         }
 
         if (!$data['SubcontractOrderId']) {
-            $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), [
-                'jobId' => $jobId,
-            ]);
-            dispatch(new SendMailJob($mail));
+            if ($isSendEmail) {
+                $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), [
+                    'jobId' => $jobId,
+                ]);
+                dispatch(new SendMailJob($mail));
+            }
 
             return false;
         }
