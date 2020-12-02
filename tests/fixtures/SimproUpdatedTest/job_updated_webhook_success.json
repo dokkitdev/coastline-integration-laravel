@@ -6892,13 +6892,7 @@
             "SubcontractOrderId": "TEST",
             "CustomerExternalId": "PARCENY019",
             "CategoryExternalId": "08 Add Costs",
-            "Comments": "08 Add Costs",
-            "Codes": [
-                {
-                    "CodeExternalId": "BLF022",
-                    "Quantity": 0
-                }
-            ]
+            "Comments": "08 Add Costs"
         },
         "response": {
             "PrimaryOrderNumber": "CHX46446",
@@ -6929,8 +6923,8 @@
             "Comments": "07 Ready To Invoice",
             "Codes": [
                 {
-                    "CodeExternalId": "BLF022",
-                    "Quantity": 0
+                    "Quantity": 0,
+                    "CodeExternalId": "BLF022"
                 }
             ]
         },
