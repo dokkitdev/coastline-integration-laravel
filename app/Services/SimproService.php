@@ -326,7 +326,6 @@ class SimproService extends EntityService
             'sandbox' => config('app.env') !== 'production'
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
-        $codeExternalIdCopy = $codeExternalId;
 
         if ($categoryExternalId === '07 Ready To Invoice') {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
@@ -338,7 +337,6 @@ class SimproService extends EntityService
                 ], $jobId);
 
                 $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
-                $codeExternalIdCopy = $codeExternalId;
             } else {
                 list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
             }
@@ -369,8 +367,7 @@ class SimproService extends EntityService
                 } catch (BadResponseException $e) {
                     $data['CategoryExternalId'] = '08 Add Costs';
                     $data['Comments'] = '08 Add Costs';
-                    $data['Codes'][0]['Quantity'] = 0;
-                    $data['Codes'][0]['CodeExternalId'] = $codeExternalIdCopy;
+                    $data = Arr::except($data, 'Codes');
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                     $data['CategoryExternalId'] = '07 Ready To Invoice';
                     $data['Comments'] = '07 Ready To Invoice';
@@ -379,6 +376,7 @@ class SimproService extends EntityService
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 }
             } else {
+                $data = Arr::except($data, 'Codes');
                 if ($categoryExternalId === '06 Cancel Order') {
                     $data['Codes'][0]['Quantity'] = 1;
                     $data['Codes'][0]['CodeExternalId'] = 'BLF046';
