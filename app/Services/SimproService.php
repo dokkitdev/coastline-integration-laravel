@@ -337,9 +337,9 @@ class SimproService extends EntityService
                 ], $jobId);
 
                 $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
-            } else {
-                list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
             }
+
+            list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
         } else {
             $quantity = 0;
         }
@@ -400,13 +400,13 @@ class SimproService extends EntityService
 
     protected function zeroValueOrderComplete($quantity, $codeExternalId)
     {
-        if ($quantity === 0) {
-            if ($codeExternalId === 'BLF011') {
-                $codeExternalId = 'BLF044';
-            }
-            if ($codeExternalId === 'BLF012') {
-                $codeExternalId = 'BLF045';
-            }
+        if ($codeExternalId === 'BLF011') {
+            $codeExternalId = 'BLF044';
+            $quantity = 1;
+        }
+
+        if ($codeExternalId === 'BLF012') {
+            $codeExternalId = 'BLF045';
             $quantity = 1;
         }
 
