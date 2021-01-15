@@ -5304,7 +5304,7 @@
             },
             "Stage": "Progress",
             "Status": {
-                "ID": 145,
+                "ID": 61,
                 "Name": "Job : COMPLETE"
             },
             "ResponseTime": {
@@ -6339,7 +6339,7 @@
             "DateModified": "2019-12-23T16:12:20+00:00",
             "AutoAdjustStatus": true,
             "Total": {
-                "ExTax": 0,
+                "ExTax": 600,
                 "Tax": 0,
                 "IncTax": 0
             },
@@ -6862,7 +6862,7 @@
             "Codes": [
                 {
                     "CodeExternalId": "BLF022",
-                    "Quantity": 0
+                    "Quantity": 600
                 }
             ]
         },
@@ -6923,7 +6923,7 @@
             "Comments": "07 Ready To Invoice",
             "Codes": [
                 {
-                    "Quantity": 0,
+                    "Quantity": 600,
                     "CodeExternalId": "BLF022"
                 }
             ]
@@ -8294,7 +8294,7 @@
             },
             "Stage": "Progress",
             "Status": {
-                "ID": 145,
+                "ID": 61,
                 "Name": "Job : COMPLETE"
             },
             "ResponseTime": {
@@ -9329,7 +9329,7 @@
             "DateModified": "2019-12-23T16:12:20+00:00",
             "AutoAdjustStatus": true,
             "Total": {
-                "ExTax": 0,
+                "ExTax": 600,
                 "Tax": 0,
                 "IncTax": 0
             },
@@ -10840,7 +10840,7 @@
             },
             "Stage": "Progress",
             "Status": {
-                "ID": 145,
+                "ID": 61,
                 "Name": "Job : COMPLETE"
             },
             "ResponseTime": {
@@ -11875,7 +11875,7 @@
             "DateModified": "2019-12-23T16:12:20+00:00",
             "AutoAdjustStatus": true,
             "Total": {
-                "ExTax": 0,
+                "ExTax": 600,
                 "Tax": 0,
                 "IncTax": 0
             },
@@ -13386,7 +13386,7 @@
             },
             "Stage": "Progress",
             "Status": {
-                "ID": 145,
+                "ID": 61,
                 "Name": "Job : COMPLETE"
             },
             "ResponseTime": {
@@ -14421,7 +14421,7 @@
             "DateModified": "2019-12-23T16:12:20+00:00",
             "AutoAdjustStatus": true,
             "Total": {
-                "ExTax": 0,
+                "ExTax": 600,
                 "Tax": 0,
                 "IncTax": 0
             },
