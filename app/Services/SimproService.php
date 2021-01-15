@@ -20,7 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SimproService extends EntityService
 {
-    const COMPLETED_STATUSES = [61, 145, 163];
+    const COMPLETED_STATUSES = [61, 145];
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
     const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
@@ -330,16 +330,24 @@ class SimproService extends EntityService
         if ($categoryExternalId === '07 Ready To Invoice') {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
-            if (($job['Type'] === 'Project') || ($quantity >= 500)) {
-                $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
-                    'PrimaryOrderNumber' => $job['OrderNo'],
-                    'ContractExternalID' => 'CHL Blueflame'
-                ], $jobId);
+            if ($job['Status']['ID'] === 61) {
+                if ($quantity === 0) {
+                    list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+                }
 
-                $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
+                if ($quantity >= 500) {
+                    $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+                        'PrimaryOrderNumber' => $job['OrderNo'],
+                        'ContractExternalID' => 'CHL Blueflame'
+                    ], $jobId);
+
+                    $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
+                }
             }
 
-            list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+            if ($job['Status']['ID'] === 145) {
+                list($quantity, $codeExternalId) = $this->zeroValueOrderComplete($quantity, $codeExternalId);
+            }
         } else {
             $quantity = 0;
         }
