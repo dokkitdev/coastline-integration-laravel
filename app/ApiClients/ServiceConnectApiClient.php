@@ -47,22 +47,10 @@ class ServiceConnectApiClient extends BaseApiClient
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
+            'UseExistingCustomerDetails' => true,
             'Customer' => [
                 'ExternalId' => $uprnCustomField['Value'],
                 'OrganisationExternalId' => 'CHL',
-                'Name' => $job['Site']['Name'],
-                'PrimaryAddress' => [
-                    'Line1' => $site['Address']['Address'],
-                    'City' => $site['Address']['City'],
-                    'Region' => $site['Address']['State'],
-                    'PostCode' => $site['Address']['PostalCode'],
-                ],
-                'PrimaryContact' => [
-                    'ExternalId' => $uprnCustomField['Value'],
-                    'FirstName' => $site['PrimaryContact']['GivenName'],
-                    'LastName' => $site['PrimaryContact']['FamilyName'],
-                    'EmailAddress' => $site['PrimaryContact']['Email']
-                ],
             ],
             'ContractExternalId' => 'CHL Blueflame',
             'TargetDateUtc' => $priority['TargetDateUtc'],
