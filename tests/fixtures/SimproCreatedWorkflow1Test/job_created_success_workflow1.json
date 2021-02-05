@@ -6474,22 +6474,10 @@
         "request": {
             "PrimaryOrderNumber": 4213,
             "SecondaryOrderNumber": 4213,
+            "UseExistingCustomerDetails": true,
             "Customer": {
                 "ExternalId": "PARCENY019",
-                "OrganisationExternalId": "CHL",
-                "Name": "Harcourts",
-                "PrimaryAddress": {
-                    "Line1": "Lewes Road",
-                    "City": "Essex",
-                    "Region": "",
-                    "PostCode": "TN1 A4Q"
-                },
-                "PrimaryContact": {
-                    "ExternalId": "PARCENY019",
-                    "FirstName": "",
-                    "LastName": "",
-                    "EmailAddress": ""
-                }
+                "OrganisationExternalId": "CHL"
             },
             "ContractExternalId": "CHL Blueflame",
             "TargetDateUtc": "2018-05-21",
