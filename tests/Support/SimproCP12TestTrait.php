@@ -179,6 +179,23 @@ trait SimproCP12TestTrait
                     'fixture' => 'PatchJobCustomField_success.json'
                 ]
             ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/customFields/1943'),
+                    $this->equalTo([
+                        'Value' => '2018-08-02'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchAssetCustomField_success.json'
+                ]
+            ],
         ]);
     }
 
@@ -416,6 +433,23 @@ trait SimproCP12TestTrait
                 ],
                 'response' => [
                     'fixture' => 'PatchJobCustomField_success.json'
+                ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/sites/24106/assets/235/customFields/1943'),
+                    $this->equalTo([
+                        'Value' => '2019-11-11'
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer 993307bf11ab004e0aac52efc3d37c1b875243d7',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchAssetCustomField_success.json'
                 ]
             ],
             [
