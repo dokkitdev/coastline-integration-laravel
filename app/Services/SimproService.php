@@ -518,6 +518,7 @@ class SimproService extends EntityService
                 case 15:
                     return 10;
                 case 3:
+                case 8:
                 case 51:
                     return 12;
                 case 1:
@@ -546,9 +547,7 @@ class SimproService extends EntityService
 
         $months = $this->getServiceLevelMonths($serviceLevelId);
 
-        if (!empty($lastServiceDateString)) {
-            $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastServiceDateString);
-
+        if (!empty($lastServiceDateString) || !empty($lastYearsMOTDateString)) {
             if (!empty($lastYearsMOTDateString)) {
                 $startServicePeriod = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString)->subMonths(2);
                 $finishServicePeriod = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString);
@@ -559,8 +558,10 @@ class SimproService extends EntityService
 
             if ($lastTestDate->between($startServicePeriod, $finishServicePeriod)) {
                 if (!empty($lastYearsMOTDateString)) {
-                    $serviceDate = $lastServiceDate->addMonths($months);
+                    $lastYearsMOTDate = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString);
+                    $serviceDate = $lastYearsMOTDate->addMonths($months);
                 } else {
+                    $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastServiceDateString);
                     $serviceDate = $lastServiceDate->addMonths(2 * $months);
                 }
             } else {
@@ -645,7 +646,7 @@ class SimproService extends EntityService
             $this->apiClient->patchAssetServiceLevels($companyId, $jobId, $siteId, $assetId, $serviceLevelId, $serviceDate);
             $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $lastTestDate);
             $assetMOTCustomFieldId = config('app.simpro_asset_mot_custom_field_id');
-            $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetMOTCustomFieldId, $serviceDate);
+            $this->apiClient->patchAssetCustomFieldValue($companyId, $jobId, $siteId, $assetId, $assetMOTCustomFieldId, $serviceDate->format('Y-m-d'));
         }
 
         $transactionLog = $this->transactionLogService->repository->find($data['id']);
