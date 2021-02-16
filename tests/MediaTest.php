@@ -237,7 +237,7 @@ class MediaTest extends TestCase
 
         $response->assertJson([
             'errors' => [
-                'file' => ['The file must be a file of type: jpeg, bmp, png.']
+                'file' => ['The file must be a file of type: jpeg, bmp, png, jpg.']
             ]
         ]);
     }
@@ -264,7 +264,6 @@ class MediaTest extends TestCase
      */
     public function testUploadingGoodFiles($filter)
     {
-
         $this->file = UploadedFile::fake()->image($filter['fileName'], 600, 600);
 
         $response = $this->actingAs($this->user)->json('post', '/media', ['file' => $this->file]);
