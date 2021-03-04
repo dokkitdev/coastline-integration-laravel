@@ -24,4 +24,7 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', null),
   (4, 4213, null, 'SalesOrderPatch', 500, null, '{"PrimaryOrderNumber":"BF64427","ContractExternalId":"CHL BlueFlame","OrderStatus":11,"CancelReason":"Job Cancelled","CancelDescription":"Job Cancelled"}',
   '{"Message":"An error has occurred.","ExceptionMessage":"Value cannot be null.\r\nParameter name: key","ExceptionType":"System.ArgumentNullException","StackTrace":"   at System.ThrowHelper.ThrowArgumentNullException(ExceptionArgument argument)\r\n   at System.Collections.Generic.Dictionary`2.FindEntry(TKey key)\r\n   at System.Collections.Generic.Dictionary`2.TryGetValue(TKey key, TValue& value)\r\n   at CD.WebServices.Services.ApiControllerSelector.SelectController(HttpRequestMessage request)\r\n   at System.Web.Http.Dispatcher.HttpControllerDispatcher.<SendAsync>d__1.MoveNext()"}',
-  '2018-11-05 10:40:11', '2018-11-05 10:40:11', 'retry', 'false');
+  '2018-11-05 10:40:11', '2018-11-05 10:40:11', 'retry', 'false'),
+  (5, 4213, null, 'BookSubcontractorOrderPost', 200, null, '{"PrimaryOrderNumber":"BF100952","SupplierExternalId":"S0452"}',
+   '{"PrimaryOrderNumber":"BF100952","SupplierExternalId":"S0452","SupplierName":"Blue Flame - CHL","SubcontractOrderId":29101,"CustomerExternalId":"CHARLES023"}',
+   '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null);

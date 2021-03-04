@@ -6,9 +6,10 @@ use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
-use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Exception;
+use Illuminate\Support\Arr;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @property TransactionLogService $transactionLogService
@@ -147,6 +148,19 @@ class SimproWebhookHandler extends Command
                     $orderData['PrimaryOrderNumber'] = $transactionLog['request']['OrderNo'];
 
                     $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
+
+                    if (empty($result)) {
+                        $log = $this->transactionLogService->first([
+                            'job_id' => $jobId,
+                            'handler' => 'BookSubcontractorOrderPost',
+                            'status' => Response::HTTP_OK
+                        ]);
+
+                        $value = Arr::get($log, 'response.SubcontractOrderId');
+                        if ($value) {
+                            $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, 10, $value);
+                        }
+                    }
                 }
 
                 if (($transactionLog['handler'] === 'PatchJobCustomField_9') || ($transactionLog['handler'] === 'PatchJobCustomField_10')) {
