@@ -998,6 +998,23 @@ trait SimproTestTrait
                 ]
             ],
             [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213/customFields/44'),
+                    $this->equalTo([
+                        'Value' => '6545',
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJobCustomField_response_error.json'
+                ]
+            ],
+            [
                 'type' => 'post',
                 'arguments' => $this->getServiceConnectTokenArguments(),
                 'response' => [

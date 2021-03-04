@@ -111,6 +111,30 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
+            "PrimaryOrderNumber": "BF100952",
+            "SupplierExternalId": "S0452"
+        },
+        "response": {
+            "PrimaryOrderNumber": "BF100952",
+            "SupplierExternalId": "S0452",
+            "SupplierName": "Blue Flame - CHL",
+            "SubcontractOrderId": 29101,
+            "CustomerExternalId": "CHARLES023"
+        },
+        "status": 200,
+        "date": null,
+        "handler": "BookSubcontractorOrderPost",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 6,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
             "grant_type": "client_credentials",
             "client_id": "3f9f54e78b4adea956c14f6582b5cd",
             "client_secret": "e6acde1064"
@@ -131,7 +155,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 6,
+        "id": 7,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -148,7 +172,32 @@
         "cp12_job_result": null
     },
     {
-        "id": 7,
+        "id": 8,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "Value": "29101"
+        },
+        "response": {
+            "errors": [
+                {
+                    "path": null,
+                    "message": "This job is currently opened by Christopher Hughes . Please try again later",
+                    "value": null
+                }
+            ]
+        },
+        "status": 422,
+        "date": "2019-12-24 15:56:33",
+        "handler": "PatchJobCustomField_10",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 9,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -173,7 +222,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 8,
+        "id": 10,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -199,7 +248,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 9,
+        "id": 11,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
