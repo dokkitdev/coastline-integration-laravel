@@ -53,7 +53,7 @@ abstract class BaseApiClient
 
         $handleStatus = null;
 
-        if (($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) && ($response->getStatusCode() < Response::HTTP_INTERNAL_SERVER_ERROR) && $this->isRetriable($handler)) {
+        if (($response->getStatusCode() > Response::HTTP_BAD_REQUEST) && ($response->getStatusCode() < Response::HTTP_INTERNAL_SERVER_ERROR) && $this->isRetriable($handler)) {
             $exists = $this->transactionLogService->exists([
                 'job_id' => $jobId,
                 'handler' => $handler,
