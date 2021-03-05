@@ -6,6 +6,7 @@ use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Exception;
 use Illuminate\Support\Arr;
@@ -34,6 +35,8 @@ class SimproWebhookHandler extends Command
         $this->simproService = app(SimproService::class);
         $this->simproApiClient = app(SimproApiClient::class);
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
+
+        $this->updateMOT();
 
         $this->cp12Reparse();
 
@@ -185,5 +188,63 @@ class SimproWebhookHandler extends Command
                 report($e);
             }
         });
+    }
+
+    public function updateMOT()
+    {
+        if (!config('app.do_mot_update')) {
+            return true;
+        }
+
+        $transactionLogs = $this->transactionLogService->getSiteAssetsForMOTUpdate();
+
+        $transactionLogs->each(function ($assetTransactionLog) {
+            try {
+                $companyId = 0;
+                $jobId = $assetTransactionLog['job_id'];
+
+                $assetPreceedCustomFieldId = config('app.simpro_asset_preceed_custom_field_id');
+                $assetMOTCustomFieldId = config('app.simpro_asset_mot_custom_field_id');
+
+                $siteAsset = $assetTransactionLog['response'];
+                $precedingServiceDate = $this->getCustomFieldValue(Arr::get($siteAsset, 'CustomFields', []), $assetPreceedCustomFieldId);
+                $MOTServiceDate = $this->getCustomFieldValue(Arr::get($siteAsset, 'CustomFields', []), $assetMOTCustomFieldId);
+
+                if (!empty($precedingServiceDate) && empty($MOTServiceDate)) {
+                    $jobTransactionLog = $this->transactionLogService->getLastJob($jobId);
+                    $job = $jobTransactionLog['response'];
+
+                    $assetServiceLevels = $this->simproApiClient->getAssetServiceLevels($companyId, $jobId, $job['Site']['ID'], $siteAsset['ID']);
+                    $serviceDate = Arr::get($assetServiceLevels, '0.ServiceDate');
+
+                    if ($serviceDate) {
+                        $lastYearsMOTDateString = Carbon::createFromFormat('Y-m-d', $serviceDate)->subYear()->format('Y-m-d');
+
+                        $this->simproApiClient->patchAssetCustomFieldValue($companyId, $jobId, $job['Site']['ID'], $siteAsset['ID'], $assetMOTCustomFieldId, $lastYearsMOTDateString);
+                    }
+                }
+
+                $this->transactionLogService->update($assetTransactionLog['id'], [
+                    'handle_status' => 'mot_update_success'
+                ]);
+            } catch (Exception $e) {
+                $this->transactionLogService->update($assetTransactionLog['id'], [
+                    'handle_status' => 'mot_update_error'
+                ]);
+
+                report($e);
+            }
+        });
+
+        return true;
+    }
+
+    protected function getCustomFieldValue($customFields, $customFieldId)
+    {
+        $customField = collect($customFields)->first(function ($value) use ($customFieldId) {
+            return $value['CustomField']['ID'] === $customFieldId;
+        }, []);
+
+        return Arr::get($customField, 'Value');
     }
 }
