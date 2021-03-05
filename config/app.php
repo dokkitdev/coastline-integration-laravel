@@ -12,6 +12,7 @@ return [
     'cp12_job_do' => env('CP12_JOB_DO', false),
     'cp12_job_reparse' => env('CP12_JOB_REPARSE', false),
     'simpro_job_do' => env('SIMPRO_JOB_DO', false),
+    'do_mot_update' => env('DO_MOT_UPDATE', true),
 
     'simpro_api_url' => env('SIMPRO_API_URL'),
     'simpro_client_id' => env('SIMPRO_CLIENT_ID'),
