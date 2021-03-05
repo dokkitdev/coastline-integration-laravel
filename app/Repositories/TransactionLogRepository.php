@@ -69,6 +69,31 @@ class TransactionLogRepository extends BaseRepository
             ->get();
     }
 
+    public function getSiteAssetsForMOTUpdate($limit = 100)
+    {
+        return $this
+            ->getQuery([
+                'handler' => 'GetAsset',
+                'status' => Response::HTTP_OK
+            ])
+            ->whereNull('handle_status')
+            ->orderBy('id', 'asc')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function getLastJob($jobId)
+    {
+        return $this
+            ->getQuery([
+                'job_id' => $jobId,
+                'handler' => 'GetJob',
+                'status' => Response::HTTP_OK,
+            ])
+            ->orderBy('id', 'desc')
+            ->first();
+    }
+
     public function retryTransactionExists($jobId)
     {
         return $this
