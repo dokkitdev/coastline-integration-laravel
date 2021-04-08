@@ -196,6 +196,8 @@ class SimproWebhookHandler extends Command
             return true;
         }
 
+        $this->simproApiClient->refreshToken();
+
         $transactionLogs = $this->transactionLogService->getSiteAssetsForMOTUpdate();
 
         $transactionLogs->each(function ($assetTransactionLog) {
