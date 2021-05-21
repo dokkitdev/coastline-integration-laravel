@@ -24,6 +24,7 @@ class SimproService extends EntityService
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
     const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
+    const COST_CENTER_ID = 43;
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -123,6 +124,15 @@ class SimproService extends EntityService
         $this->transactionLogService->repository->update($data['id'], [
             'cp12_job_result' => $cp12JobResult
         ]);
+    }
+
+    public function checkJobDescription($job)
+    {
+        $lowerDescription = Str::lower($job['Description']);
+
+        $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
+
+        return ($costCenterId === self::COST_CENTER_ID) && Str::contains($lowerDescription, 'total loss of heating and/or hot water');
     }
 
     public function checkJobsCustomer($data)
@@ -430,6 +440,12 @@ class SimproService extends EntityService
 
         $quantity = Arr::get($job, 'Total.ExTax', 0);
 
+        if ($this->checkJobDescription($job)) {
+            $this->apiClient->patchJob($companyId, $job['ID'], [
+                'Tags' => [108]
+            ]);
+        }
+
         if (!Str::startsWith($job['OrderNo'], 'BF') && !Str::startsWith($job['OrderNo'], 'CHL')) {
             if (($job['Type'] === 'Project') && ($quantity > 500)) {
                 return;
@@ -462,7 +478,9 @@ class SimproService extends EntityService
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
 
-        $this->apiClient->patchJob($companyId, $jobId, $salesOrder);
+        $this->apiClient->patchJob($companyId, $jobId, [
+            'OrderNo' => $salesOrder['PrimaryOrderNumber'],
+        ]);
 
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
         $customFieldId = $customField['CustomField']['ID'];
