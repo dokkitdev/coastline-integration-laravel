@@ -7,6 +7,7 @@ use App\Jobs\SendMailJob;
 use App\Mails\CannonMissingSubcontractOrderIdMail;
 use App\Mails\CannonMissingUprnMail;
 use App\Services\BudgetCodeService;
+use App\Services\SimproService;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -44,6 +45,24 @@ class ServiceConnectApiClient extends BaseApiClient
 
         $twoToAttendCustomField = $this->filterTwoToAttendCustomField($site['CustomFields']);
 
+        $jobCodes = [
+            [
+                'Code' => $this->getJobCode($budgetCode['external_id']),
+                'Description' => $budgetCode['work_stream'],
+                'ShortDescription' => $budgetCode['name'],
+                'StandardMinuteValue' => 60,
+                'Quantity' => 0,
+                'ItemValue' => 1
+            ]
+        ];
+
+        if (app(SimproService::class)->checkJobDescription($job)) {
+            $jobCodes[] = [
+                'Code' => 'BLF047',
+                'Description' => 'No heating or Not Hot Water'
+            ];
+        }
+
         $data = [
             'PrimaryOrderNumber' => $job['ID'],
             'SecondaryOrderNumber' => $job['ID'],
@@ -57,16 +76,7 @@ class ServiceConnectApiClient extends BaseApiClient
             'PriorityExternalId' => $priority['PriorityExternalId'],
             'OrderStatus' => 4,
             'JobDescription' => $this->getDescription($job),
-            'JobCodes' => [
-                [
-                    'Code' => $this->getJobCode($budgetCode['external_id']),
-                    'Description' => $budgetCode['work_stream'],
-                    'ShortDescription' => $budgetCode['name'],
-                    'StandardMinuteValue' => 60,
-                    'Quantity' => 0,
-                    'ItemValue' => 1
-                ]
-            ],
+            'JobCodes' => $jobCodes,
             'AutoCreateJobCodesForOrder' => false,
             'TwoToAttend' => (bool) $twoToAttendCustomField['Value'],
             'WorkStream' => $budgetCode['work_stream'],

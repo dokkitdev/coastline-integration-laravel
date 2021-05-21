@@ -148,9 +148,9 @@ class SimproWebhookHandler extends Command
                 $jobId = $transactionLog['job_id'];
 
                 if ($transactionLog['handler'] === 'PatchJob') {
-                    $orderData['PrimaryOrderNumber'] = $transactionLog['request']['OrderNo'];
-
-                    $result = $this->simproApiClient->patchJob($companyId, $jobId, $orderData);
+                    $result = $this->simproApiClient->patchJob($companyId, $jobId, [
+                        'OrderNo' => $transactionLog['request']['OrderNo'],
+                    ]);
 
                     if (empty($result)) {
                         $log = $this->transactionLogService->first([
