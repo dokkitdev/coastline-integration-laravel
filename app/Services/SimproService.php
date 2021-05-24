@@ -452,7 +452,7 @@ class SimproService extends EntityService
             }
             $this->requiringAuthorizationJobWorkflow($jobId, $companyId, $job);
         } else {
-            $this->authorizedJobWorkflow($jobId, $job);
+            $this->authorizedJobWorkflow($jobId, $job, $companyId);
         }
     }
 
@@ -488,7 +488,7 @@ class SimproService extends EntityService
         $this->apiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
     }
 
-    protected function authorizedJobWorkflow($jobId, $job)
+    protected function authorizedJobWorkflow($jobId, $job, $companyId)
     {
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
@@ -497,6 +497,14 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+
+        if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
+            $siteId = $job['Site']['ID'];
+
+            $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+
+            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId);
+        }
     }
 
     protected function filterSubcontractOrderIdCustomField($jobCustomFields)
