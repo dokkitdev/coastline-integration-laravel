@@ -313,7 +313,7 @@ trait SimproTestTrait
                     'fixture' => 'BookSubcontractorOrderPatch_response_success.json'
                 ]
             ],
-                        [
+            [
                 'type' => 'patch',
                 'arguments' => [
                     $this->equalTo('https://api-qa-customer.clouddialogs.com/WS-API/API/BookSubcontractorOrder'),
@@ -752,7 +752,14 @@ trait SimproTestTrait
                 'response' => [
                     'fixture' => 'SalesOrderPatch_response_success.json'
                 ]
-            ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'GetSite_response_success.json'
+                ]
+            ],
         ]);
     }
 
