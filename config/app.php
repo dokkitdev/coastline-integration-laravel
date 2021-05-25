@@ -2,6 +2,7 @@
 
 return [
 
+    'simpro_company_id' => env('SIMPRO_COMPANY_ID', 0),
     'simpro_webhook_secret' => env('SIMPRO_WEBHOOK_SECRET'),
     'simpro_customer_id' => env('SIMPRO_CUSTOMER_ID'),
 

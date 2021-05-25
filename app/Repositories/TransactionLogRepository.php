@@ -17,14 +17,6 @@ class TransactionLogRepository extends BaseRepository
         $this->setModel(TransactionLog::class);
     }
 
-    public function search($filters)
-    {
-        return $this
-            ->searchQuery($filters)
-            ->with()
-            ->getSearchResults();
-    }
-
     public function getWebhooksForHandle($action, $limit = 10)
     {
         return $this

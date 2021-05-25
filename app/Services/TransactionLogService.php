@@ -27,4 +27,14 @@ class TransactionLogService extends EntityService
     {
         $this->setRepository(TransactionLogRepository::class);
     }
+
+    public function search($filters)
+    {
+        return $this->repository
+            ->searchQuery($filters)
+            ->filterBy('handler')
+            ->filterBy('status')
+            ->with()
+            ->getSearchResults();
+    }
 }

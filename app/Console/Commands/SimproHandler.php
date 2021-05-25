@@ -18,11 +18,11 @@ use Symfony\Component\HttpFoundation\Response;
  * @property SimproApiClient $simproApiClient
  * @property ServiceConnectApiClient $serviceConnectApiClient
  */
-class SimproWebhookHandler extends Command
+class SimproHandler extends Command
 {
     protected $signature = 'simpro:handle';
 
-    protected $description = 'Simpro webhook handler';
+    protected $description = 'Simpro handler';
 
     protected $simproService;
     protected $simproApiClient;
