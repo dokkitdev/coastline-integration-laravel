@@ -6,6 +6,7 @@ use App\ApiClients\SimproApiClient;
 use App\Models\UpdateLog;
 use App\Repositories\UpdateLogRepository;
 use Exception;
+use Illuminate\Support\Arr;
 use RonasIT\Support\Services\EntityService;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -130,7 +131,7 @@ class UpdateLogService extends EntityService
     protected function filterCostCenter($jobSections, $costCenterId)
     {
         return collect($jobSections)->first(function ($value) use ($costCenterId) {
-            return $value['CostCenters'][0]['CostCenter']['ID'] === $costCenterId;
+            return Arr::get($value, 'CostCenters.0.CostCenter.ID') === $costCenterId;
         });
     }
 }
