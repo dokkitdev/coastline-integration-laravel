@@ -59,7 +59,11 @@ class ServiceConnectApiClient extends BaseApiClient
         if (app(SimproService::class)->checkJobDescription($job)) {
             $jobCodes[] = [
                 'Code' => 'BLF047',
-                'Description' => 'No heating or Not Hot Water'
+                'Description' => 'No heating or Not Hot Water',
+                "ShortDescription" => 'Total loss of heating and/or hot water',
+                "StandardMinuteValue" => 60,
+                "Quantity" => 0,
+                "ItemValue" => 1
             ];
         }
 

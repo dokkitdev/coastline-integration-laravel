@@ -150,6 +150,14 @@ class SimproService extends EntityService
             $job = $beforeLogged['response'];
         } else {
             $job = $this->apiClient->getJob($companyId, $jobId);
+
+            if ($data['response']['ID'] === 'job.created') {
+                if ($this->checkJobDescription($job)) {
+                    $this->apiClient->patchJob($companyId, $jobId, [
+                        'Tags' => [108]
+                    ]);
+                }
+            }
         }
 
         $customerId = $job['Customer']['ID'];
@@ -439,12 +447,6 @@ class SimproService extends EntityService
         $job = $this->apiClient->getJob($companyId, $jobId);
 
         $quantity = Arr::get($job, 'Total.ExTax', 0);
-
-        if ($this->checkJobDescription($job)) {
-            $this->apiClient->patchJob($companyId, $job['ID'], [
-                'Tags' => [108]
-            ]);
-        }
 
         if (!Str::startsWith($job['OrderNo'], 'BF') && !Str::startsWith($job['OrderNo'], 'CHL')) {
             if (($job['Type'] === 'Project') && ($quantity > 500)) {
