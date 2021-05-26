@@ -25,7 +25,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        //$schedule->command('simpro:handle')->everyMinute()->withoutOverlapping();
+        $schedule->command('simpro:handle')->everyMinute()->withoutOverlapping();
         $schedule->command('transactions:clear-old')->daily();
     }
 

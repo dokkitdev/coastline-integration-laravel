@@ -33,7 +33,7 @@ class UpdateLogTest extends TestCase
 
         $this->assertMailEquals(CP12AttachmentsMail::class, [
             [
-                'emails' => 'ikabozin@ronasit.com',
+                'emails' => 'customer.satisfactionsurvey@coastlinehousing.co.uk',
                 'fixture' => 'cp12_attachments_email.html'
             ]
         ]);
