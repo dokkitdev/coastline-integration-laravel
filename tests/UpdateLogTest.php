@@ -2,6 +2,7 @@
 
 namespace App\Tests;
 
+use App\Mails\CP12AttachmentsMail;
 use App\Models\UpdateLog;
 use App\Tests\Support\SimproTestTrait;
 
@@ -11,10 +12,30 @@ class UpdateLogTest extends TestCase
 
     public function testCP12AttachmentsSaving()
     {
+        $this->mockCP12AttachmentsSaving();
+
         $this->artisan('transactions:save-to-update-log cp12_attachments', [])->assertExitCode(0);
 
         $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('cp12_attachments_saving.json', $updateLogs);
+    }
+
+    public function testCP12AttachmentsHandle()
+    {
+        $this->mockCP12AttachmentsHandle();
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('cp12_attachments_handle.json', $updateLogs);
+
+        $this->assertMailEquals(CP12AttachmentsMail::class, [
+            [
+                'emails' => 'ikabozin@ronasit.com',
+                'fixture' => 'cp12_attachments_email.html'
+            ]
+        ]);
     }
 }

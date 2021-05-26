@@ -6,6 +6,7 @@ use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
+use App\Services\UpdateLogService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Exception;
@@ -40,6 +41,8 @@ class SimproHandler extends Command
 
         $this->cp12Reparse();
 
+        $this->cp12Attachments();
+
         $this->retry();
 
         $this->processing('job.created', 'response.reference.jobID');
@@ -51,6 +54,11 @@ class SimproHandler extends Command
         $this->processing('job.schedule.created', 'response.reference.scheduleID');
 
         return true;
+    }
+
+    protected function cp12Attachments()
+    {
+        app(UpdateLogService::class)->handleCP12AttachmentsJobs();
     }
 
     protected function cp12Reparse()
