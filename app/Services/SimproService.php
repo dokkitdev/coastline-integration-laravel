@@ -186,6 +186,15 @@ class SimproService extends EntityService
         }
     }
 
+    public function findFile($attachments, $needles)
+    {
+        return collect($attachments)->first(function ($attachment) use ($needles) {
+            $lowerFilename = Str::lower($attachment['Filename']);
+
+            return Str::startsWith($lowerFilename, $needles);
+        });
+    }
+
     protected function scheduleCreated($data)
     {
         $companyId = $data['response']['reference']['companyID'];
