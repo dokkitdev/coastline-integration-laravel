@@ -3,9 +3,9 @@
         "id": 1,
         "original_id": 47085,
         "type": "cp12_attachments",
-        "handle_status": "new",
+        "handle_status": "error",
         "handle_result": null,
         "created_at": null,
-        "updated_at": null
+        "updated_at": "2018-11-11 11:11:11"
     }
 ]

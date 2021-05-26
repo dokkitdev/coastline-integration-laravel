@@ -58,7 +58,7 @@ class UpdateLogService extends EntityService
 
     }
 
-    protected function saveAllCP12AttachmentsJobs()
+    public function saveAllCP12AttachmentsJobs()
     {
         $date = now()->subMonths(14)->format('Y-m-d');
 
@@ -75,7 +75,9 @@ class UpdateLogService extends EntityService
                 $this->repository->updateOrCreate([
                     'original_id' => $job['ID'],
                     'type' => UpdateLog::TYPE_CP12_ATTACHMENTS
-                ], []);
+                ], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_ERROR
+                ]);
             }
 
             $this->simproClient->refreshToken();
