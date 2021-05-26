@@ -106,6 +106,81 @@ trait SimproTestTrait
         ];
     }
 
+    public function mockCP12AttachmentsSaving()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_jobs_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_jobs_empty_response_success.json'
+                ]
+            ],
+        ]);
+    }
+
+    public function mockCP12AttachmentsHandle()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_job_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_site_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_job_attachments_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_job_attachment_base64file_response_success.json'
+                ]
+            ],
+        ]);
+    }
+
     public function mockJobDeletedSuccessRequests()
     {
         $this->mockHttpRequestService([
@@ -1141,7 +1216,7 @@ trait SimproTestTrait
         $response = is_array($fixture) ? json_encode($fixture) : $this->getJsonFixture($fixture, true);
 
         $status = $response['status'];
-        $headers = ['Date' => $response['date']];
+        $headers = ['Date' => Arr::get($response, 'date')];
         $response = $response['content'];
 
         return new GuzzleResponse($status, $headers, $response);

@@ -3,16 +3,20 @@
 namespace App\Services;
 
 use App\ApiClients\SimproApiClient;
+use App\Jobs\SendMailJob;
+use App\Mails\CP12AttachmentsMail;
 use App\Models\UpdateLog;
 use App\Repositories\UpdateLogRepository;
 use Exception;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use RonasIT\Support\Services\EntityService;
-use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @property TransactionLogService $transactionLogService
  * @property SimproApiClient $simproClient
+ * @property SimproService $simproService
  * @property UpdateLogRepository $repository
  * @mixin UpdateLogRepository
  */
@@ -20,6 +24,7 @@ class UpdateLogService extends EntityService
 {
     protected $transactionLogService;
     protected $simproClient;
+    protected $simproService;
     protected $companyId;
     protected $customerId;
 
@@ -31,6 +36,7 @@ class UpdateLogService extends EntityService
         $this->customerId = (int) config('app.simpro_customer_id');
         $this->simproClient = app(SimproApiClient::class);
         $this->transactionLogService = app(TransactionLogService::class);
+        $this->simproService = app(SimproService::class);
     }
 
     public function search($filters)
@@ -54,46 +60,64 @@ class UpdateLogService extends EntityService
 
     protected function saveAllCP12AttachmentsJobs()
     {
-        $page = 1;
+        $date = now()->subMonths(14)->format('Y-m-d');
 
-        do {
-            $transactionsLogs = $this->transactionLogService->search([
-                'status' => Response::HTTP_OK,
-                'handler' => 'GetJob',
-                'page' => $page,
-                'per_page' => 1000,
-                'order_by' => 'id',
-            ]);
+        $jobPages = $this->simproClient->getAsGenerator(
+            "companies/{$this->companyId}/jobs/", [
+                'Stage' => 'Archived',
+                'Customer.ID' => $this->customerId,
+                'CompletedDate' => "gt({$date})"
+            ]
+        );
 
-            foreach ($transactionsLogs['data'] as $transactionsLog) {
-                $job = $transactionsLog['response'];
-
-                $costCenter = $this->filterCostCenter($job['Sections'], 56);
-
-                if (($job['Customer']['ID'] === $this->customerId) && ($job['Stage'] === 'Archived') && $costCenter) {
-                    $this->repository->updateOrCreate([
-                        'original_id' => $transactionsLog['job_id'],
-                        'type' => UpdateLog::TYPE_CP12_ATTACHMENTS
-                    ], []);
-                }
+        foreach ($jobPages as $jobs) {
+            foreach ($jobs as $job) {
+                $this->repository->updateOrCreate([
+                    'original_id' => $job['ID'],
+                    'type' => UpdateLog::TYPE_CP12_ATTACHMENTS
+                ], []);
             }
 
-            $page++;
-            $lastPage = $transactionsLogs['last_page'];
-        } while ($lastPage >= $page);
+            $this->simproClient->refreshToken();
+        }
     }
 
     public function handleCP12AttachmentsJobs()
     {
-        $customFieldId = 4;
-
         $updateLogs = $this->searchByType(UpdateLog::TYPE_CP12_ATTACHMENTS);
 
         foreach ($updateLogs['data'] as $updateLog) {
             try {
                 $job = $this->simproClient->getJob($this->companyId, $updateLog['original_id']);
 
-                $site = $this->simproClient->getSite($this->companyId, $job['Site']['ID'], $job['ID']);
+                $costCenter = $this->filterCostCenter($job['Sections'], 56);
+
+                if ($costCenter) {
+                    $site = $this->simproClient->getSite($this->companyId, $job['Site']['ID'], $job['ID']);
+
+                    $uprnCustomField = $this->filterCustomField($site['CustomFields'], 4);
+
+                    if ($uprnCustomField && $uprnCustomField['Value']) {
+                        $jobAttachments = $this->simproClient->getJobAttachments($this->companyId, $job['ID']);
+
+                        $attachment = $this->simproService->findFile($jobAttachments, "record_for_job_no_{$job['ID']}_");
+
+                        if ($attachment) {
+                            $file = $this->simproClient->downloadJobAttachment($this->companyId, $job['ID'], $attachment['ID']);
+
+                            $explodedFilename = explode('.', $file['Filename']);
+                            $extension = last($explodedFilename);
+                            $date = Carbon::parse($file['DateAdded'])->format('Ymd');
+                            $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
+                            Storage::put($name, base64_decode($file['Base64Data']));
+
+                            $mail = new CP12AttachmentsMail(['ikabozin@ronasit.com'], [
+                                'name' => $name,
+                            ]);
+                            dispatch(new SendMailJob($mail));
+                        }
+                    }
+                }
 
                 $this->delete($updateLog['id']);
             } catch (Exception $e) {
@@ -108,7 +132,7 @@ class UpdateLogService extends EntityService
             'type' => $type,
             'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
             'page' => 1,
-            'per_page' => 1000,
+            'per_page' => 100,
             'order_by' => 'id',
         ]);
     }
@@ -132,6 +156,13 @@ class UpdateLogService extends EntityService
     {
         return collect($jobSections)->first(function ($value) use ($costCenterId) {
             return Arr::get($value, 'CostCenters.0.CostCenter.ID') === $costCenterId;
+        });
+    }
+
+    public function filterCustomField($customFields, $customFieldId)
+    {
+        return collect($customFields)->first(function ($value) use ($customFieldId) {
+            return Arr::get($value, 'CustomField.ID') === $customFieldId;
         });
     }
 }

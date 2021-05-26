@@ -26,6 +26,25 @@ abstract class BaseApiClient
         $this->httpRequestService = app(HttpRequestService::class);
     }
 
+    public function getAsGenerator($url, $additionalFilters = [], $headers = [])
+    {
+        $page = 1;
+        $url = $this->getUrl($url);
+
+        do {
+            $response = $this->httpRequestService->sendGet($url, array_merge($additionalFilters, [
+                'page' => $page,
+                'pageSize' => 250,
+            ]), array_merge($this->getHeaders(), $headers));
+
+            $result = $this->httpRequestService->parseJsonResponse($response);
+
+            $page++;
+
+            yield $result;
+        } while (!empty($result));
+    }
+
     protected function makeRequest($jobId, $method, $handler, $data = null, $url = null, $headers = null)
     {
         $url = empty($url) ? $this->getUrl($handler) : $url;
