@@ -10,4 +10,4 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null);
 
 INSERT INTO update_logs(id, original_id, type, handle_status) VALUES
-  (1, 47085, 'cp12_attachments', 'new');
+  (1, 47085, 'cp12_attachments', 'ready');

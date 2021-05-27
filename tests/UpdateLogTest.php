@@ -38,4 +38,15 @@ class UpdateLogTest extends TestCase
             ]
         ]);
     }
+
+    public function testEICRFilesSitesSaving()
+    {
+        $this->mockEICRFilesSitesSaving();
+
+        $this->artisan('transactions:save-to-update-log eicr_files_sites', [])->assertExitCode(0);
+
+        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('eicr_files_sites_saving.json', $updateLogs);
+    }
 }

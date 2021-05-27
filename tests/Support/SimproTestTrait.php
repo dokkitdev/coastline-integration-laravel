@@ -106,6 +106,33 @@ trait SimproTestTrait
         ];
     }
 
+    public function mockEICRFilesSitesSaving()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_sites_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_sites_empty_response_success.json'
+                ]
+            ],
+        ]);
+    }
+
     public function mockCP12AttachmentsSaving()
     {
         $this->mockHttpRequestService([
@@ -121,13 +148,6 @@ trait SimproTestTrait
                 'arguments' => $this->getJobArguments(),
                 'response' => [
                     'fixture' => 'get_jobs_response_success.json'
-                ]
-            ],
-            [
-                'type' => 'post',
-                'arguments' => $this->getSimproTokenArguments(),
-                'response' => [
-                    'fixture' => 'GetSimproToken_response_success.json'
                 ]
             ],
             [
