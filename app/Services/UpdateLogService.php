@@ -54,8 +54,33 @@ class UpdateLogService extends EntityService
             case UpdateLog::TYPE_CP12_ATTACHMENTS:
                 $this->saveAllCP12AttachmentsJobs();
                 break;
+            case UpdateLog::TYPE_EICR_FILES_SITES:
+                $this->saveAllEICRFilesSites();
+                break;
         }
+    }
 
+    public function saveAllEICRFilesSites()
+    {
+        $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
+            'columns' => 'ID,CustomFields'
+        ]);
+
+        foreach ($sitePages as $sites) {
+            foreach ($sites as $site) {
+                $customField = $this->filterCustomField($site['CustomFields'], 4);
+
+                $this->repository->updateOrCreate([
+                    'original_id' => $site['ID'],
+                    'type' => UpdateLog::TYPE_EICR_FILES_SITES
+                ], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
+                    'data' => [
+                        'uprn' => Arr::get($customField, 'Value')
+                    ]
+                ]);
+            }
+        }
     }
 
     public function saveAllCP12AttachmentsJobs()
@@ -76,11 +101,9 @@ class UpdateLogService extends EntityService
                     'original_id' => $job['ID'],
                     'type' => UpdateLog::TYPE_CP12_ATTACHMENTS
                 ], [
-                    'handle_status' => UpdateLog::HANDLE_STATUS_ERROR
+                    'handle_status' => UpdateLog::HANDLE_STATUS_NEW
                 ]);
             }
-
-            $this->simproClient->refreshToken();
         }
     }
 
@@ -121,7 +144,9 @@ class UpdateLogService extends EntityService
                     }
                 }
 
-                $this->delete($updateLog['id']);
+                $this->update($updateLog['id'], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_COMPLETE
+                ]);
             } catch (Exception $e) {
                 $this->error($updateLog['id'], $e);
             }
@@ -132,7 +157,7 @@ class UpdateLogService extends EntityService
     {
         return $this->search([
             'type' => $type,
-            'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
+            'handle_status' => UpdateLog::HANDLE_STATUS_READY,
             'page' => 1,
             'per_page' => 100,
             'order_by' => 'id',
