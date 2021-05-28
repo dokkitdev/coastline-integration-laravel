@@ -198,13 +198,6 @@ trait SimproTestTrait
                     'fixture' => 'get_job_attachment_base64file_response_success.json'
                 ]
             ],
-            [
-                'type' => 'post',
-                'arguments' => $this->getSiteArguments(),
-                'response' => [
-                    'fixture' => 'post_site_attachment_response_success.json'
-                ]
-            ],
         ]);
     }
 
