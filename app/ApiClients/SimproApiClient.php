@@ -147,6 +147,13 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'GetSite', null, $url);
     }
 
+    public function postSiteAttachment($companyId, $siteId, $jobId, $data)
+    {
+        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/attachments/files/");
+
+        return $this->makeRequest($jobId, 'post', 'PostSiteAttachment', $data, $url);
+    }
+
     public function getUrl($action)
     {
         return config('app.simpro_api_url') . "api/v1.0/{$action}";

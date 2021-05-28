@@ -23,7 +23,7 @@ class UpdateLogTest extends TestCase
 
     public function testCP12AttachmentsHandle()
     {
-        $this->mockCP12AttachmentsHandle();
+        $this->mockUpdateLogHandle();
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
@@ -48,5 +48,16 @@ class UpdateLogTest extends TestCase
         $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('eicr_files_sites_saving.json', $updateLogs);
+    }
+
+    public function testEICRFilesSitesHandle()
+    {
+        $this->mockUpdateLogHandle();
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('eicr_files_sites_handle.json', $updateLogs);
     }
 }

@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RonasIT\Support\Services\EntityService;
 
 /**
@@ -63,6 +64,7 @@ class UpdateLogService extends EntityService
     public function saveAllEICRFilesSites()
     {
         $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
+            'Customers.ID' => $this->customerId,
             'columns' => 'ID,CustomFields'
         ]);
 
@@ -70,15 +72,60 @@ class UpdateLogService extends EntityService
             foreach ($sites as $site) {
                 $customField = $this->filterCustomField($site['CustomFields'], 4);
 
-                $this->repository->updateOrCreate([
-                    'original_id' => $site['ID'],
-                    'type' => UpdateLog::TYPE_EICR_FILES_SITES
-                ], [
-                    'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
-                    'data' => [
-                        'uprn' => Arr::get($customField, 'Value')
+                if ($customField && $customField['Value']) {
+                    $this->repository->updateOrCreate([
+                        'original_id' => $site['ID'],
+                        'type' => UpdateLog::TYPE_EICR_FILES_SITES
+                    ], [
+                        'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
+                        'data' => [
+                            'uprn' => $customField['Value']
+                        ]
+                    ]);
+                }
+            }
+        }
+    }
+
+    public function handleEICRFilesSites()
+    {
+        $files = Storage::allFiles();
+
+        $updateLogs = $this->searchByType(UpdateLog::TYPE_EICR_FILES_SITES);
+
+        foreach ($updateLogs['data'] as $updateLog) {
+            try {
+                $uprn = $updateLog['data']['uprn'];
+
+                $filteredFiles = [];
+
+                foreach ($files as $file) {
+                    if (Str::startsWith($file, $uprn)) {
+                        $filteredFiles[] = $file;
+                    }
+                }
+
+                if ($filteredFiles) {
+                    foreach ($filteredFiles as $filteredFile) {
+                        $fileContent = Storage::get($filteredFile);
+
+                        $this->simproClient->postSiteAttachment($this->companyId, $updateLog['original_id'], 0, [
+                            'Filename' => $filteredFile,
+                            'Base64Data' => base64_encode($fileContent),
+                            'Public' => true,
+                            'Folder' => 0
+                        ]);
+                    }
+                }
+
+                $this->update($updateLog['id'], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_COMPLETE,
+                    'handle_result' => [
+                        'files' => $filteredFiles
                     ]
                 ]);
+            } catch (Exception $e) {
+                $this->error($updateLog['id'], $e);
             }
         }
     }
@@ -113,6 +160,8 @@ class UpdateLogService extends EntityService
 
         foreach ($updateLogs['data'] as $updateLog) {
             try {
+                $isSent = false;
+
                 $job = $this->simproClient->getJob($this->companyId, $updateLog['original_id']);
 
                 $costCenter = $this->filterCostCenter($job['Sections'], 56);
@@ -140,12 +189,17 @@ class UpdateLogService extends EntityService
                                 'name' => $name,
                             ]);
                             dispatch(new SendMailJob($mail));
+
+                            $isSent = true;
                         }
                     }
                 }
 
                 $this->update($updateLog['id'], [
-                    'handle_status' => UpdateLog::HANDLE_STATUS_COMPLETE
+                    'handle_status' => UpdateLog::HANDLE_STATUS_COMPLETE,
+                    'handle_result' => [
+                        'sent' => $isSent
+                    ]
                 ]);
             } catch (Exception $e) {
                 $this->error($updateLog['id'], $e);
