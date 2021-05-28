@@ -15,14 +15,10 @@
         "id": 2,
         "original_id": 4375,
         "type": "eicr_files_sites",
-        "handle_status": "complete",
-        "handle_result": {
-            "files": [
-                "UPRNVALUE-20210330-CP12.pdf"
-            ]
-        },
+        "handle_status": "ready",
+        "handle_result": null,
         "created_at": null,
-        "updated_at": "2018-11-11 11:11:11",
+        "updated_at": null,
         "data": {
             "uprn": "UPRNVALUE"
         }

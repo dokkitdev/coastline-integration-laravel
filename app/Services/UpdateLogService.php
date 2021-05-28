@@ -113,7 +113,6 @@ class UpdateLogService extends EntityService
                             'Filename' => $filteredFile,
                             'Base64Data' => base64_encode($fileContent),
                             'Public' => true,
-                            'Folder' => 0
                         ]);
                     }
                 }
