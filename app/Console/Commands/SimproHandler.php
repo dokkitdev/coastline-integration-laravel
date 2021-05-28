@@ -41,7 +41,7 @@ class SimproHandler extends Command
 
         $this->cp12Reparse();
 
-        $this->cp12Attachments();
+        $this->updateLogHandle();
 
         $this->retry();
 
@@ -56,9 +56,13 @@ class SimproHandler extends Command
         return true;
     }
 
-    protected function cp12Attachments()
+    protected function updateLogHandle()
     {
-        app(UpdateLogService::class)->handleCP12AttachmentsJobs();
+        $service = app(UpdateLogService::class);
+
+        $service->handleCP12AttachmentsJobs();
+
+        $service->handleEICRFilesSites();
     }
 
     protected function cp12Reparse()
