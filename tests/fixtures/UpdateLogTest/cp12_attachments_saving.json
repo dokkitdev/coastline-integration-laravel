@@ -8,5 +8,17 @@
         "created_at": null,
         "updated_at": "2018-11-11 11:11:11",
         "data": null
+    },
+    {
+        "id": 2,
+        "original_id": 4375,
+        "type": "eicr_files_sites",
+        "handle_status": "ready",
+        "handle_result": null,
+        "created_at": null,
+        "updated_at": null,
+        "data": {
+            "uprn": "UPRNVALUE"
+        }
     }
 ]
