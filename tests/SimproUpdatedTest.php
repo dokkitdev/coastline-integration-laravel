@@ -18,7 +18,7 @@ class SimproUpdatedTest extends TestCase
 
         $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
 
-        $this->exportJson('job_updated_webhook_success.json', $transactionLog);
+        $this->assertEqualsFixture('job_updated_webhook_success.json', $transactionLog);
 
         $this->assertMailEquals(CP12AttachmentsMail::class, [
             [
