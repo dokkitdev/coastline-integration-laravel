@@ -82,11 +82,17 @@ abstract class BaseApiClient
             $handleStatus = $exists ? null : TransactionLogService::HANDLE_STATUS_RETRY;
         }
 
+        if (is_array($content)) {
+            $contentData = Arr::except($content, 'Base64Data');
+        } else {
+            $contentData = $content;
+        }
+
         $this->transactionLogService->create([
             'status' => $response->getStatusCode(),
             'date' => $date,
             'request' => $data,
-            'response' => $content ?? $response->getReasonPhrase(),
+            'response' => $contentData ?? $response->getReasonPhrase(),
             'handler' => $handler,
             'service_connect_id' => Arr::get($content, 'OrderNo') ?? Arr::get($content, 'PrimaryOrderNumber'),
             'job_id' => $jobId,

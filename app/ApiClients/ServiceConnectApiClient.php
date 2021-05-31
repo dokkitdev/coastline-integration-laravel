@@ -143,7 +143,7 @@ class ServiceConnectApiClient extends BaseApiClient
     public function filterUPRNCustomField($customFields)
     {
         return collect($customFields)->first(function ($value) {
-            return $value['CustomField']['ID'] === 4;
+            return Arr::get($value, 'CustomField.ID') === 4;
         });
     }
 
