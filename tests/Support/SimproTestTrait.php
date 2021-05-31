@@ -433,6 +433,20 @@ trait SimproTestTrait
                 'type' => 'get',
                 'arguments' => $this->getJobArguments(),
                 'response' => [
+                    'fixture' => 'get_job_attachments_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
+                    'fixture' => 'get_job_attachment_base64file_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getJobArguments(),
+                'response' => [
                     'fixture' => 'GetJob_response_success_CheckCustomer.json'
                 ]
             ],
