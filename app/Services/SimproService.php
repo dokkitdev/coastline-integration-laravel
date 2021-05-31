@@ -7,8 +7,11 @@ use App\ApiClients\SimproApiClient;
 use App\Exceptions\BadResponseException;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
+use App\Jobs\SendMailJob;
+use App\Mails\CP12AttachmentsMail;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use RonasIT\Support\Services\EntityService;
 use Symfony\Component\HttpFoundation\Response;
@@ -410,6 +413,8 @@ class SimproService extends EntityService
                     $data['Codes'][0]['CodeExternalId'] = $codeExternalId;
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 }
+
+                $this->sendCP12Attachment($job, $site, $companyId);
             } else {
                 $data = Arr::except($data, 'Codes');
                 if ($categoryExternalId === '06 Cancel Order') {
@@ -429,6 +434,36 @@ class SimproService extends EntityService
                 ];
 
                 $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+            }
+        }
+    }
+
+    protected function sendCP12Attachment($job, $site, $companyId)
+    {
+        $costCenter = $this->filterCP12CostCenter($job['Sections']);
+
+        if ($costCenter) {
+            $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+
+            if ($uprnCustomField && $uprnCustomField['Value']) {
+                $jobAttachments = $this->apiClient->getJobAttachments($companyId, $job['ID']);
+
+                $attachment = $this->findFile($jobAttachments, "record_for_job_no_{$job['ID']}_");
+
+                if ($attachment) {
+                    $file = $this->apiClient->downloadJobAttachment($companyId, $job['ID'], $attachment['ID']);
+
+                    $explodedFilename = explode('.', $file['Filename']);
+                    $extension = last($explodedFilename);
+                    $date = \Illuminate\Support\Carbon::parse($file['DateAdded'])->format('Ymd');
+                    $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
+                    Storage::put($name, base64_decode($file['Base64Data']));
+
+                    $mail = new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
+                        'name' => $name,
+                    ]);
+                    dispatch(new SendMailJob($mail));
+                }
             }
         }
     }
@@ -528,7 +563,7 @@ class SimproService extends EntityService
     protected function filterCP12CostCenter($jobSections)
     {
         return collect($jobSections)->first(function ($value) {
-            return $value['CostCenters'][0]['CostCenter']['ID'] === 56;
+            return Arr::get($value, 'CostCenters.0.CostCenter.ID') === 56;
         });
     }
 

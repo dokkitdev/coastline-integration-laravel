@@ -31,6 +31,11 @@ return [
 
     'count_webhooks_handle' => env('COUNT_WEBHOOKS_HANDLE', 1000),
 
+    'cp12_attachment_emails' => [
+        'customer.satisfactionsurvey@coastlinehousing.co.uk',
+        'ingest+coastline@tcwin.co.uk'
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
