@@ -115,9 +115,8 @@ class UpdateLogService extends EntityService
                         Storage::put($name, base64_decode($file['Base64Data']));
 
                         $mail = new EICRAttachmentsMail([
-//                            'customer.satisfactionsurvey@coastlinehousing.co.uk',
-//                            'ingest+coastline@tcwin.co.uk'
-                            'ikabozin@ronasit.com'
+                            'customer.satisfactionsurvey@coastlinehousing.co.uk',
+                            'ingest+coastline@tcwin.co.uk'
                         ], [
                             'name' => $name,
                         ]);
