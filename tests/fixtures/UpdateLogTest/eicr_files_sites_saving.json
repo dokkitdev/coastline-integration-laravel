@@ -23,6 +23,18 @@
     },
     {
         "id": 3,
+        "original_id": 4375,
+        "type": "eicr_cron_job",
+        "handle_status": "ready",
+        "handle_result": null,
+        "created_at": null,
+        "updated_at": null,
+        "data": {
+            "uprn": "UPRNVALUE"
+        }
+    },
+    {
+        "id": 4,
         "original_id": 4397,
         "type": "eicr_files_sites",
         "handle_status": "new",

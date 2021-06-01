@@ -100,6 +100,16 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'GetJobAttachments', $query, $url);
     }
 
+    public function getSiteAttachments($companyId, $siteId, $jobId)
+    {
+        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/attachments/files/");
+        $query = [
+            'pageSize' => 250
+        ];
+
+        return $this->makeRequest($jobId, 'get', 'GetSiteAttachments', $query, $url);
+    }
+
     public function downloadJobAttachment($companyId, $jobId, $attachmentId)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/attachments/files/{$attachmentId}");
@@ -108,6 +118,16 @@ class SimproApiClient extends BaseApiClient
         ];
 
         return $this->makeRequest($jobId, 'get', 'GetJobAttachment', $query, $url);
+    }
+
+    public function downloadSiteAttachment($companyId, $siteId, $attachmentId, $jobId)
+    {
+        $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/attachments/files/{$attachmentId}");
+        $query = [
+            'display' => 'Base64'
+        ];
+
+        return $this->makeRequest($jobId, 'get', 'GetSiteAttachment', $query, $url);
     }
 
     public function getSchedules($companyId, $jobId)

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\ApiClients\SimproApiClient;
 use App\Jobs\SendMailJob;
 use App\Mails\CP12AttachmentsMail;
+use App\Mails\EICRAttachmentsMail;
 use App\Models\UpdateLog;
 use App\Repositories\UpdateLogRepository;
 use Exception;
@@ -58,6 +59,83 @@ class UpdateLogService extends EntityService
             case UpdateLog::TYPE_EICR_FILES_SITES:
                 $this->saveAllEICRFilesSites();
                 break;
+            case UpdateLog::TYPE_EICR_CRON_JOB:
+                $this->saveAllEICRCRONJobSites();
+                break;
+        }
+    }
+
+    public function saveAllEICRCRONJobSites()
+    {
+        $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
+            'Customers.ID' => $this->customerId,
+            'columns' => 'ID,Name,CustomFields'
+        ]);
+
+        foreach ($sitePages as $sites) {
+            foreach ($sites as $site) {
+                $customField = $this->filterCustomField($site['CustomFields'], 4);
+
+                $this->repository->updateOrCreate([
+                    'original_id' => $site['ID'],
+                    'type' => UpdateLog::TYPE_EICR_CRON_JOB
+                ], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
+                    'data' => [
+                        'name' => Arr::get($site, 'Name'),
+                        'uprn' => Arr::get($customField, 'Value')
+                    ]
+                ]);
+            }
+        }
+    }
+
+    public function handleEICRCRONJobSites()
+    {
+        $updateLogs = $this->searchByType(UpdateLog::TYPE_EICR_CRON_JOB);
+
+        foreach ($updateLogs['data'] as $updateLog) {
+            try {
+                $hasFile = false;
+
+                $uprn = $updateLog['data']['uprn'];
+
+                if ($uprn) {
+                    $siteAttachments = $this->simproClient->getSiteAttachments($this->companyId, $updateLog['original_id'], 0);
+
+                    $attachment = $this->findSiteAttachment($siteAttachments, ['VOID', 'EIC', 'EICR']);
+
+                    if ($attachment) {
+                        $file = $this->simproClient->downloadSiteAttachment($this->companyId, $updateLog['original_id'], $attachment['ID'], 0);
+
+                        $explodedFilename = explode('.', $file['Filename']);
+                        $extension = last($explodedFilename);
+                        $date = Carbon::parse($file['DateAdded'])->format('Ymd');
+                        $name = "{$uprn}-{$date}-EICR.{$extension}";
+                        Storage::put($name, base64_decode($file['Base64Data']));
+
+                        $mail = new EICRAttachmentsMail([
+//                            'customer.satisfactionsurvey@coastlinehousing.co.uk',
+//                            'ingest+coastline@tcwin.co.uk'
+                            'ikabozin@ronasit.com'
+                        ], [
+                            'name' => $name,
+                        ]);
+                        dispatch(new SendMailJob($mail));
+
+                        $hasFile = true;
+                    }
+                }
+
+                $this->update($updateLog['id'], [
+                    'handle_status' => UpdateLog::HANDLE_STATUS_COMPLETE,
+                    'handle_result' => [
+                        'has_file' => $hasFile
+                    ]
+                ]);
+            } catch (Exception $e) {
+                $this->error($updateLog['id'], $e);
+            }
         }
     }
 
@@ -212,7 +290,7 @@ class UpdateLogService extends EntityService
             'type' => $type,
             'handle_status' => UpdateLog::HANDLE_STATUS_READY,
             'page' => 1,
-            'per_page' => 100,
+            'per_page' => 500,
             'order_by' => 'id',
         ]);
     }
@@ -243,6 +321,13 @@ class UpdateLogService extends EntityService
     {
         return collect($customFields)->first(function ($value) use ($customFieldId) {
             return Arr::get($value, 'CustomField.ID') === $customFieldId;
+        });
+    }
+
+    public function findSiteAttachment($attachments, $needles)
+    {
+        return collect($attachments)->first(function ($attachment) use ($needles) {
+            return Str::contains($attachment['Filename'], $needles);
         });
     }
 }

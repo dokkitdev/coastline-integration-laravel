@@ -61,6 +61,8 @@ class SimproHandler extends Command
         $service = app(UpdateLogService::class);
 
         $service->handleCP12AttachmentsJobs();
+
+        $service->handleEICRCRONJobSites();
     }
 
     protected function cp12Reparse()
