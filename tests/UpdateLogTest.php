@@ -86,9 +86,8 @@ class UpdateLogTest extends TestCase
         $this->assertMailEquals(EICRAttachmentsMail::class, [
             [
                 'emails' => [
-//                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-//                    'ingest+coastline@tcwin.co.uk',
-                    'ikabozin@ronasit.com'
+                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
+                    'ingest+coastline@tcwin.co.uk',
                 ],
                 'fixture' => 'eicr_attachments_email.html'
             ]
