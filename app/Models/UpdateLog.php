@@ -16,6 +16,7 @@ class UpdateLog extends Model
 
     const TYPE_CP12_ATTACHMENTS = 'cp12_attachments';
     const TYPE_EICR_FILES_SITES = 'eicr_files_sites';
+    const TYPE_EICR_CRON_JOB = 'eicr_cron_job';
 
     protected $fillable = [
         'original_id',

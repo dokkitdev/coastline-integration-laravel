@@ -3,6 +3,7 @@
 namespace App\Tests;
 
 use App\Mails\CP12AttachmentsMail;
+use App\Mails\EICRAttachmentsMail;
 use App\Models\UpdateLog;
 use App\Tests\Support\SimproTestTrait;
 
@@ -59,5 +60,38 @@ class UpdateLogTest extends TestCase
         $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
 
         $this->assertEqualsFixture('eicr_files_sites_handle.json', $updateLogs);
+    }
+
+    public function testEICRCRONJobSaving()
+    {
+        $this->mockEICRFilesSitesSaving();
+
+        $this->artisan('transactions:save-to-update-log eicr_cron_job', [])->assertExitCode(0);
+
+        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('eicr_cron_job_saving.json', $updateLogs);
+    }
+
+    public function testEICRCRONJobHandle()
+    {
+        $this->mockUpdateLogHandle();
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('eicr_cron_job_handle.json', $updateLogs);
+
+        $this->assertMailEquals(EICRAttachmentsMail::class, [
+            [
+                'emails' => [
+//                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
+//                    'ingest+coastline@tcwin.co.uk',
+                    'ikabozin@ronasit.com'
+                ],
+                'fixture' => 'eicr_attachments_email.html'
+            ]
+        ]);
     }
 }

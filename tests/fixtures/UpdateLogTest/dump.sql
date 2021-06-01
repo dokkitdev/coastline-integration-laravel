@@ -11,5 +11,6 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
 
 INSERT INTO update_logs(id, original_id, type, handle_status, data) VALUES
   (1, 47085, 'cp12_attachments', 'ready', null),
-  (2, 4375, 'eicr_files_sites', 'ready', '{"uprn": "UPRNVALUE"}');
+  (2, 4375, 'eicr_files_sites', 'ready', '{"uprn": "UPRNVALUE"}'),
+  (3, 4375, 'eicr_cron_job', 'ready', '{"uprn": "UPRNVALUE"}');
 
