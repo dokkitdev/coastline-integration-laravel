@@ -82,8 +82,8 @@ class UpdateLogService extends EntityService
                 ], [
                     'handle_status' => UpdateLog::HANDLE_STATUS_NEW,
                     'data' => [
-                        'name' => Arr::get($site, 'Name'),
-                        'uprn' => Arr::get($customField, 'Value')
+                        'uprn' => Arr::get($customField, 'Value'),
+                        'name' => Arr::get($site, 'Name')
                     ]
                 ]);
             }
