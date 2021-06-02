@@ -102,7 +102,7 @@ class UpdateLogTest extends TestCase
         $this->assertMailEquals(MissingEICRMail::class, [
             [
                 'emails' => [
-                    'ikabozin@ronasit.com'
+                    'coastline.admin@blueflameheat.co.uk'
                 ],
                 'fixture' => 'missing_eicr_email.html'
             ]

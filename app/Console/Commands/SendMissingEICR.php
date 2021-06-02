@@ -14,7 +14,7 @@ class SendMissingEICR extends Command
 
     public function handle()
     {
-        $mail = new MissingEICRMail(['ikabozin@ronasit.com'], []);
+        $mail = new MissingEICRMail(['coastline.admin@blueflameheat.co.uk'], []);
         dispatch(new SendMailJob($mail));
 
         $this->line("Sent");
