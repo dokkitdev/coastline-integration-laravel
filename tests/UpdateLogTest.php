@@ -4,6 +4,7 @@ namespace App\Tests;
 
 use App\Mails\CP12AttachmentsMail;
 use App\Mails\EICRAttachmentsMail;
+use App\Mails\MissingEICRMail;
 use App\Models\UpdateLog;
 use App\Tests\Support\SimproTestTrait;
 
@@ -90,6 +91,20 @@ class UpdateLogTest extends TestCase
                     'ingest+coastline@tcwin.co.uk',
                 ],
                 'fixture' => 'eicr_attachments_email.html'
+            ]
+        ]);
+    }
+
+    public function testSendMissingEICR()
+    {
+        $this->artisan('transactions:send-missing-eicr', [])->assertExitCode(0);
+
+        $this->assertMailEquals(MissingEICRMail::class, [
+            [
+                'emails' => [
+                    'ikabozin@ronasit.com'
+                ],
+                'fixture' => 'missing_eicr_email.html'
             ]
         ]);
     }
