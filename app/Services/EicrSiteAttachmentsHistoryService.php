@@ -42,14 +42,14 @@ class EicrSiteAttachmentsHistoryService extends EntityService
 
         $ifModifiedSince = $history ? Carbon::parse($history['sites_pulled_at'])->startOfDay()->toRfc7231String() : now()->subDay()->startOfDay()->toRfc7231String();
 
-        $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
-            'Customers.ID' => $this->customerId,
-            'columns' => 'ID,Name,CustomFields'
-        ], ['If-Modified-Since' => $ifModifiedSince]);
-
-        $count = 0;
-
         try {
+            $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
+                'Customers.ID' => $this->customerId,
+                'columns' => 'ID,Name,CustomFields'
+            ], ['If-Modified-Since' => $ifModifiedSince]);
+
+            $count = 0;
+
             foreach ($sitePages as $sites) {
                 foreach ($sites as $site) {
                     $count++;
