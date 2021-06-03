@@ -28,3 +28,6 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   (5, 4213, null, 'BookSubcontractorOrderPost', 200, null, '{"PrimaryOrderNumber":"BF100952","SupplierExternalId":"S0452"}',
    '{"PrimaryOrderNumber":"BF100952","SupplierExternalId":"S0452","SupplierName":"Blue Flame - CHL","SubcontractOrderId":29101,"CustomerExternalId":"CHARLES023"}',
    '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null);
+
+INSERT INTO eicr_site_attachments_histories(id, sites_pulled_at, sites_count) VALUES
+  (1, '2018-11-11', 10);

@@ -14,3 +14,6 @@ INSERT INTO update_logs(id, original_id, type, handle_status, data) VALUES
   (2, 4375, 'eicr_files_sites', 'ready', '{"uprn": "UPRNVALUE"}'),
   (3, 4375, 'eicr_cron_job', 'ready', '{"uprn": "UPRNVALUE"}');
 
+INSERT INTO eicr_site_attachments_histories(id, sites_pulled_at, sites_count) VALUES
+  (1, '2018-11-11', 10);
+

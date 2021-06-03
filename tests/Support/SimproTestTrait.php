@@ -215,6 +215,47 @@ trait SimproTestTrait
         ]);
     }
 
+    public function mockEicrSiteAttachmentsHistory()
+    {
+        $this->mockHttpRequestService([
+            [
+                'type' => 'post',
+                'arguments' => $this->getSimproTokenArguments(),
+                'response' => [
+                    'fixture' => 'GetSimproToken_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_sites_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_site_attachments_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_site_attachment_base64file_response_success.json'
+                ]
+            ],
+            [
+                'type' => 'get',
+                'arguments' => $this->getSiteArguments(),
+                'response' => [
+                    'fixture' => 'get_sites_empty_response_success.json'
+                ]
+            ],
+        ]);
+    }
+
     public function mockJobDeletedSuccessRequests()
     {
         $this->mockHttpRequestService([
