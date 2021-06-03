@@ -41,7 +41,7 @@ class SimproHandler extends Command
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->eicrSiteAttachmentsHistoryService = app(EicrSiteAttachmentsHistoryService::class);
 
-        $this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
+        //$this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
 
         $this->updateMOT();
 
