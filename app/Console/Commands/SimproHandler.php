@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
+use App\Services\EicrSiteAttachmentsHistoryService;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
 use App\Services\UpdateLogService;
@@ -18,6 +19,7 @@ use Symfony\Component\HttpFoundation\Response;
  * @property SimproService $simproService
  * @property SimproApiClient $simproApiClient
  * @property ServiceConnectApiClient $serviceConnectApiClient
+ * @property EicrSiteAttachmentsHistoryService $eicrSiteAttachmentsHistoryService
  */
 class SimproHandler extends Command
 {
@@ -29,6 +31,7 @@ class SimproHandler extends Command
     protected $simproApiClient;
     protected $transactionLogService;
     protected $serviceConnectApiClient;
+    protected $eicrSiteAttachmentsHistoryService;
 
     public function handle()
     {
@@ -36,6 +39,9 @@ class SimproHandler extends Command
         $this->simproService = app(SimproService::class);
         $this->simproApiClient = app(SimproApiClient::class);
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
+        $this->eicrSiteAttachmentsHistoryService = app(EicrSiteAttachmentsHistoryService::class);
+
+        $this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
 
         $this->updateMOT();
 

@@ -99,3 +99,6 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "date_triggered": "2019-12-19T15:05:32+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false');
+
+INSERT INTO eicr_site_attachments_histories(id, sites_pulled_at, sites_count) VALUES
+  (1, '2018-11-11', 10);
