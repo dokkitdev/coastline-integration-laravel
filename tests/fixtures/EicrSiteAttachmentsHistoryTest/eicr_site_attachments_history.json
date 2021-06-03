@@ -1,0 +1,16 @@
+[
+    {
+        "id": 1,
+        "sites_pulled_at": "2018-11-10",
+        "sites_count": 10,
+        "created_at": null,
+        "updated_at": null
+    },
+    {
+        "id": 2,
+        "sites_pulled_at": "2018-11-11",
+        "sites_count": 31,
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11"
+    }
+]
