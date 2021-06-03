@@ -88,10 +88,15 @@ class EicrSiteAttachmentsHistoryService extends EntityService
             report($e);
         }
 
-        return $this->repository->create([
-            'sites_pulled_at' => now()->format('Y-m-d'),
-            'sites_count' => $count,
-        ]);
+        try {
+            $this->repository->create([
+                'sites_pulled_at' => now()->format('Y-m-d'),
+                'sites_count' => $count,
+            ]);
+        } catch (Exception $e) {
+            report($e);
+        }
+
     }
 
     protected function filterCustomField($customFields, $customFieldId)
