@@ -49,42 +49,46 @@ class EicrSiteAttachmentsHistoryService extends EntityService
 
         $count = 0;
 
-        foreach ($sitePages as $sites) {
-            foreach ($sites as $site) {
-                $count++;
-                try {
-                    $customField = $this->filterCustomField($site['CustomFields'], 4);
+        try {
+            foreach ($sitePages as $sites) {
+                foreach ($sites as $site) {
+                    $count++;
+                    try {
+                        $customField = $this->filterCustomField($site['CustomFields'], 4);
 
-                    if ($customField && $customField['Value']) {
-                        $siteAttachments = $this->simproClient->getSiteAttachments($this->companyId, $site['ID'], 0);
+                        if ($customField && $customField['Value']) {
+                            $siteAttachments = $this->simproClient->getSiteAttachments($this->companyId, $site['ID'], 0);
 
-                        $attachment = $this->findSiteAttachment($siteAttachments, ['VOID', 'EIC', 'EICR'], $ifModifiedSince);
+                            $attachment = $this->findSiteAttachment($siteAttachments, ['VOID', 'EIC', 'EICR'], $ifModifiedSince);
 
-                        if ($attachment) {
-                            $file = $this->simproClient->downloadSiteAttachment($this->companyId, $site['ID'], $attachment['ID'], 0);
+                            if ($attachment) {
+                                $file = $this->simproClient->downloadSiteAttachment($this->companyId, $site['ID'], $attachment['ID'], 0);
 
-                            $explodedFilename = explode('.', $file['Filename']);
-                            $extension = last($explodedFilename);
-                            $date = Carbon::parse($file['DateAdded'])->format('Ymd');
-                            $name = "{$customField['Value']}-{$date}-EICR.{$extension}";
-                            Storage::put($name, base64_decode($file['Base64Data']));
+                                $explodedFilename = explode('.', $file['Filename']);
+                                $extension = last($explodedFilename);
+                                $date = Carbon::parse($file['DateAdded'])->format('Ymd');
+                                $name = "{$customField['Value']}-{$date}-EICR.{$extension}";
+                                Storage::put($name, base64_decode($file['Base64Data']));
 
-                            $mail = new EICRAttachmentsMail([
-                                'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                                'ingest+coastline@tcwin.co.uk'
-                            ], [
-                                'name' => $name,
-                            ]);
-                            dispatch(new SendMailJob($mail));
+                                $mail = new EICRAttachmentsMail([
+                                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
+                                    'ingest+coastline@tcwin.co.uk'
+                                ], [
+                                    'name' => $name,
+                                ]);
+                                dispatch(new SendMailJob($mail));
+                            }
                         }
+                    } catch (Exception $e) {
+                        report($e);
                     }
-                } catch (Exception $e) {
-                    report($e);
                 }
             }
+        } catch (Exception $e) {
+            report($e);
         }
 
-        $this->repository->create([
+        return $this->repository->create([
             'sites_pulled_at' => now()->format('Y-m-d'),
             'sites_count' => $count,
         ]);
