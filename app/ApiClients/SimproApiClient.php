@@ -104,7 +104,8 @@ class SimproApiClient extends BaseApiClient
     {
         $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/attachments/files/");
         $query = [
-            'pageSize' => 250
+            'pageSize' => 250,
+            'columns' => 'ID,Filename,DateAdded'
         ];
 
         return $this->makeRequest($jobId, 'get', 'GetSiteAttachments', $query, $url);
