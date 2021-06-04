@@ -90,13 +90,12 @@ class EicrSiteAttachmentsHistoryService extends EntityService
 
         try {
             $this->repository->create([
-                'sites_pulled_at' => now()->format('Y-m-d'),
+                'sites_pulled_at' => Carbon::parse($ifModifiedSince)->addDay()->format('Y-m-d'),
                 'sites_count' => $count,
             ]);
         } catch (Exception $e) {
             report($e);
         }
-
     }
 
     protected function filterCustomField($customFields, $customFieldId)
