@@ -40,7 +40,7 @@ class EicrSiteAttachmentsHistoryService extends EntityService
             return true;
         }
 
-        $ifModifiedSince = $history ? Carbon::parse($history['sites_pulled_at'])->startOfDay()->toRfc7231String() : now()->subDay()->startOfDay()->toRfc7231String();
+        $ifModifiedSince = $history ? Carbon::parse($history['sites_pulled_at'])->startOfDay()->rawFormat('D, d M Y H:i:s \G\M\T') : now()->subDay()->startOfDay()->rawFormat('D, d M Y H:i:s \G\M\T');
 
         try {
             $sitePages = $this->simproClient->getAsGenerator("companies/{$this->companyId}/sites/", [
