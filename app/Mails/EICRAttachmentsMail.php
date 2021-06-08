@@ -13,6 +13,8 @@ class EICRAttachmentsMail extends BaseMail
             'emails.eicr_attachments'
         );
 
+        $this->bcc('support@dokkit.co.uk');
+
         $this->attachFromStorage($data['name']);
     }
 }
