@@ -13,6 +13,8 @@ class MissingEICRMail extends BaseMail
             'emails.missing_eicr'
         );
 
+        $this->bcc('support@dokkit.co.uk');
+
         $this->attach('storage/Missing EICR PDFs.csv');
     }
 }

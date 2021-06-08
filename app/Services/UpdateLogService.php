@@ -103,7 +103,21 @@ class UpdateLogService extends EntityService
                 if ($uprn) {
                     $siteAttachments = $this->simproClient->getSiteAttachments($this->companyId, $updateLog['original_id'], 0);
 
-                    $attachment = $this->findSiteAttachment($siteAttachments, ['VOID', 'EIC', 'EICR']);
+                    $attachment = $this->findSiteAttachment($siteAttachments, [
+                        'VOID', 'EIC', 'EICR',
+                        'dpn',
+                        'Elect Certs',
+                        'elec',
+                        'DPN',
+                        'DCN',
+                        'IMN',
+                        'ECR',
+                        'Electrical Cert',
+                        'Electric',
+                        'Cert',
+                        'Certificate',
+                        'Electrical Install',
+                    ]);
 
                     if ($attachment) {
                         $file = $this->simproClient->downloadSiteAttachment($this->companyId, $updateLog['original_id'], $attachment['ID'], 0);
