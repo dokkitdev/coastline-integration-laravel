@@ -133,9 +133,7 @@ class SimproService extends EntityService
     {
         $lowerDescription = Str::lower($job['Description']);
 
-        $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
-
-        return ($costCenterId === self::COST_CENTER_ID) && Str::contains($lowerDescription, 'total loss of heating and/or hot water');
+        return Str::contains($lowerDescription, 'total loss of heating and/or hot water');
     }
 
     public function checkJobsCustomer($data)
