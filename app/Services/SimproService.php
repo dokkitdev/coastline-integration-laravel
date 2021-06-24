@@ -187,9 +187,9 @@ class SimproService extends EntityService
         }
     }
 
-    public function findFile($attachments, $needles)
+    public function findFiles($attachments, $needles)
     {
-        return collect($attachments)->first(function ($attachment) use ($needles) {
+        return collect($attachments)->filter(function ($attachment) use ($needles) {
             $lowerFilename = Str::lower($attachment['Filename']);
 
             return Str::startsWith($lowerFilename, $needles);
@@ -446,21 +446,23 @@ class SimproService extends EntityService
             if ($uprnCustomField && $uprnCustomField['Value']) {
                 $jobAttachments = $this->apiClient->getJobAttachments($companyId, $job['ID']);
 
-                $attachment = $this->findFile($jobAttachments, "record_for_job_no_{$job['ID']}_");
+                $foundAttachments = $this->findFiles($jobAttachments, "record_for_job_no_{$job['ID']}_");
 
-                if ($attachment) {
-                    $file = $this->apiClient->downloadJobAttachment($companyId, $job['ID'], $attachment['ID']);
+                if ($foundAttachments) {
+                    foreach ($foundAttachments as $attachment) {
+                        $file = $this->apiClient->downloadJobAttachment($companyId, $job['ID'], $attachment['ID']);
 
-                    $explodedFilename = explode('.', $file['Filename']);
-                    $extension = last($explodedFilename);
-                    $date = \Illuminate\Support\Carbon::parse($file['DateAdded'])->format('Ymd');
-                    $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
-                    Storage::put($name, base64_decode($file['Base64Data']));
+                        $explodedFilename = explode('.', $file['Filename']);
+                        $extension = last($explodedFilename);
+                        $date = \Illuminate\Support\Carbon::parse($file['DateAdded'])->format('Ymd');
+                        $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
+                        Storage::put($name, base64_decode($file['Base64Data']));
 
-                    $mail = new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
-                        'name' => $name,
-                    ]);
-                    dispatch(new SendMailJob($mail));
+                        $mail = new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
+                            'name' => $name,
+                        ]);
+                        dispatch(new SendMailJob($mail));
+                    }
                 }
             }
         }
