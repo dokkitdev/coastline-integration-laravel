@@ -37,64 +37,64 @@ php_dependencies:
     - docker
     - linux
 
-# tests:
-#   stage: tests
-#   variables:
-#     DB_CONNECTION: pgsql
-#     DB_HOST: postgres
-#     POSTGRES_USER: forge
-#     POSTGRES_DB: forge
-#     POSTGRES_PASSWORD: ""
-#     REDIS_HOST: "redis"
-#     MAIL_DRIVER: log
-#     FILESYSTEM_DRIVER: testing
-#     APP_ENV: testing
-#     APP_DEBUG: "true"
-#     APP_LOG_LEVEL: debug
-#     APP_URL: http://localhost
-#     DATA_COLLECTOR_KEY: coastline-integration-laravel
-#     APP_NAME: Laravel
-#     CP12_JOB_DO: "true"
-#     CP12_JOB_REPARSE: "true"
-#     SIMPRO_JOB_DO: "true"
-#     SIMPRO_ASSET_TYPE_ID: 149
-#     SIMPRO_ASSET_CUSTOM_FIELD_ID: 357
-#     SIMPRO_CUSTOMER_ID: 13107
-#     SIMPRO_WEBHOOK_SECRET: secret
-#     SIMPRO_API_URL: https://enterprise-sandbox-uk.simprosuite.com/
-#     SIMPRO_CLIENT_ID: 3f9f54e78b4adea956c14f6582b5cd
-#     SIMPRO_CLIENT_SECRET: e6acde1064
-#     SIMPRO_GRANT_TYPE: client_credentials
-#     SERVICE_CONNECT_API_URL: https://api-qa-customer.clouddialogs.com/WS-API/
-#     SERVICE_CONNECT_USERNAME: coastline-qa@clouddialogs.com
-#     SERVICE_CONNECT_PASSWORD: b707hy&IZoc$$^hO2xDBv
-#     SERVICE_CONNECT_GRANT_TYPE: password
-#     SENTRY_LARAVEL_DSN: https://4e3fa8d336564f22b957b1498455eb8a@sentry.io/1868301
-#     BLUEFLAME_EMAIL: eshaft@gmail.com
-#     BLUEFLAME_ADMINTEAM_EMAIL: eshaft@gmail.com
-#     BLUEFLAME_CC_EMAIL: eshaft@gmail.com
-#     MAIL_FROM_ADDRESS: hello@example.com
-#     MAIL_FROM_NAME: Coastline Integration App
-#   image: ronasit/php-nginx:7.3
-#   services:
-#     - name: ronasit/postgres:9.6
-#       alias: postgres
-#   artifacts:
-#     paths:
-#     - vendor
-#     expire_in: 1 hour
-#   script:
-#     - composer install
-#     - echo 'APP_KEY=' > .env
-#     - php artisan jwt:secret
-#     - php artisan key:generate
-#     - cp .env .env.testing
-#     - php vendor/bin/phpunit --stop-on-failure ./tests/
-#   after_script:
-#     - cat storage/logs/*.log || true
-#   tags:
-#     - docker
-#     - linux
+tests:
+  stage: tests
+  variables:
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    POSTGRES_USER: forge
+    POSTGRES_DB: forge
+    POSTGRES_PASSWORD: ""
+    REDIS_HOST: "redis"
+    MAIL_DRIVER: log
+    FILESYSTEM_DRIVER: testing
+    APP_ENV: testing
+    APP_DEBUG: "true"
+    APP_LOG_LEVEL: debug
+    APP_URL: http://localhost
+    DATA_COLLECTOR_KEY: coastline-integration-laravel
+    APP_NAME: Laravel
+    CP12_JOB_DO: "true"
+    CP12_JOB_REPARSE: "true"
+    SIMPRO_JOB_DO: "true"
+    SIMPRO_ASSET_TYPE_ID: 149
+    SIMPRO_ASSET_CUSTOM_FIELD_ID: 357
+    SIMPRO_CUSTOMER_ID: 13107
+    SIMPRO_WEBHOOK_SECRET: secret
+    SIMPRO_API_URL: https://enterprise-sandbox-uk.simprosuite.com/
+    SIMPRO_CLIENT_ID: 3f9f54e78b4adea956c14f6582b5cd
+    SIMPRO_CLIENT_SECRET: e6acde1064
+    SIMPRO_GRANT_TYPE: client_credentials
+    SERVICE_CONNECT_API_URL: https://api-qa-customer.clouddialogs.com/WS-API/
+    SERVICE_CONNECT_USERNAME: coastline-qa@clouddialogs.com
+    SERVICE_CONNECT_PASSWORD: b707hy&IZoc$$^hO2xDBv
+    SERVICE_CONNECT_GRANT_TYPE: password
+    SENTRY_LARAVEL_DSN: https://4e3fa8d336564f22b957b1498455eb8a@sentry.io/1868301
+    BLUEFLAME_EMAIL: eshaft@gmail.com
+    BLUEFLAME_ADMINTEAM_EMAIL: eshaft@gmail.com
+    BLUEFLAME_CC_EMAIL: eshaft@gmail.com
+    MAIL_FROM_ADDRESS: hello@example.com
+    MAIL_FROM_NAME: Coastline Integration App
+  image: ronasit/php-nginx:7.3
+  services:
+    - name: ronasit/postgres:9.6
+      alias: postgres
+  artifacts:
+    paths:
+    - vendor
+    expire_in: 1 hour
+  script:
+    - composer install
+    - echo 'APP_KEY=' > .env
+    - php artisan jwt:secret
+    - php artisan key:generate
+    - cp .env .env.testing
+    - php vendor/bin/phpunit --stop-on-failure ./tests/
+  after_script:
+    - cat storage/logs/*.log || true
+  tags:
+    - docker
+    - linux
 
 deploy:
   extends: .deploy
