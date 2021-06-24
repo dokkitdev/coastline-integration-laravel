@@ -264,21 +264,23 @@ class UpdateLogService extends EntityService
                     if ($uprnCustomField && $uprnCustomField['Value']) {
                         $jobAttachments = $this->simproClient->getJobAttachments($this->companyId, $job['ID']);
 
-                        $attachment = $this->simproService->findFile($jobAttachments, "record_for_job_no_{$job['ID']}_");
+                        $foundAttachments = $this->simproService->findFiles($jobAttachments, "record_for_job_no_{$job['ID']}_");
 
-                        if ($attachment) {
-                            $file = $this->simproClient->downloadJobAttachment($this->companyId, $job['ID'], $attachment['ID']);
+                        if ($foundAttachments) {
+                            foreach ($foundAttachments as $attachment) {
+                                $file = $this->simproClient->downloadJobAttachment($this->companyId, $job['ID'], $attachment['ID']);
 
-                            $explodedFilename = explode('.', $file['Filename']);
-                            $extension = last($explodedFilename);
-                            $date = Carbon::parse($file['DateAdded'])->format('Ymd');
-                            $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
-                            Storage::put($name, base64_decode($file['Base64Data']));
+                                $explodedFilename = explode('.', $file['Filename']);
+                                $extension = last($explodedFilename);
+                                $date = Carbon::parse($file['DateAdded'])->format('Ymd');
+                                $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
+                                Storage::put($name, base64_decode($file['Base64Data']));
 
-                            $mail = new CP12AttachmentsMail(['customer.satisfactionsurvey@coastlinehousing.co.uk'], [
-                                'name' => $name,
-                            ]);
-                            dispatch(new SendMailJob($mail));
+                                $mail = new CP12AttachmentsMail(['customer.satisfactionsurvey@coastlinehousing.co.uk'], [
+                                    'name' => $name,
+                                ]);
+                                dispatch(new SendMailJob($mail));
+                            }
 
                             $isSent = true;
                         }
