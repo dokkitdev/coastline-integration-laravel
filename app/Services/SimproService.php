@@ -155,7 +155,7 @@ class SimproService extends EntityService
             if ($data['response']['ID'] === 'job.created') {
                 if ($this->checkJobDescription($job)) {
                     $this->apiClient->patchJob($companyId, $jobId, [
-                        'Tags' => [108]
+                        'Tags' => [110]
                     ]);
                 }
             }
