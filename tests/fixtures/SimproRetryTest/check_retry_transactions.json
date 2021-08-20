@@ -135,6 +135,33 @@
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
+            "Tags": [
+                108
+            ]
+        },
+        "response": {
+            "errors": [
+                {
+                    "path": null,
+                    "message": "This job is currently opened by Christopher Hughes . Please try again later",
+                    "value": null
+                }
+            ]
+        },
+        "status": 422,
+        "date": null,
+        "handler": "PatchJob",
+        "created_at": "2018-11-05 10:40:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": "false",
+        "cp12_job_result": null
+    },
+    {
+        "id": 7,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
             "grant_type": "client_credentials",
             "client_id": "3f9f54e78b4adea956c14f6582b5cd",
             "client_secret": "e6acde1064"
@@ -155,7 +182,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 7,
+        "id": 8,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -172,7 +199,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 8,
+        "id": 9,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -197,7 +224,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 9,
+        "id": 10,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -222,7 +249,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 10,
+        "id": 11,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -248,7 +275,7 @@
         "cp12_job_result": null
     },
     {
-        "id": 11,
+        "id": 12,
         "job_id": 4213,
         "service_connect_id": null,
         "request": {
@@ -262,6 +289,25 @@
         "status": 200,
         "date": "2019-12-24 10:06:13",
         "handler": "SalesOrderPatch",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 13,
+        "job_id": 4213,
+        "service_connect_id": null,
+        "request": {
+            "Tags": [
+                108
+            ]
+        },
+        "response": "No Content",
+        "status": 204,
+        "date": "2019-12-23 16:15:55",
+        "handler": "PatchJob",
         "created_at": "2018-11-11 11:11:11",
         "updated_at": "2018-11-11 11:11:11",
         "handle_status": null,
