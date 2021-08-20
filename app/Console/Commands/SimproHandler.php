@@ -166,21 +166,27 @@ class SimproHandler extends Command
                 $jobId = $transactionLog['job_id'];
 
                 if ($transactionLog['handler'] === 'PatchJob') {
-                    $result = $this->simproApiClient->patchJob($companyId, $jobId, [
-                        'OrderNo' => $transactionLog['request']['OrderNo'],
-                    ]);
-
-                    if (empty($result)) {
-                        $log = $this->transactionLogService->first([
-                            'job_id' => $jobId,
-                            'handler' => 'BookSubcontractorOrderPost',
-                            'status' => Response::HTTP_OK
+                    if (Arr::has($transactionLog, 'request.OrderNo')) {
+                        $result = $this->simproApiClient->patchJob($companyId, $jobId, [
+                            'OrderNo' => $transactionLog['request']['OrderNo'],
                         ]);
 
-                        $value = Arr::get($log, 'response.SubcontractOrderId');
-                        if ($value) {
-                            $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, 10, $value);
+                        if (empty($result)) {
+                            $log = $this->transactionLogService->first([
+                                'job_id' => $jobId,
+                                'handler' => 'BookSubcontractorOrderPost',
+                                'status' => Response::HTTP_OK
+                            ]);
+
+                            $value = Arr::get($log, 'response.SubcontractOrderId');
+                            if ($value) {
+                                $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, 10, $value);
+                            }
                         }
+                    } else {
+                        $result = $this->simproApiClient->patchJob($companyId, $jobId, [
+                            'Tags' => $transactionLog['request']['Tags'],
+                        ]);
                     }
                 }
 
