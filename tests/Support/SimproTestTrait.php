@@ -1212,7 +1212,24 @@ trait SimproTestTrait
                 'response' => [
                     'fixture' => 'SalesOrderPatch_response_success.json'
                 ]
-            ]
+            ],
+            [
+                'type' => 'patch',
+                'arguments' => [
+                    $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/api/v1.0/companies/2/jobs/4213'),
+                    $this->equalTo([
+                        'Tags' => [108],
+                    ]),
+                    $this->equalTo([
+                        'Accept' => 'application/json',
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1',
+                    ])
+                ],
+                'response' => [
+                    'fixture' => 'PatchJob_response_success.json'
+                ]
+            ],
         ]);
     }
 
