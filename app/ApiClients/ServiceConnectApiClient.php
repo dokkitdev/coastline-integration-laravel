@@ -28,6 +28,7 @@ class ServiceConnectApiClient extends BaseApiClient
         'COSTCATEGORY-1001' => 'BLF024',
         'COSTCATEGORY-1810' => 'BLF020',
         'COSTCATEGORY-1067' => 'BLF013',
+        'COSTCATEGORY-1066' => 'BLF020',
     ];
 
     public function salesOrderPost($job, $site, $jobId)
