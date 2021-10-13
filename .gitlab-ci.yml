@@ -142,6 +142,7 @@ deploy_staging:
 
 deploy_production:
   extends: .deploy_ansible
+  image: projects.ronasit.com:4567/docker/ssh:mitogen-2.8
   environment:
     name: "production"
     url: https://api.bfcannon.co.uk
