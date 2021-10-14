@@ -438,7 +438,7 @@ class SimproService extends EntityService
 
     protected function sendCP12Attachment($job, $site, $companyId)
     {
-        $costCenter = $this->filterCP12CostCenter($job['Sections']);
+        $costCenter = $this->filterCostCenterForSendingAttachments($job['Sections']);
 
         if ($costCenter) {
             $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
@@ -564,6 +564,13 @@ class SimproService extends EntityService
     {
         return collect($jobSections)->first(function ($value) {
             return Arr::get($value, 'CostCenters.0.CostCenter.ID') === 56;
+        });
+    }
+
+    protected function filterCostCenterForSendingAttachments($jobSections)
+    {
+        return collect($jobSections)->first(function ($value) {
+            return in_array(Arr::get($value, 'CostCenters.0.CostCenter.ID'), [56, 91]);
         });
     }
 
