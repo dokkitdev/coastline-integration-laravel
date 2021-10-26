@@ -76,7 +76,11 @@ class SimproService extends EntityService
             $lastServiceDate = $lastServiceDateCustomField['Value'];
             if ($this->isCP12Job($job, $lastTestDate, $lastServiceDate)) {
                 $status = true;
-                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate);
+
+                $lastYearsMOTDateCustomField = $this->getLastYearsMOTDate($asset['CustomFields']);
+                $lastYearsMOTDate = Arr::get($lastYearsMOTDateCustomField, 'Value');
+
+                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate);
             } else {
                 $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId);
             }
@@ -618,18 +622,18 @@ class SimproService extends EntityService
         }
     }
 
-    protected function getServiceDate($lastTestDateString, $lastServiceDateString, $serviceLevelId)
+    protected function getServiceDate($lastTestDateString, $lastServiceDateString, $serviceLevelId, $lastYearsMOTDateString)
     {
         $lastTestDate = Carbon::createFromFormat('Y-m-d', $lastTestDateString);
 
         $months = $this->getServiceLevelMonths($serviceLevelId);
 
-        if (!empty($lastServiceDateString)) {
-            $startServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(10);
-            $finishServicePeriod = Carbon::createFromFormat('Y-m-d', $lastServiceDateString)->addMonths(12);
+        if (!empty($lastYearsMOTDateString)) {
+            $startServicePeriod = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString)->addMonths(10);
+            $finishServicePeriod = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString)->addMonths(12);
 
             if ($lastTestDate->between($startServicePeriod, $finishServicePeriod)) {
-                $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastServiceDateString);
+                $lastServiceDate = Carbon::createFromFormat('Y-m-d', $lastYearsMOTDateString);
                 $serviceDate = $lastServiceDate->addMonths(2 * $months);
             } else {
                 $serviceDate = $lastTestDate->addMonths($months);
@@ -675,6 +679,13 @@ class SimproService extends EntityService
         });
     }
 
+    protected function getLastYearsMOTDate($assetCustomFields)
+    {
+        return collect($assetCustomFields)->first(function ($value) {
+            return $value['CustomField']['ID'] == config('app.simpro_asset_mot_custom_field_id');
+        });
+    }
+
     protected function isCP12Job($job, $lastTestDate, $lastServiceDate)
     {
         $customField = $this->filterCP12CustomField($job['CustomFields']);
@@ -689,11 +700,11 @@ class SimproService extends EntityService
             ($lastTestDate !== $lastServiceDate);
     }
 
-    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate)
+    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate)
     {
         $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
 
-        $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId);
+        $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId, $lastYearsMOTDate);
         $lastYearsMOTDateString = Carbon::createFromFormat('Y-m-d', $serviceDate->format('Y-m-d'))
             ->subYear()->format('Y-m-d');
         $customFieldId = $this->getCP12CustomFieldId($job);
