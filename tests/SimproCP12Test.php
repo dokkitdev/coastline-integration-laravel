@@ -20,6 +20,17 @@ class SimproCP12Test extends TestCase
         $this->assertEqualsFixture('cp_12_job_updated.json', $transactionLog);
     }
 
+    public function testJobUpdatedNoTest()
+    {
+        $this->mockCP12JobUpdatedRequests(true);
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
+
+        $this->assertEqualsFixture('cp_12_job_updated_no_test_job.json', $transactionLog);
+    }
+
     public function testJobUpdatedWithoutJob()
     {
         $this->mockCP12JobUpdatedWithoutJobRequests();

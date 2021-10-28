@@ -255,7 +255,7 @@ trait SimproCP12TestTrait
         ]);
     }
 
-    public function mockCP12JobUpdatedRequests()
+    public function mockCP12JobUpdatedRequests($noTest = false)
     {
         $this->mockHttpRequestService([
             [
@@ -323,7 +323,7 @@ trait SimproCP12TestTrait
                     ])
                 ],
                 'response' => [
-                    'fixture' => 'GetAsset_success.json'
+                    'fixture' => $noTest ? 'GetAsset_success_no_test.json' : 'GetAsset_success.json'
                 ]
             ],
             [
