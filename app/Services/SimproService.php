@@ -69,7 +69,25 @@ class SimproService extends EntityService
 
         $status = false;
 
-        collect($assets)->each(function ($asset) use ($companyId, $jobId, $siteId, $job, $data, &$status) {
+        $collectedAssets = collect($assets);
+
+        $noTestJob = false;
+
+        $collectedAssets->each(function ($asset) use (&$noTestJob, $data) {
+            if (Arr::get($asset, 'LastTest.Result') === 'No Test') {
+                $this->transactionLogService->repository->update($data['id'], [
+                    'cp12_job_result' => ['error' => 'No Test job']
+                ]);
+
+                $noTestJob = true;
+            }
+        });
+
+        if ($noTestJob) {
+            return false;
+        }
+
+        $collectedAssets->each(function ($asset) use ($companyId, $jobId, $siteId, $job, $data, &$status) {
             $lastTestDate = $asset['LastTest']['Date'];
             $assetId = $asset['ID'];
             $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
