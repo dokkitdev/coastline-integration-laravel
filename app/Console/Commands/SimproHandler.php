@@ -53,7 +53,9 @@ class SimproHandler extends Command
 
         $this->processing('job.created', 'response.reference.jobID');
 
-        $this->processing('job.updated', 'id');
+        $this->processing('job.status', 'id');
+
+        $this->processing('job.stage.invoiced', 'id');
 
         $this->processing('job.deleted', 'response.reference.jobID');
 
@@ -109,7 +111,10 @@ class SimproHandler extends Command
         $webhooks->sortBy($sortBy)
             ->each(function ($transactionLog) use ($action) {
                 try {
-                    if (($action === 'job.updated') && empty($transactionLog['cp12_job'])) {
+                    if (
+                        (($action === 'job.status') || ($action === 'job.stage.invoiced')) &&
+                        empty($transactionLog['cp12_job'])
+                    ) {
                         $result = $this->simproService->doCP12Job($transactionLog);
 
                         $transactionStatus = ($result) ? TransactionLogService::CP12_JOB_SUCCESS : TransactionLogService::CP12_JOB_FALSE;
