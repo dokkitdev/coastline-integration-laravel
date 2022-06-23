@@ -197,7 +197,8 @@ class SimproService extends EntityService
             case 'job.created':
                 $this->jobCreated($data);
                 break;
-            case 'job.updated':
+            case 'job.status':
+            case 'job.stage.invoiced':
                 $this->jobUpdated($data);
                 break;
             case 'job.deleted':

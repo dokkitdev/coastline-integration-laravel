@@ -57,16 +57,11 @@
         "service_connect_id": null,
         "request": null,
         "response": {
-            "ID": "job.updated",
-            "build": "enterprise-sandbox-uk.simprosuite.com",
-            "description": "Job #4213 has been updated.",
-            "name": "Job",
-            "action": "updated",
+            "ID": "job.status",
             "reference": {
                 "companyID": 2,
                 "jobID": 4213
-            },
-            "date_triggered": "2019-12-19T15:05:32+00:00"
+            }
         },
         "status": 200,
         "date": null,
@@ -93,16 +88,11 @@
         "service_connect_id": null,
         "request": null,
         "response": {
-            "ID": "job.updated",
-            "build": "enterprise-sandbox-uk.simprosuite.com",
-            "description": "Job #46974 has been updated.",
-            "name": "Job",
-            "action": "updated",
+            "ID": "job.stage.invoiced",
             "reference": {
                 "companyID": 2,
                 "jobID": 46974
-            },
-            "date_triggered": "2019-12-19T15:05:32+00:00"
+            }
         },
         "status": 200,
         "date": null,
