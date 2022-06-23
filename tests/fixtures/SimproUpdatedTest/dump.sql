@@ -41,44 +41,29 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'success', 'success'),
   (6, 4213, null, 'SimproWebhook', 200, null, null,
   '{
-        "ID": "job.updated",
-        "build": "enterprise-sandbox-uk.simprosuite.com",
-        "description": "Job #4213 has been updated.",
-        "name": "Job",
-        "action": "updated",
+        "ID": "job.status",
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        },
-        "date_triggered": "2019-12-19T15:05:32+00:00"
+        }
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
   (7, 0, null, 'SimproWebhook', 200, null, null,
   '{
-        "ID": "job.updated",
-        "build": "enterprise-sandbox-uk.simprosuite.com",
-        "description": "Job #4213 has been updated.",
-        "name": "Job",
-        "action": "updated",
+        "ID": "job.status",
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        },
-        "date_triggered": "2019-12-19T15:05:32+00:00"
+        }
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
   (8, 42777, null, 'SimproWebhook', 200, null, null,
   '{
-        "ID": "job.updated",
-        "build": "enterprise-sandbox-uk.simprosuite.com",
-        "description": "Job #42777 has been updated.",
-        "name": "Job",
-        "action": "updated",
+        "ID": "job.stage.invoiced",
         "reference": {
             "companyID": 2,
             "jobID": 42777
-        },
-        "date_triggered": "2019-12-19T15:05:32+00:00"
+        }
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
   (9, 4213, null, 'BookSubcontractorOrderPatch', 200, '2018-11-11 11:11:11',
@@ -87,16 +72,11 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null),
   (10, 4213, null, 'SimproWebhook', 200, null, null,
   '{
-        "ID": "job.updated",
-        "build": "enterprise-sandbox-uk.simprosuite.com",
-        "description": "Job #4213 has been updated.",
-        "name": "Job",
-        "action": "updated",
+        "ID": "job.stage.invoiced",
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        },
-        "date_triggered": "2019-12-19T15:05:32+00:00"
+        }
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false');
 
