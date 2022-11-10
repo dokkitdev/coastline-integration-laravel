@@ -36,6 +36,8 @@ return [
         'ingest+coastline@tcwin.co.uk'
     ],
 
+    'post_audit_attachments_emails' => explode(',', env('POST_AUDIT_ATTACHMENTS_EMAILS', 'ingest+coastline@tcwin.co.uk,customer.satisfactionsurvey@coastlinehousing.co.uk')),
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
