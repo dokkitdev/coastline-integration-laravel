@@ -335,7 +335,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId)
+    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered = null)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
@@ -459,6 +459,25 @@ class SimproService extends EntityService
         }
     }
 
+    protected function persistAttachments($simproJobId, $simproCompanyId, $fileNamePattern, $changeFileNameCallback)
+    {
+        $jobAttachments = $this->apiClient->getJobAttachments($simproCompanyId, $simproJobId);
+
+        $foundAttachments = $this->findFiles($jobAttachments, $fileNamePattern);
+
+        if ($foundAttachments) {
+            foreach ($foundAttachments as $attachment) {
+                $file = $this->apiClient->downloadJobAttachment($simproCompanyId, $simproJobId, $attachment['ID']);
+
+                $fileName = $changeFileNameCallback($file);
+
+                Storage::put($fileName, base64_decode($file['Base64Data']));
+
+                yield $fileName;
+            }
+        }
+    }
+
     protected function sendCP12Attachment($job, $site, $companyId)
     {
         $costCenter = $this->filterCostCenterForSendingAttachments($job['Sections']);
@@ -467,25 +486,26 @@ class SimproService extends EntityService
             $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
 
             if ($uprnCustomField && $uprnCustomField['Value']) {
-                $jobAttachments = $this->apiClient->getJobAttachments($companyId, $job['ID']);
-
-                $foundAttachments = $this->findFiles($jobAttachments, "record_for_job_no_{$job['ID']}_");
-
-                if ($foundAttachments) {
-                    foreach ($foundAttachments as $attachment) {
-                        $file = $this->apiClient->downloadJobAttachment($companyId, $job['ID'], $attachment['ID']);
-
-                        $explodedFilename = explode('.', $file['Filename']);
+                $persistedFileNames = $this->persistAttachments(
+                    $job['ID'],
+                    $companyId,
+                    "record_for_job_no_{$job['ID']}_",
+                    function ($simproFile) use ($uprnCustomField) {
+                        $explodedFilename = explode('.', $simproFile['Filename']);
                         $extension = last($explodedFilename);
-                        $date = \Illuminate\Support\Carbon::parse($file['DateAdded'])->format('Ymd');
-                        $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
-                        Storage::put($name, base64_decode($file['Base64Data']));
-
-                        $mail = new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
-                            'name' => $name,
-                        ]);
-                        dispatch(new SendMailJob($mail));
+                        $date = \Illuminate\Support\Carbon::parse($simproFile['DateAdded'])->format('Ymd');
+                        return "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
                     }
+                );
+
+                foreach ($persistedFileNames as $fileName) {
+                    dispatch(
+                        new SendMailJob(
+                            new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
+                                'name' => $fileName,
+                            ])
+                        )
+                    );
                 }
             }
         }
