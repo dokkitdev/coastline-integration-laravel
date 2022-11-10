@@ -45,7 +45,8 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        }
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
   (7, 0, null, 'SimproWebhook', 200, null, null,
@@ -54,29 +55,42 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        }
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
-  (8, 42777, null, 'SimproWebhook', 200, null, null,
+  (8, 4213, null, 'SimproWebhook', 200, null, null,
+   '{
+         "ID": "job.status",
+         "reference": {
+             "companyID": 2,
+             "jobID": 4213
+         },
+         "date_triggered": "2019-12-18T12:35:47+00:00"
+   }',
+   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
+  (9, 42777, null, 'SimproWebhook', 200, null, null,
   '{
         "ID": "job.stage.invoiced",
         "reference": {
             "companyID": 2,
             "jobID": 42777
-        }
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false'),
-  (9, 4213, null, 'BookSubcontractorOrderPatch', 200, '2018-11-11 11:11:11',
+  (10, 4213, null, 'BookSubcontractorOrderPatch', 200, '2018-11-11 11:11:11',
   '{"PrimaryOrderNumber":"BF58456","SubcontractOrderId":"10511","CustomerExternalId":"HENSHORB01","CategoryExternalId":"02 Appointment made","Comments":"02 Appointment made"}',
   '{"PrimaryOrderNumber":"BF58456","SubcontractOrderId":10511,"CustomerExternalId":"HENSHORB01","CategoryExternalId":"02 Appointment made","Comments":"02 Appointment made","Codes":[]}',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null),
-  (10, 4213, null, 'SimproWebhook', 200, null, null,
+  (11, 4213, null, 'SimproWebhook', 200, null, null,
   '{
         "ID": "job.stage.invoiced",
         "reference": {
             "companyID": 2,
             "jobID": 4213
-        }
+        },
+        "date_triggered": "2019-12-18T12:35:47+00:00"
   }',
   '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'new', 'false');
 

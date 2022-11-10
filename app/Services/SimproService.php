@@ -9,6 +9,7 @@ use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use App\Jobs\SendMailJob;
 use App\Mails\CP12AttachmentsMail;
+use App\Mails\PostAuditAttachmentsEmail;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -27,6 +28,7 @@ class SimproService extends EntityService
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
     const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
+    const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
     const COST_CENTER_ID = 43;
 
     protected $apiClient;
@@ -294,6 +296,7 @@ class SimproService extends EntityService
     {
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
+        $dateTriggered = Carbon::parse($data['response']['date_triggered']);
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
@@ -312,7 +315,7 @@ class SimproService extends EntityService
         $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
         if ($this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])) {
-            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId);
+            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered);
         }
     }
 
@@ -335,7 +338,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId)
+    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered = null)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
@@ -419,6 +422,10 @@ class SimproService extends EntityService
             ]
         ];
 
+        if (isset($dateTriggered) && in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
+            $this->sendPostAuditAttachments($jobId, $companyId, $uprnCustomField['Value'], $dateTriggered);
+        }
+
         if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
             if ($categoryExternalId === '07 Ready To Invoice') {
                 try {
@@ -459,6 +466,47 @@ class SimproService extends EntityService
         }
     }
 
+    protected function persistAttachments($simproJobId, $simproCompanyId, $fileNamePattern, $changeFileNameCallback)
+    {
+        $jobAttachments = $this->apiClient->getJobAttachments($simproCompanyId, $simproJobId);
+
+        $foundAttachments = $this->findFiles($jobAttachments, $fileNamePattern);
+
+        if ($foundAttachments) {
+            foreach ($foundAttachments as $attachment) {
+                $file = $this->apiClient->downloadJobAttachment($simproCompanyId, $simproJobId, $attachment['ID']);
+
+                $fileName = $changeFileNameCallback($file);
+
+                Storage::put($fileName, base64_decode($file['Base64Data']));
+
+                yield $fileName;
+            }
+        }
+    }
+
+    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprn, $webhookDateTriggered)
+    {
+        $persistedFileNames = $this->persistAttachments(
+            $simproJobId,
+            $simproCompanyId,
+            "{$simproJobId} qa questionnaire-{$webhookDateTriggered->format('Ymd')}",
+            function ($simproFile) use ($siteUprn) {
+                return "{$siteUprn} {$simproFile['Filename']}";
+            }
+        );
+
+        foreach ($persistedFileNames as $fileName) {
+            dispatch(
+                new SendMailJob(
+                    new PostAuditAttachmentsEmail(config('app.post_audit_attachments_emails'), [
+                        'name' => $fileName,
+                    ])
+                )
+            );
+        }
+    }
+
     protected function sendCP12Attachment($job, $site, $companyId)
     {
         $costCenter = $this->filterCostCenterForSendingAttachments($job['Sections']);
@@ -467,25 +515,26 @@ class SimproService extends EntityService
             $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
 
             if ($uprnCustomField && $uprnCustomField['Value']) {
-                $jobAttachments = $this->apiClient->getJobAttachments($companyId, $job['ID']);
-
-                $foundAttachments = $this->findFiles($jobAttachments, "record_for_job_no_{$job['ID']}_");
-
-                if ($foundAttachments) {
-                    foreach ($foundAttachments as $attachment) {
-                        $file = $this->apiClient->downloadJobAttachment($companyId, $job['ID'], $attachment['ID']);
-
-                        $explodedFilename = explode('.', $file['Filename']);
+                $persistedFileNames = $this->persistAttachments(
+                    $job['ID'],
+                    $companyId,
+                    "record_for_job_no_{$job['ID']}_",
+                    function ($simproFile) use ($uprnCustomField) {
+                        $explodedFilename = explode('.', $simproFile['Filename']);
                         $extension = last($explodedFilename);
-                        $date = \Illuminate\Support\Carbon::parse($file['DateAdded'])->format('Ymd');
-                        $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
-                        Storage::put($name, base64_decode($file['Base64Data']));
-
-                        $mail = new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
-                            'name' => $name,
-                        ]);
-                        dispatch(new SendMailJob($mail));
+                        $date = \Illuminate\Support\Carbon::parse($simproFile['DateAdded'])->format('Ymd');
+                        return "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
                     }
+                );
+
+                foreach ($persistedFileNames as $fileName) {
+                    dispatch(
+                        new SendMailJob(
+                            new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
+                                'name' => $fileName,
+                            ])
+                        )
+                    );
                 }
             }
         }
