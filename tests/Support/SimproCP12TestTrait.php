@@ -75,8 +75,8 @@ trait SimproCP12TestTrait
                     $this->equalTo('https://enterprise-sandbox-uk.simprosuite.com/oauth2/token'),
                     $this->equalTo([
                         'grant_type' => 'client_credentials',
-                        'client_id' => '3f9f54e78b4adea956c14f6582b5cd',
-                        'client_secret' => 'e6acde1064',
+                        'client_id' => 'fake_simpro_client_id',
+                        'client_secret' => 'fake_simpro_client_secret',
                     ]),
                     $this->equalTo([
                         'Accept' => 'application/json',

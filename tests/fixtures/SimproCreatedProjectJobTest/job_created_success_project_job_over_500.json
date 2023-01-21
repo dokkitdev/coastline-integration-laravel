@@ -3779,8 +3779,8 @@
         "service_connect_id": null,
         "request": {
             "grant_type": "client_credentials",
-            "client_id": "3f9f54e78b4adea956c14f6582b5cd",
-            "client_secret": "e6acde1064"
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
         },
         "response": {
             "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",
@@ -5064,8 +5064,8 @@
         "service_connect_id": null,
         "request": {
             "grant_type": "client_credentials",
-            "client_id": "3f9f54e78b4adea956c14f6582b5cd",
-            "client_secret": "e6acde1064"
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
         },
         "response": {
             "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",

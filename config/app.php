@@ -15,15 +15,15 @@ return [
     'simpro_job_do' => env('SIMPRO_JOB_DO', false),
     'do_mot_update' => env('DO_MOT_UPDATE', true),
 
-    'simpro_api_url' => env('SIMPRO_API_URL'),
-    'simpro_client_id' => env('SIMPRO_CLIENT_ID'),
-    'simpro_client_secret' => env('SIMPRO_CLIENT_SECRET'),
-    'simpro_grant_type' => env('SIMPRO_GRANT_TYPE'),
+    'simpro_api_url' => env('SIMPRO_API_URL', 'https://fake.simro.api.url/'),
+    'simpro_client_id' => env('SIMPRO_CLIENT_ID', 'fake_simpro_client_id'),
+    'simpro_client_secret' => env('SIMPRO_CLIENT_SECRET', 'fake_simpro_client_secret'),
+    'simpro_grant_type' => env('SIMPRO_GRANT_TYPE', 'client_credentials'),
 
-    'service_connect_api_url' => env('SERVICE_CONNECT_API_URL'),
-    'service_connect_username' => env('SERVICE_CONNECT_USERNAME'),
-    'service_connect_password' => env('SERVICE_CONNECT_PASSWORD'),
-    'service_connect_grant_type' => env('SERVICE_CONNECT_GRANT_TYPE'),
+    'service_connect_api_url' => env('SERVICE_CONNECT_API_URL', 'https://fake.service.connect.api.url/WS-API/'),
+    'service_connect_username' => env('SERVICE_CONNECT_USERNAME', 'fake_service_connect_username'),
+    'service_connect_password' => env('SERVICE_CONNECT_PASSWORD', 'fake_service_connect_password'),
+    'service_connect_grant_type' => env('SERVICE_CONNECT_GRANT_TYPE', 'password'),
 
     'blueflame_email' => env('BLUEFLAME_EMAIL'),
     'blueflame_cc_email' => env('BLUEFLAME_CC_EMAIL'),
