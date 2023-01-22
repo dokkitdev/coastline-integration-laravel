@@ -1,0 +1,10 @@
+{
+    "App\\Mails\\CP12AttachmentsMail": [
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk"
+            ],
+            "fixture": "cp12_attachment_handle/cp12_attachments_email.html"
+        }
+    ]
+}

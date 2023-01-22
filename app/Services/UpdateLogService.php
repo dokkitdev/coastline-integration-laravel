@@ -13,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use PHPUnit\Framework\ExpectationFailedException;
 use RonasIT\Support\Services\EntityService;
 
 /**
@@ -148,6 +149,9 @@ class UpdateLogService extends EntityService
                 ]);
             } catch (Exception $e) {
                 $this->error($updateLog['id'], $e);
+                if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                    throw $e;
+                }
             }
         }
     }
@@ -216,6 +220,9 @@ class UpdateLogService extends EntityService
                 ]);
             } catch (Exception $e) {
                 $this->error($updateLog['id'], $e);
+                if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                    throw $e;
+                }
             }
         }
     }
@@ -295,6 +302,9 @@ class UpdateLogService extends EntityService
                 ]);
             } catch (Exception $e) {
                 $this->error($updateLog['id'], $e);
+                if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                    throw $e;
+                }
             }
         }
     }

@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Exception;
 use Illuminate\Support\Arr;
+use PHPUnit\Framework\ExpectationFailedException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -124,6 +125,9 @@ class SimproHandler extends Command
                         ]);
                     }
                 } catch (Exception $e) {
+                    if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                        throw $e;
+                    }
                     report($e);
                     $this->transactionLogService->update($transactionLog->id, [
                         'cp12_job' => TransactionLogService::CP12_JOB_ERROR,
@@ -148,6 +152,9 @@ class SimproHandler extends Command
                         }
 
                     } catch (Exception $e) {
+                        if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                            throw $e;
+                        }
                         report($e);
                         $this->transactionLogService->update($transactionLog->id, [
                             'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
@@ -214,6 +221,9 @@ class SimproHandler extends Command
                     ]);
                 }
             } catch (Exception $e) {
+                if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
+                    throw $e;
+                }
                 report($e);
             }
         });

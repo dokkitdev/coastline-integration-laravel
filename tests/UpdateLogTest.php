@@ -2,110 +2,71 @@
 
 namespace App\Tests;
 
-use App\Mails\CP12AttachmentsMail;
-use App\Mails\EICRAttachmentsMail;
-use App\Mails\MissingEICRMail;
-use App\Models\UpdateLog;
-use App\Tests\Support\SimproTestTrait;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class UpdateLogTest extends TestCase
 {
-    use SimproTestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testCP12AttachmentsSaving()
+    protected static $originUpdateLogsState;
+
+    public function setUp(): void
     {
-        $this->mockCP12AttachmentsSaving();
+        parent::setUp();
 
-        $this->artisan('transactions:save-to-update-log cp12_attachments', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('cp12_attachments_saving.json', $updateLogs);
+        self::$originUpdateLogsState = self::$originUpdateLogsState ?? $this->getDataSet('update_logs');
     }
 
-    public function testCP12AttachmentsHandle()
+    public function getTestUpdateLogTest()
     {
-        $this->mockUpdateLogHandle();
-
-        $this->artisan('simpro:handle', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('cp12_attachments_handle.json', $updateLogs);
-
-        $this->assertMailEquals(CP12AttachmentsMail::class, [
+        return [
             [
-                'emails' => 'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                'fixture' => 'cp12_attachments_email.html'
-            ]
-        ]);
-    }
-
-    public function testEICRFilesSitesSaving()
-    {
-        $this->mockEICRFilesSitesSaving();
-
-        $this->artisan('transactions:save-to-update-log eicr_files_sites', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('eicr_files_sites_saving.json', $updateLogs);
-    }
-
-    public function testEICRFilesSitesHandle()
-    {
-        $this->mockUpdateLogHandle();
-
-        $this->artisan('simpro:handle', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('eicr_files_sites_handle.json', $updateLogs);
-    }
-
-    public function testEICRCRONJobSaving()
-    {
-        $this->mockEICRFilesSitesSaving();
-
-        $this->artisan('transactions:save-to-update-log eicr_cron_job', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('eicr_cron_job_saving.json', $updateLogs);
-    }
-
-    public function testEICRCRONJobHandle()
-    {
-        $this->mockUpdateLogHandle();
-
-        $this->artisan('simpro:handle', [])->assertExitCode(0);
-
-        $updateLogs = UpdateLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('eicr_cron_job_handle.json', $updateLogs);
-
-        $this->assertMailEquals(EICRAttachmentsMail::class, [
+                'test_case' => 'cp12_attachment_saving',
+                'mock' => 'mockCP12AttachmentsSaving',
+                'command' => 'transactions:save-to-update-log cp12_attachments',
+            ],
             [
-                'emails' => [
-                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                    'ingest+coastline@tcwin.co.uk',
-                ],
-                'fixture' => 'eicr_attachments_email.html'
-            ]
-        ]);
+                'test_case' => 'cp12_attachment_handle',
+                'mock' => 'mockUpdateLogHandle',
+                'command' => 'simpro:handle',
+            ],
+            [
+                'test_case' => 'eicr_files_sites_saving',
+                'mock' => 'mockEICRFilesSitesSaving',
+                'command' => 'transactions:save-to-update-log eicr_files_sites',
+            ],
+            [
+                'test_case' => 'eicr_files_sites_handle',
+                'mock' => 'mockUpdateLogHandle',
+                'command' => 'simpro:handle',
+            ],
+            [
+                'test_case' => 'eicr_cron_job_saving',
+                'mock' => 'mockEICRFilesSitesSaving',
+                'command' => 'transactions:save-to-update-log eicr_cron_job',
+            ],
+            [
+                'test_case' => 'eicr_cron_job_handle',
+                'mock' => 'mockUpdateLogHandle',
+                'command' => 'simpro:handle',
+            ],
+            [
+                'test_case' => 'send_missing_eicr',
+                'mock' => null,
+                'command' => 'transactions:send-missing-eicr',
+            ],
+        ];
     }
 
-    public function testSendMissingEICR()
+    /** @dataProvider getTestUpdateLogTest */
+    public function testCP12AttachmentsSaving($testCase, $mock, $command)
     {
-        $this->artisan('transactions:send-missing-eicr', [])->assertExitCode(0);
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
-        $this->assertMailEquals(MissingEICRMail::class, [
-            [
-                'emails' => [
-                    'coastline.admin@blueflameheat.co.uk'
-                ],
-                'fixture' => 'missing_eicr_email.html'
-            ]
-        ]);
+        $this->artisan($command, [])->assertExitCode(0);
+
+        $this->assertChangesEqualsFixture('update_logs', "{$testCase}/update_logs_state.json", self::$originUpdateLogsState);
+
+        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
     }
 }

@@ -1,0 +1,135 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/GetSimproToken_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/47085",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_job_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/sites/24206",
+            "data": null,
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_site_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/47085/attachments/files/",
+            "data": {
+                "pageSize": 250
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_job_attachments_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/47085/attachments/files/8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCsc555555",
+            "data": {
+                "display": "Base64"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_job_attachment_base64file_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/sites/4375/attachments/files/",
+            "data": {
+                "pageSize": 250,
+                "columns": "ID,Filename,DateAdded"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_site_attachments_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/sites/4375/attachments/files/8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCsc555555",
+            "data": {
+                "display": "Base64"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "eicr_files_sites_handle/get_site_attachment_base64file_response_success.json",
+            "headers": {"any": "headers"}
+        }
+    }
+]

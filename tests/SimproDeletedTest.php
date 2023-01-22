@@ -2,22 +2,34 @@
 
 namespace App\Tests;
 
-use App\Models\TransactionLog;
-use App\Tests\Support\SimproTestTrait;
-use Symfony\Component\HttpFoundation\Response;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class SimproDeletedTest extends TestCase
 {
-    use SimproTestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testJobDeletedSuccess()
+    protected $originTransactionLogsState;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState'
+    ];
+
+    public function getTestJobDeletedData()
     {
-        $this->mockJobDeletedSuccessRequests();
+        return [
+            ['test_case' => 'common']
+        ];
+    }
+
+    /** @dataProvider getTestJobDeletedData */
+    public function testJobDeletedSuccess($testCase)
+    {
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('job_deleted_webhook_success.json', $transactionLog);
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
     }
 }

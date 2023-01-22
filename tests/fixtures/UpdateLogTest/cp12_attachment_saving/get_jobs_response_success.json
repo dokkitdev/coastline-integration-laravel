@@ -1,0 +1,19 @@
+[
+    {
+        "ID": 47085,
+        "CompletedDate": "2020-04-06",
+        "Description": "",
+        "Total": {
+            "ExTax": 678.76,
+            "Tax": 156.11,
+            "IncTax": 834.87
+        },
+        "Stage": "Archived",
+        "Customer": {
+            "ID": 13107,
+            "CompanyName": "Dokkit",
+            "GivenName": "",
+            "FamilyName": ""
+        }
+    }
+]

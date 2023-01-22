@@ -1,0 +1,37 @@
+{
+    "ID": 235,
+    "AssetType": {
+        "ID": 149,
+        "Name": "Gas Boiler"
+    },
+    "DisplayOrder": 1,
+    "CustomerContract": [],
+    "StartDate": "2020-01-28",
+    "LastTest": {
+        "Result": null,
+        "Date": "2019-07-26",
+        "ServiceLevel": []
+    },
+    "Archived": false,
+    "CustomFields": [
+        {
+            "CustomField": {
+                "ID": 357,
+                "Name": "LastServiceDate",
+                "Type": "Date",
+                "ListItems": null
+            },
+            "Value": "2019-07-26"
+        },
+        {
+            "CustomField": {
+                "ID": 1943,
+                "Name": "Last Years MOT Date",
+                "Type": "Date",
+                "ListItems": null
+            },
+            "Value": null
+        }
+    ],
+    "ParentID": null
+}

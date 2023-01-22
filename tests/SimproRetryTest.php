@@ -2,21 +2,34 @@
 
 namespace App\Tests;
 
-use App\Models\TransactionLog;
-use App\Tests\Support\SimproTestTrait;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class SimproRetryTest extends TestCase
 {
-    use SimproTestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testRetryTransactions()
+    protected $originTransactionLogsState;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState'
+    ];
+
+    public function getTestRetryTransactionsData()
     {
-        $this->mockRetryTransactionsRequests();
+        return [
+            ['test_case' => 'common'],
+        ];
+    }
+
+    /** @dataProvider getTestRetryTransactionsData */
+    public function testRetryTransactions($testCase)
+    {
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('check_retry_transactions.json', $transactionLog);
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
     }
 }

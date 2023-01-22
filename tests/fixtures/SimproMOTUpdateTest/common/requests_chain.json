@@ -1,0 +1,58 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "GetSimproToken_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:17 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/sites/6023/assets/35330/serviceLevels/",
+            "data": null,
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "GetAssetServiceLevels_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:26 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/sites/6023/assets/35330/customFields/1943",
+            "data": {
+                "Value": "2019-08-02"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 204,
+            "data": null,
+            "headers": {"Date": "Fri, 21 Feb 2020 13:16:09 GMT"}
+        }
+    }
+]

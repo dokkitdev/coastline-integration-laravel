@@ -1,0 +1,96 @@
+{
+    "updated": [],
+    "created": [
+        {
+            "id": 5,
+            "job_id": null,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",
+                "expires_in": 3600,
+                "token_type": "Bearer",
+                "scope": null
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 6,
+            "job_id": 0,
+            "service_connect_id": null,
+            "request": {
+                "pageSize": 250,
+                "columns": "ID,Filename,DateAdded"
+            },
+            "response": [
+                {
+                    "ID": "8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCscR3R7g4",
+                    "Filename": "Jobcard_For_Job_No_209000_24-02-2021_0942.pdf",
+                    "Public": true,
+                    "DateAdded": "2021-02-24 09:42:48+00"
+                },
+                {
+                    "ID": "8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCscR3R000",
+                    "Filename": "Invoice_No_103987_10-03-2021_1411.pdf",
+                    "Public": true,
+                    "DateAdded": "2021-02-23 09:42:48+00"
+                },
+                {
+                    "ID": "8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCsc999999",
+                    "Filename": "Invoice_No_103987_10-03-2021_1355.pdf",
+                    "Public": true,
+                    "DateAdded": "2021-02-24 09:42:48+00"
+                },
+                {
+                    "ID": "8EgYd8urKKzzqcdDTKsKcpW9xWHxtwsKSoCsc555555",
+                    "Filename": "Record_For_Job_No_47085_20-08-2020_1406-VOID.pdf",
+                    "Public": true,
+                    "DateAdded": "2018-11-10 09:42:48+00"
+                }
+            ],
+            "status": 200,
+            "date": null,
+            "handler": "GetSiteAttachments",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 7,
+            "job_id": 0,
+            "service_connect_id": null,
+            "request": {
+                "display": "Base64"
+            },
+            "response": {
+                "ID": "1n9nS2sI3NaTnu0kSDa_XpqOGMMm_VuQ_awG0Mn4E0g",
+                "Filename": "PFS Group Quote No 52648.pdf",
+                "MimeType": "application\/pdf",
+                "FileSizeBytes": 3709628,
+                "DateAdded": "2021-03-30 15:26:00+01"
+            },
+            "status": 200,
+            "date": null,
+            "handler": "GetSiteAttachment",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        }
+    ],
+    "deleted": []
+}

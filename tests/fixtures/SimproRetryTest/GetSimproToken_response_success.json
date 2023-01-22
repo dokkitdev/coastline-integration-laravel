@@ -1,1 +1,6 @@
-{"status":200,"date":"Mon, 23 Dec 2019 16:15:48 GMT","content":"{\"access_token\":\"b654dbdd37ab1bb98bd41773912313ba95751bb1\",\"expires_in\":3600,\"token_type\":\"Bearer\",\"scope\":null}"}
+{
+    "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",
+    "expires_in": 3600,
+    "token_type": "Bearer",
+    "scope": null
+}

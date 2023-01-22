@@ -2,50 +2,38 @@
 
 namespace App\Tests;
 
-use App\Mails\CP12AttachmentsMail;
-use App\Mails\PostAuditAttachmentsEmail;
-use App\Models\TransactionLog;
-use App\Tests\Support\SimproTestTrait;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class SimproUpdatedTest extends TestCase
 {
-    use SimproTestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testJobUpdatedSuccess()
+    protected $originTransactionLogsState;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState'
+    ];
+
+    public function getTestJobUpdatedData()
     {
-        $this->mockJobUpdatedSuccessRequests();
+        return [
+            ['test_case' => 'common'],
+            ['test_case' => 'status_job_cancelled'],
+            ['test_case' => 'status_job_cancelled__duplicate'],
+        ];
+    }
+
+    /** @dataProvider getTestJobUpdatedData */
+    public function testJobUpdated($testCase)
+    {
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
 
-        $this->assertEqualsFixture('job_updated_webhook_success.json', $transactionLog);
-
-        $this->assertMailEquals(CP12AttachmentsMail::class, [
-            [
-                'emails' => [
-                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                    'ingest+coastline@tcwin.co.uk'
-                ],
-                'fixture' => 'cp12_attachments_email.html'
-            ]
-        ]);
-
-        $this->assertMailEquals(PostAuditAttachmentsEmail::class, [
-            [
-                'emails' => [
-                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                    'ingest+coastline@tcwin.co.uk'
-                ],
-                'fixture' => 'post_audit_attachment_1_email.html'
-            ],
-            [
-                'emails' => [
-                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                    'ingest+coastline@tcwin.co.uk'
-                ],
-                'fixture' => 'post_audit_attachment_2_email.html'
-            ]
-        ]);
+        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
     }
 }
