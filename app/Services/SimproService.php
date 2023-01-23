@@ -480,6 +480,10 @@ class SimproService extends EntityService
                 $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
             }
         }
+
+        if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
+            $this->transactionLogService->createUpdateNumberOfVisits($jobId);
+        }
     }
 
     protected function persistAttachments($simproJobId, $simproCompanyId, $fileNamePattern, $changeFileNameCallback)
