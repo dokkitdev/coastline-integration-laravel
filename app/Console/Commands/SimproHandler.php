@@ -35,6 +35,7 @@ class SimproHandler extends Command
     protected $eicrSiteAttachmentsHistoryService;
 
     protected $companyId;
+    protected $jobCustomFieldIdNumberOfVisits;
 
     public function handle()
     {
@@ -45,8 +46,11 @@ class SimproHandler extends Command
         $this->eicrSiteAttachmentsHistoryService = app(EicrSiteAttachmentsHistoryService::class);
 
         $this->companyId = (int) config('app.simpro_company_id');
+        $this->jobCustomFieldIdNumberOfVisits = (int) config('app.simpro_job_number_of_visits_custom_field_id');
 
         $this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
+
+        $this->updateNumberOfVisits();
 
         $this->updateMOT();
 
@@ -67,6 +71,35 @@ class SimproHandler extends Command
         $this->processing('job.schedule.created', 'response.reference.scheduleID');
 
         return true;
+    }
+
+    protected function updateNumberOfVisits()
+    {
+        $transactionLogs = $this->transactionLogService->getUpdateNumberOfVisits();
+
+        foreach ($transactionLogs as $transactionLog) {
+            try {
+                $this->simproApiClient->refreshToken();
+                $schedulesNumber = $this->simproApiClient->countJobSchedules($this->companyId, $transactionLog['job_id']);
+
+                $this->simproApiClient->patchJobCustomFieldValue(
+                    $this->companyId,
+                    $transactionLog['job_id'],
+                    $this->jobCustomFieldIdNumberOfVisits,
+                    $schedulesNumber
+                );
+
+                $this->transactionLogService->update($transactionLog->id, [
+                    'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS,
+                ]);
+            } catch (Exception $e) {
+                report($e);
+
+                $this->transactionLogService->update($transactionLog->id, [
+                    'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR,
+                ]);
+            }
+        }
     }
 
     protected function updateLogHandle()

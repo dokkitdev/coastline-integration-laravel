@@ -30,6 +30,16 @@ class TransactionLogRepository extends BaseRepository
             ->get();
     }
 
+    public function getUpdateNumberOfVisits()
+    {
+        return $this
+            ->getQuery()
+            ->where('handler', TransactionLogService::HANDLER_UPDATE_NUMBER_OF_VISITS)
+            ->where('handle_status', TransactionLogService::HANDLE_STATUS_NEW)
+            ->orderBy('id', 'asc')
+            ->get();
+    }
+
     public function getForCp12Reparse($limit = 500)
     {
         return $this

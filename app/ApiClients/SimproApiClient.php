@@ -149,6 +149,30 @@ class SimproApiClient extends BaseApiClient
         return !empty($scheduleResponse);
     }
 
+    public function countJobSchedules($companyId, $jobId)
+    {
+        $count = 0;
+        $page = 1;
+
+        $url = $this->getUrl("companies/{$companyId}/schedules/");
+
+        do {
+            $query = [
+                'page' => $page,
+                'pageSize' => self::MAX_PAGE_SIZE,
+                'Type' => 'job',
+                'Reference' => "{$jobId}-%",
+            ];
+
+            $response = $this->makeRequest($jobId, 'get', TransactionLogService::HANDLER_GET_SCHEDULE, $query, $url);
+
+            $count += count($response);
+            $page++;
+        } while(!empty($response));
+
+        return $count;
+    }
+
     public function patchJob($companyId, $jobId, $data)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}");
