@@ -1,0 +1,437 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_access_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 1,
+                "Type": "job",
+                "Reference": "123-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {"schedule": 1},
+                {"schedule": 2},
+                {"schedule": 3}
+            ],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:01 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 2,
+                "Type": "job",
+                "Reference": "123-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:02 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/123/customFields/13",
+            "data": {
+                "Value": "3"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {"any": "data"},
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:03 GMT"}
+        }
+    },
+
+
+
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_access_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:04 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 1,
+                "Type": "job",
+                "Reference": "125-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:05 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/125/customFields/13",
+            "data": {
+                "Value": "0"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {"any": "data"},
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:06 GMT"}
+        }
+    },
+
+
+
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_access_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:07 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 1,
+                "Type": "job",
+                "Reference": "127-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {"schedule": 1},
+                {"schedule": 2},
+                {"schedule": 3}
+            ],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:08 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 2,
+                "Type": "job",
+                "Reference": "127-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 500,
+            "data": {"any": "data"},
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:09 GMT"}
+        }
+    },
+
+
+
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_access_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:10 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 1,
+                "Type": "job",
+                "Reference": "129-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:11 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/129/customFields/13",
+            "data": {
+                "Value": "0"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 500,
+            "data": {"any": "data"},
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:12 GMT"}
+        }
+    },
+
+
+
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_access_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:13 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 1,
+                "Type": "job",
+                "Reference": "131-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {"schedule": 1}
+            ],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:14 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 2,
+                "Type": "job",
+                "Reference": "131-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {"schedule": 2},
+                {"schedule": 3}
+            ],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:15 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 3,
+                "Type": "job",
+                "Reference": "131-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {"schedule": 4},
+                {"schedule": 5},
+                {"schedule": 6}
+            ],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:16 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/schedules/",
+            "data": {
+                "pageSize": 250,
+                "page": 4,
+                "Type": "job",
+                "Reference": "131-%"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [],
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:17 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/131/customFields/13",
+            "data": {
+                "Value": "6"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_access_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {"any": "data"},
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:18 GMT"}
+        }
+    }
+]
