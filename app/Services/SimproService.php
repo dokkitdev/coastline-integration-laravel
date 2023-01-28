@@ -234,17 +234,18 @@ class SimproService extends EntityService
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
-        $siteId = $job['Site']['ID'];
-        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
-
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
-        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+        $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalID' => 'CHL Blueflame'
+        ], $jobId);
+        $siteUprnFromSalesOrder = Arr::get($salesOrder, 'Customer.ExternalId');
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => $uprnCustomField['Value'],
+            'CustomerExternalId' => $siteUprnFromSalesOrder,
             'CategoryExternalId' => '02 Appointment made',
             'Comments' => '02 Appointment made'
         ];
@@ -273,18 +274,18 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $siteId = $beforeLoggedJob['Site']['ID'];
-        $companyId = $data['response']['reference']['companyID'];
-        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
-
         $customField = $this->filterSubcontractOrderIdCustomField($beforeLoggedJob['CustomFields']);
 
-        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
+        $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+            'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
+            'ContractExternalID' => 'CHL Blueflame'
+        ], $jobId);
+        $siteUprnFromSalesOrder = Arr::get($salesOrder, 'Customer.ExternalId');
 
         $data = [
             'PrimaryOrderNumber' => $beforeLoggedJob['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => $uprnCustomField['Value'],
+            'CustomerExternalId' => $siteUprnFromSalesOrder,
             'CategoryExternalId' => '06 Cancel Order',
             'Comments' => '06 Cancel Order',
             'Codes' => [
@@ -332,9 +333,8 @@ class SimproService extends EntityService
             || $this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])
         ) {
             $siteId = $job['Site']['ID'];
-            $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $dateTriggered);
         }
     }
 
@@ -357,7 +357,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered = null)
+    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $dateTriggered = null)
     {
         $customField = $this->filterSubcontractOrderIdCustomField($job['CustomFields']);
 
@@ -400,6 +400,12 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
+        $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+            'PrimaryOrderNumber' => $job['OrderNo'],
+            'ContractExternalID' => 'CHL Blueflame'
+        ], $jobId);
+        $siteUprnFromSalesOrder = Arr::get($salesOrder, 'Customer.ExternalId');
+
         if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
@@ -409,11 +415,6 @@ class SimproService extends EntityService
                 }
 
                 if ($quantity >= 500) {
-                    $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
-                        'PrimaryOrderNumber' => $job['OrderNo'],
-                        'ContractExternalID' => 'CHL Blueflame'
-                    ], $jobId);
-
                     $codeExternalId = $this->serviceConnectApiClient->filterCodeExternalId($quantity, $salesOrder['JobCodes']);
                 }
             }
@@ -425,16 +426,14 @@ class SimproService extends EntityService
             $quantity = 0;
         }
 
-        $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
-
         if (isset($dateTriggered) && in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
-            $this->sendPostAuditAttachments($jobId, $companyId, $uprnCustomField['Value'], $dateTriggered);
+            $this->sendPostAuditAttachments($jobId, $companyId, $siteUprnFromSalesOrder, $dateTriggered);
         }
 
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
-            'CustomerExternalId' => $uprnCustomField['Value'],
+            'CustomerExternalId' => $siteUprnFromSalesOrder,
             'CategoryExternalId' => $categoryExternalId,
             'Comments' => $categoryExternalId,
         ];
@@ -466,7 +465,7 @@ class SimproService extends EntityService
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
             }
 
-            $this->sendCP12Attachment($job, $site, $companyId);
+            $this->sendCP12Attachment($job, $siteUprnFromSalesOrder, $companyId);
         } else {
             if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
                 if ($categoryExternalId === '06 Cancel Order') {
@@ -516,14 +515,14 @@ class SimproService extends EntityService
         }
     }
 
-    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprn, $webhookDateTriggered)
+    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprnFromSalesOrder, $webhookDateTriggered)
     {
         $persistedFileNames = $this->persistAttachments(
             $simproJobId,
             $simproCompanyId,
             "{$simproJobId} qa questionnaire-{$webhookDateTriggered->format('Ymd')}",
-            function ($simproFile) use ($siteUprn) {
-                return "{$siteUprn} {$simproFile['Filename']}";
+            function ($simproFile) use ($siteUprnFromSalesOrder) {
+                return "{$siteUprnFromSalesOrder} {$simproFile['Filename']}";
             }
         );
 
@@ -538,35 +537,31 @@ class SimproService extends EntityService
         }
     }
 
-    protected function sendCP12Attachment($job, $site, $companyId)
+    protected function sendCP12Attachment($job, $siteUprnFromSalesOrder, $companyId)
     {
         $costCenter = $this->filterCostCenterForSendingAttachments($job['Sections']);
 
         if ($costCenter) {
-            $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
-
-            if ($uprnCustomField && $uprnCustomField['Value']) {
-                $persistedFileNames = $this->persistAttachments(
-                    $job['ID'],
-                    $companyId,
-                    "record_for_job_no_{$job['ID']}_",
-                    function ($simproFile) use ($uprnCustomField) {
-                        $explodedFilename = explode('.', $simproFile['Filename']);
-                        $extension = last($explodedFilename);
-                        $date = \Illuminate\Support\Carbon::parse($simproFile['DateAdded'])->format('Ymd');
-                        return "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
-                    }
-                );
-
-                foreach ($persistedFileNames as $fileName) {
-                    dispatch(
-                        new SendMailJob(
-                            new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
-                                'name' => $fileName,
-                            ])
-                        )
-                    );
+            $persistedFileNames = $this->persistAttachments(
+                $job['ID'],
+                $companyId,
+                "record_for_job_no_{$job['ID']}_",
+                function ($simproFile) use ($siteUprnFromSalesOrder) {
+                    $explodedFilename = explode('.', $simproFile['Filename']);
+                    $extension = last($explodedFilename);
+                    $date = \Illuminate\Support\Carbon::parse($simproFile['DateAdded'])->format('Ymd');
+                    return "{$siteUprnFromSalesOrder}-{$date}-CP12.{$extension}";
                 }
+            );
+
+            foreach ($persistedFileNames as $fileName) {
+                dispatch(
+                    new SendMailJob(
+                        new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
+                            'name' => $fileName,
+                        ])
+                    )
+                );
             }
         }
     }
@@ -650,9 +645,7 @@ class SimproService extends EntityService
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $siteId = $job['Site']['ID'];
 
-            $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
-
-            $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId);
         }
     }
 
