@@ -327,10 +327,10 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $siteId = $job['Site']['ID'];
-        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
-
         if ($this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])) {
+            $siteId = $job['Site']['ID'];
+            $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+
             $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered);
         }
     }
