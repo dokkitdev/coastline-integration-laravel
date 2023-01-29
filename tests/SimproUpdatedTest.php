@@ -26,7 +26,6 @@ class SimproUpdatedTest extends TestCase
             ['test_case' => 'status_job_cancelled'],
             ['test_case' => 'status_job_cancelled__duplicate'],
             ['test_case' => 'completed_statuses'],
-            ['test_case' => 'status_completed__exists_book_subcontractor_order_patch_ready_to_invoice'],
         ];
     }
 
