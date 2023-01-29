@@ -2880,7 +2880,8 @@
             "service_connect_id": null,
             "request": {
                 "pageSize": 1,
-                "Reference": "4213%"
+                "Type": "job",
+                "Reference": "4213-%"
             },
             "response": {
                 "ID": 530,
