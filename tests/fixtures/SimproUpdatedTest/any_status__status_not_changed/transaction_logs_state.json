@@ -1,0 +1,539 @@
+{
+    "updated": [
+        {
+            "id": 102,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 103,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 104,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 105,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 106,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 107,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        },
+        {
+            "id": 108,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        }
+    ],
+    "created": [
+        {
+            "id": 109,
+            "job_id": 4202,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:00:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 110,
+            "job_id": 4202,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4202,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 111,
+            "job_id": 4202,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:02:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 112,
+            "job_id": 4202,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4202,
+                "Status": {
+                    "ID": 2,
+                    "Name": "any_str_cOmPlEtE_any_str"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 113,
+            "job_id": 4203,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4203,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 114,
+            "job_id": 4203,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 115,
+            "job_id": 4203,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4203,
+                "Status": {
+                    "ID": 2,
+                    "Name": "any_str_nO aCcEsS_any_str"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 116,
+            "job_id": 4204,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4204,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 117,
+            "job_id": 4204,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 118,
+            "job_id": 4204,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4204,
+                "Status": {
+                    "ID": 145,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 119,
+            "job_id": 4205,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4205,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 120,
+            "job_id": 4205,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 121,
+            "job_id": 4205,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4205,
+                "Status": {
+                    "ID": 61,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 122,
+            "job_id": 4206,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4206,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 123,
+            "job_id": 4206,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 124,
+            "job_id": 4206,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4206,
+                "Status": {
+                    "ID": 134,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 125,
+            "job_id": 4207,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4207,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 126,
+            "job_id": 4207,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 127,
+            "job_id": 4207,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4207,
+                "Status": {
+                    "ID": 171,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 128,
+            "job_id": 4208,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4208,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 129,
+            "job_id": 4208,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2018-11-11 00:05:00",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 130,
+            "job_id": 4208,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4208,
+                "Status": {
+                    "ID": 56,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "status": 200,
+            "date": "2018-09-09 09:09:09",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        }
+    ],
+    "deleted": []
+}
