@@ -128,43 +128,6 @@
             "id": 17,
             "job_id": 4211,
             "service_connect_id": null,
-            "request": null,
-            "response": {
-                "ID": 6023,
-                "CustomFields": [
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 4
-                        },
-                        "Value": "PARCENY421*"
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    }
-                ]
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "GetSite",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 18,
-            "job_id": 4211,
-            "service_connect_id": null,
             "request": {
                 "grant_type": "password",
                 "username": "fake_service_connect_username",
@@ -176,6 +139,28 @@
             "status": 200,
             "date": "2019-12-23 16:15:55",
             "handler": "GetServiceConnectToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 18,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY421*"
+                }
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
             "handle_status": null,
@@ -339,43 +324,6 @@
             "id": 25,
             "job_id": 4213,
             "service_connect_id": null,
-            "request": null,
-            "response": {
-                "ID": 6023,
-                "CustomFields": [
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 4
-                        },
-                        "Value": "PARCENY421*"
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    }
-                ]
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "GetSite",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 26,
-            "job_id": 4213,
-            "service_connect_id": null,
             "request": {
                 "grant_type": "password",
                 "username": "fake_service_connect_username",
@@ -387,6 +335,28 @@
             "status": 200,
             "date": "2019-12-23 16:15:55",
             "handler": "GetServiceConnectToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 26,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4213",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY421*"
+                }
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
             "handle_status": null,

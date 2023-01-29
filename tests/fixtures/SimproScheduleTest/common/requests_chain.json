@@ -79,23 +79,6 @@
     },
     {
         "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023",
-            "data": null,
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": "common/GetSite_response_success.json",
-            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
-        }
-    },
-    {
-        "request": {
             "type": "post",
             "url": "https://fake.service.connect.api.url/WS-API/token",
             "data": {
@@ -111,6 +94,30 @@
             "status_code": 200,
             "data": "common/GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
+            "data": {
+                "PrimaryOrderNumber": "BF",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "Customer": {
+                    "ExternalId": "PARCENY019"
+                }
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
     {

@@ -101,30 +101,6 @@
     },
     {
         "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023",
-            "data": null,
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer fake_simpro_token"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": {
-                "ID": 6023,
-                "CustomFields": [
-                    {"CustomField": {"ID": 999}, "Value": null},
-                    {"CustomField": {"ID": 4}, "Value": "PARCENY421*"},
-                    {"CustomField": {"ID": 999}, "Value": null}
-                ]
-            },
-            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
-        }
-    },
-    {
-        "request": {
             "type": "post",
             "url": "https://fake.service.connect.api.url/WS-API/token",
             "data": {
@@ -142,6 +118,30 @@
                 "access_token": "fake_service_connect_token"
             },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "Customer": {
+                    "ExternalId": "PARCENY421*"
+                }
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
     {
@@ -300,30 +300,6 @@
     },
     {
         "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023",
-            "data": null,
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer fake_simpro_token"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": {
-                "ID": 6023,
-                "CustomFields": [
-                    {"CustomField": {"ID": 999}, "Value": null},
-                    {"CustomField": {"ID": 4}, "Value": "PARCENY421*"},
-                    {"CustomField": {"ID": 999}, "Value": null}
-                ]
-            },
-            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
-        }
-    },
-    {
-        "request": {
             "type": "post",
             "url": "https://fake.service.connect.api.url/WS-API/token",
             "data": {
@@ -341,6 +317,30 @@
                 "access_token": "fake_service_connect_token"
             },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4213",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "Customer": {
+                    "ExternalId": "PARCENY421*"
+                }
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
     {

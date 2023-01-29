@@ -150,43 +150,6 @@
             "id": 108,
             "job_id": 4214,
             "service_connect_id": null,
-            "request": null,
-            "response": {
-                "ID": 6023,
-                "CustomFields": [
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 4
-                        },
-                        "Value": "PARCENY019"
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    }
-                ]
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "GetSite",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 109,
-            "job_id": 4214,
-            "service_connect_id": null,
             "request": {
                 "grant_type": "password",
                 "username": "fake_service_connect_username",
@@ -205,7 +168,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 110,
+            "id": 109,
             "job_id": 4214,
             "service_connect_id": null,
             "request": {
@@ -213,6 +176,9 @@
                 "ContractExternalID": "CHL Blueflame"
             },
             "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY019"
+                },
                 "JobCodes": [
                     {
                         "Code": "QU0004",
@@ -238,7 +204,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 111,
+            "id": 110,
             "job_id": 4214,
             "service_connect_id": "CHX46446",
             "request": {
@@ -267,7 +233,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 112,
+            "id": 111,
             "job_id": 4214,
             "service_connect_id": null,
             "request": {
@@ -305,7 +271,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 113,
+            "id": 112,
             "job_id": 4214,
             "service_connect_id": null,
             "request": {
@@ -326,7 +292,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 114,
+            "id": 113,
             "job_id": 4214,
             "service_connect_id": null,
             "request": {
@@ -347,7 +313,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 115,
+            "id": 114,
             "job_id": 4214,
             "service_connect_id": null,
             "request": null,
@@ -362,7 +328,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 116,
+            "id": 115,
             "job_id": 4215,
             "service_connect_id": "BFCHX4215",
             "request": {
@@ -385,7 +351,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 117,
+            "id": 116,
             "job_id": 4215,
             "service_connect_id": null,
             "request": {
@@ -406,7 +372,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 118,
+            "id": 117,
             "job_id": 4215,
             "service_connect_id": "BFCHX4215",
             "request": {
@@ -475,44 +441,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 119,
-            "job_id": 4215,
-            "service_connect_id": null,
-            "request": null,
-            "response": {
-                "ID": 6023,
-                "CustomFields": [
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 4
-                        },
-                        "Value": "PARCENY019"
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 999
-                        },
-                        "Value": null
-                    }
-                ]
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "GetSite",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 120,
+            "id": 118,
             "job_id": 4215,
             "service_connect_id": null,
             "request": {
@@ -524,7 +453,7 @@
                 "access_token": "fake_service_connect_token"
             },
             "status": 200,
-            "date": "2019-12-23 16:15:55",
+            "date": "2019-12-23 16:15:51",
             "handler": "GetServiceConnectToken",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
@@ -533,7 +462,29 @@
             "cp12_job_result": null
         },
         {
-            "id": 121,
+            "id": 119,
+            "job_id": 4215,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4215",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY019"
+                }
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:55",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 120,
             "job_id": 4215,
             "service_connect_id": "CHX46446",
             "request": {
@@ -562,7 +513,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 122,
+            "id": 121,
             "job_id": 4215,
             "service_connect_id": null,
             "request": {
@@ -600,7 +551,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 123,
+            "id": 122,
             "job_id": 4215,
             "service_connect_id": null,
             "request": {
@@ -621,7 +572,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 124,
+            "id": 123,
             "job_id": 4215,
             "service_connect_id": null,
             "request": {
@@ -642,7 +593,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 125,
+            "id": 124,
             "job_id": 4215,
             "service_connect_id": null,
             "request": null,
