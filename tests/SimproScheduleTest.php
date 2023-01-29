@@ -18,6 +18,7 @@ class SimproScheduleTest extends TestCase
     {
         return [
             ['test_case' => 'common'],
+            ['test_case' => 'ready_to_invoice_has_been_sent'],
         ];
     }
 
