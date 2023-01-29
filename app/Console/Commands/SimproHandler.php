@@ -34,6 +34,8 @@ class SimproHandler extends Command
     protected $serviceConnectApiClient;
     protected $eicrSiteAttachmentsHistoryService;
 
+    protected $companyId;
+
     public function handle()
     {
         $this->transactionLogService = app(TransactionLogService::class);
@@ -41,6 +43,8 @@ class SimproHandler extends Command
         $this->simproApiClient = app(SimproApiClient::class);
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->eicrSiteAttachmentsHistoryService = app(EicrSiteAttachmentsHistoryService::class);
+
+        $this->companyId = (int) config('app.simpro_company_id');
 
         $this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
 
@@ -174,7 +178,7 @@ class SimproHandler extends Command
 
         $transactionLogs->each(function ($transactionLog) {
             try {
-                $companyId = 0;
+                $companyId = $this->companyId;
                 $jobId = $transactionLog['job_id'];
 
                 if ($transactionLog['handler'] === 'PatchJob') {
@@ -241,7 +245,7 @@ class SimproHandler extends Command
 
         $transactionLogs->each(function ($assetTransactionLog) {
             try {
-                $companyId = 0;
+                $companyId = $this->companyId;
                 $jobId = $assetTransactionLog['job_id'];
 
                 $assetPreceedCustomFieldId = config('app.simpro_asset_preceed_custom_field_id');

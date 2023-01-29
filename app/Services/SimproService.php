@@ -604,14 +604,14 @@ class SimproService extends EntityService
 
         $bookSubContractorOrderResponse = $this->serviceConnectApiClient->bookSubcontractorOrderPost($salesOrder['PrimaryOrderNumber'], $jobId);
 
-        $schedule = $this->apiClient->getSchedules($companyId, $jobId);
+        $existsSchedule = $this->apiClient->existsJobSchedule($companyId, $jobId);
 
-        if (empty($schedule)) {
-            $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
-            $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
-        } else {
+        if ($existsSchedule) {
             $bookSubContractorOrderResponse['CategoryExternalId'] = '02 Appointment made';
             $bookSubContractorOrderResponse['Comments'] = '02 Appointment made';
+        } else {
+            $bookSubContractorOrderResponse['CategoryExternalId'] = '01 Order acknowledgement';
+            $bookSubContractorOrderResponse['Comments'] = '01 Order acknowledgement';
         }
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($bookSubContractorOrderResponse, $jobId);
