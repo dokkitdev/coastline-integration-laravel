@@ -758,14 +758,7 @@ class SimproService extends EntityService
             'Comments' => $categoryExternalId
         ];
 
-        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_CANCEL_ORDER) {
-            $data['Codes'] = [
-                [
-                    'Quantity' => 1,
-                    'CodeExternalId' => 'BLF046'
-                ]
-            ];
-        } else if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
+        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
             $budgetCodeService = app(BudgetCodeService::class);
             $costCenterId = Arr::get($simproJob, 'Sections.0.CostCenters.0.CostCenter.ID');
             $budgetCode = $budgetCodeService->first([
