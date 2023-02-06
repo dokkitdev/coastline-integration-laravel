@@ -2,8 +2,12 @@
 
 namespace App\ApiClients;
 
+use App\Services\TransactionLogService;
+
 class SimproApiClient extends BaseApiClient
 {
+    protected const MAX_PAGE_SIZE = 250;
+
     protected $token = null;
 
     public function getToken($jobId)
@@ -94,7 +98,7 @@ class SimproApiClient extends BaseApiClient
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/attachments/files/");
         $query = [
-            'pageSize' => 250
+            'pageSize' => self::MAX_PAGE_SIZE
         ];
 
         return $this->makeRequest($jobId, 'get', 'GetJobAttachments', $query, $url);
@@ -104,7 +108,7 @@ class SimproApiClient extends BaseApiClient
     {
         $url = $this->getUrl("companies/{$companyId}/sites/{$siteId}/attachments/files/");
         $query = [
-            'pageSize' => 250,
+            'pageSize' => self::MAX_PAGE_SIZE,
             'columns' => 'ID,Filename,DateAdded'
         ];
 
@@ -131,15 +135,42 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'GetSiteAttachment', $query, $url);
     }
 
-    public function getSchedules($companyId, $jobId)
+    public function existsJobSchedule($companyId, $jobId)
     {
         $url = $this->getUrl("companies/{$companyId}/schedules/");
         $query = [
             'pageSize' => 1,
-            'Reference' => $jobId . '%'
+            'Type' => 'job',
+            'Reference' => "{$jobId}-%",
         ];
 
-        return $this->makeRequest($jobId, 'get', 'GetSchedule', $query, $url);
+        $scheduleResponse = $this->makeRequest($jobId, 'get', TransactionLogService::HANDLER_GET_SCHEDULE, $query, $url);
+
+        return !empty($scheduleResponse);
+    }
+
+    public function countJobSchedules($companyId, $jobId)
+    {
+        $count = 0;
+        $page = 1;
+
+        $url = $this->getUrl("companies/{$companyId}/schedules/");
+
+        do {
+            $query = [
+                'page' => $page,
+                'pageSize' => self::MAX_PAGE_SIZE,
+                'Type' => 'job',
+                'Reference' => "{$jobId}-%",
+            ];
+
+            $response = $this->makeRequest($jobId, 'get', TransactionLogService::HANDLER_GET_SCHEDULE, $query, $url);
+
+            $count += count($response);
+            $page++;
+        } while(!empty($response));
+
+        return $count;
     }
 
     public function patchJob($companyId, $jobId, $data)

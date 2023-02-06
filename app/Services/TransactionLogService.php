@@ -26,6 +26,8 @@ class TransactionLogService extends EntityService
 
     const HANDLER_MAIL_SENDING = 'MailSending';
     const HANDLER_MAIL_SENT = 'MailSent';
+    const HANDLER_UPDATE_NUMBER_OF_VISITS = 'UpdateNumberOfVisits';
+    const HANDLER_GET_SCHEDULE = 'GetSchedule';
 
     public function __construct()
     {
@@ -52,6 +54,15 @@ class TransactionLogService extends EntityService
                 'to' => $to,
                 'body' => $body,
             ],
+        ]);
+    }
+
+    public function createUpdateNumberOfVisits(int $jobId): void
+    {
+        $this->create([
+            'job_id' => $jobId,
+            'status' => Response::HTTP_OK,
+            'handler' => self::HANDLER_UPDATE_NUMBER_OF_VISITS,
         ]);
     }
 }

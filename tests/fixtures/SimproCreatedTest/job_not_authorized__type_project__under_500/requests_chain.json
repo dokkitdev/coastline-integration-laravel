@@ -195,7 +195,8 @@
             "url": "https://fake.simro.api.url/api/v1.0/companies/2/schedules/",
             "data": {
                 "pageSize": 1,
-                "Reference": "4213%"
+                "Type": "job",
+                "Reference": "4213-%"
             },
             "headers": {
                 "Accept": "application/json",

@@ -34,6 +34,9 @@ class SimproHandler extends Command
     protected $serviceConnectApiClient;
     protected $eicrSiteAttachmentsHistoryService;
 
+    protected $companyId;
+    protected $jobCustomFieldIdNumberOfVisits;
+
     public function handle()
     {
         $this->transactionLogService = app(TransactionLogService::class);
@@ -42,7 +45,12 @@ class SimproHandler extends Command
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->eicrSiteAttachmentsHistoryService = app(EicrSiteAttachmentsHistoryService::class);
 
+        $this->companyId = (int) config('app.simpro_company_id');
+        $this->jobCustomFieldIdNumberOfVisits = (int) config('app.simpro_job_number_of_visits_custom_field_id');
+
         $this->eicrSiteAttachmentsHistoryService->eicrSiteAttachments();
+
+        $this->updateNumberOfVisits();
 
         $this->updateMOT();
 
@@ -63,6 +71,35 @@ class SimproHandler extends Command
         $this->processing('job.schedule.created', 'response.reference.scheduleID');
 
         return true;
+    }
+
+    protected function updateNumberOfVisits()
+    {
+        $transactionLogs = $this->transactionLogService->getUpdateNumberOfVisits();
+
+        foreach ($transactionLogs as $transactionLog) {
+            try {
+                $this->simproApiClient->refreshToken();
+                $schedulesNumber = $this->simproApiClient->countJobSchedules($this->companyId, $transactionLog['job_id']);
+
+                $this->simproApiClient->patchJobCustomFieldValue(
+                    $this->companyId,
+                    $transactionLog['job_id'],
+                    $this->jobCustomFieldIdNumberOfVisits,
+                    $schedulesNumber
+                );
+
+                $this->transactionLogService->update($transactionLog->id, [
+                    'handle_status' => TransactionLogService::HANDLE_STATUS_SUCCESS,
+                ]);
+            } catch (Exception $e) {
+                report($e);
+
+                $this->transactionLogService->update($transactionLog->id, [
+                    'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR,
+                ]);
+            }
+        }
     }
 
     protected function updateLogHandle()
@@ -174,7 +211,7 @@ class SimproHandler extends Command
 
         $transactionLogs->each(function ($transactionLog) {
             try {
-                $companyId = 0;
+                $companyId = $this->companyId;
                 $jobId = $transactionLog['job_id'];
 
                 if ($transactionLog['handler'] === 'PatchJob') {
@@ -241,7 +278,7 @@ class SimproHandler extends Command
 
         $transactionLogs->each(function ($assetTransactionLog) {
             try {
-                $companyId = 0;
+                $companyId = $this->companyId;
                 $jobId = $assetTransactionLog['job_id'];
 
                 $assetPreceedCustomFieldId = config('app.simpro_asset_preceed_custom_field_id');

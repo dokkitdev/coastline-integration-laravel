@@ -1,0 +1,561 @@
+[
+    {
+        "id": 1,
+        "job_id": 123,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "success",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 2,
+        "job_id": 124,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-10-10 10:10:10",
+        "handle_status": "any-not-new",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 4,
+        "job_id": 125,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "success",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 5,
+        "job_id": 126,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "AnyNotUpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-10-10 10:10:10",
+        "handle_status": "new",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 6,
+        "job_id": 127,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "error",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 7,
+        "job_id": 128,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-10-10 10:10:10",
+        "handle_status": "any-not-new",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 8,
+        "job_id": 129,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "error",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 9,
+        "job_id": 130,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-10-10 10:10:10",
+        "handle_status": "any-not-new",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 10,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": null,
+        "response": null,
+        "status": 200,
+        "date": null,
+        "handler": "UpdateNumberOfVisits",
+        "created_at": "2018-10-10 10:10:10",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": "success",
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 11,
+        "job_id": 123,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
+        },
+        "response": {
+            "access_token": "fake_simpro_access_token"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:00",
+        "handler": "GetSimproToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 12,
+        "job_id": 123,
+        "service_connect_id": null,
+        "request": {
+            "page": 1,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "123-%"
+        },
+        "response": [
+            {
+                "schedule": 1
+            },
+            {
+                "schedule": 2
+            },
+            {
+                "schedule": 3
+            }
+        ],
+        "status": 200,
+        "date": "2018-11-11 00:00:01",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 13,
+        "job_id": 123,
+        "service_connect_id": null,
+        "request": {
+            "page": 2,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "123-%"
+        },
+        "response": [],
+        "status": 200,
+        "date": "2018-11-11 00:00:02",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 14,
+        "job_id": 123,
+        "service_connect_id": null,
+        "request": {
+            "Value": "3"
+        },
+        "response": {
+            "any": "data"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:03",
+        "handler": "PatchJobCustomField_13",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 15,
+        "job_id": 125,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
+        },
+        "response": {
+            "access_token": "fake_simpro_access_token"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:04",
+        "handler": "GetSimproToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 16,
+        "job_id": 125,
+        "service_connect_id": null,
+        "request": {
+            "page": 1,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "125-%"
+        },
+        "response": [],
+        "status": 200,
+        "date": "2018-11-11 00:00:05",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 17,
+        "job_id": 125,
+        "service_connect_id": null,
+        "request": {
+            "Value": "0"
+        },
+        "response": {
+            "any": "data"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:06",
+        "handler": "PatchJobCustomField_13",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 18,
+        "job_id": 127,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
+        },
+        "response": {
+            "access_token": "fake_simpro_access_token"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:07",
+        "handler": "GetSimproToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 19,
+        "job_id": 127,
+        "service_connect_id": null,
+        "request": {
+            "page": 1,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "127-%"
+        },
+        "response": [
+            {
+                "schedule": 1
+            },
+            {
+                "schedule": 2
+            },
+            {
+                "schedule": 3
+            }
+        ],
+        "status": 200,
+        "date": "2018-11-11 00:00:08",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 20,
+        "job_id": 127,
+        "service_connect_id": null,
+        "request": {
+            "page": 2,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "127-%"
+        },
+        "response": {
+            "any": "data"
+        },
+        "status": 500,
+        "date": "2018-11-11 00:00:09",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 21,
+        "job_id": 129,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
+        },
+        "response": {
+            "access_token": "fake_simpro_access_token"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:10",
+        "handler": "GetSimproToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 22,
+        "job_id": 129,
+        "service_connect_id": null,
+        "request": {
+            "page": 1,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "129-%"
+        },
+        "response": [],
+        "status": 200,
+        "date": "2018-11-11 00:00:11",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 23,
+        "job_id": 129,
+        "service_connect_id": null,
+        "request": {
+            "Value": "0"
+        },
+        "response": {
+            "any": "data"
+        },
+        "status": 500,
+        "date": "2018-11-11 00:00:12",
+        "handler": "PatchJobCustomField_13",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 24,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "grant_type": "client_credentials",
+            "client_id": "fake_simpro_client_id",
+            "client_secret": "fake_simpro_client_secret"
+        },
+        "response": {
+            "access_token": "fake_simpro_access_token"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:13",
+        "handler": "GetSimproToken",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 25,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "page": 1,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "131-%"
+        },
+        "response": [
+            {
+                "schedule": 1
+            }
+        ],
+        "status": 200,
+        "date": "2018-11-11 00:00:14",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 26,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "page": 2,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "131-%"
+        },
+        "response": [
+            {
+                "schedule": 2
+            },
+            {
+                "schedule": 3
+            }
+        ],
+        "status": 200,
+        "date": "2018-11-11 00:00:15",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 27,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "page": 3,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "131-%"
+        },
+        "response": [
+            {
+                "schedule": 4
+            },
+            {
+                "schedule": 5
+            },
+            {
+                "schedule": 6
+            }
+        ],
+        "status": 200,
+        "date": "2018-11-11 00:00:16",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 28,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "page": 4,
+            "pageSize": 250,
+            "Type": "job",
+            "Reference": "131-%"
+        },
+        "response": [],
+        "status": 200,
+        "date": "2018-11-11 00:00:17",
+        "handler": "GetSchedule",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    },
+    {
+        "id": 29,
+        "job_id": 131,
+        "service_connect_id": null,
+        "request": {
+            "Value": "6"
+        },
+        "response": {
+            "any": "data"
+        },
+        "status": 200,
+        "date": "2018-11-11 00:00:18",
+        "handler": "PatchJobCustomField_13",
+        "created_at": "2018-11-11 11:11:11",
+        "updated_at": "2018-11-11 11:11:11",
+        "handle_status": null,
+        "cp12_job": null,
+        "cp12_job_result": null
+    }
+]
