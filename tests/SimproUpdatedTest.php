@@ -17,6 +17,10 @@ class SimproUpdatedTest extends TestCase
     public function getTestJobUpdatedData()
     {
         return [
+            ['test_case' => 'any_status__no_before_logged_job'],
+            ['test_case' => 'any_status__unknown_customer'],
+            ['test_case' => 'any_status__any_http_exception'],
+            ['test_case' => 'any_status__status_not_changed'],
             ['test_case' => 'common'],
             ['test_case' => 'status_no_access'],
             ['test_case' => 'status_job_cancelled'],

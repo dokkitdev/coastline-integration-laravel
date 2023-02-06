@@ -327,10 +327,13 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        $siteId = $job['Site']['ID'];
-        $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
+        if (
+            in_array($job['Status']['ID'], self::COMPLETED_STATUSES)
+            || $this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])
+        ) {
+            $siteId = $job['Site']['ID'];
+            $site = $this->apiClient->getSite($companyId, $siteId, $jobId);
 
-        if ($this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])) {
             $this->jobOrderUpdate($job, $site, $jobId, $companyId, $siteId, $dateTriggered);
         }
     }
@@ -424,60 +427,68 @@ class SimproService extends EntityService
 
         $uprnCustomField = $this->serviceConnectApiClient->filterUPRNCustomField($site['CustomFields']);
 
+        if (isset($dateTriggered) && in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
+            $this->sendPostAuditAttachments($jobId, $companyId, $uprnCustomField['Value'], $dateTriggered);
+        }
+
         $data = [
             'PrimaryOrderNumber' => $job['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
             'CustomerExternalId' => $uprnCustomField['Value'],
             'CategoryExternalId' => $categoryExternalId,
             'Comments' => $categoryExternalId,
-            'Codes' => [
-                [
-                    'CodeExternalId' => $codeExternalId,
-                    'Quantity' => $quantity
-                ]
-            ]
         ];
 
-        if (isset($dateTriggered) && in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
-            $this->sendPostAuditAttachments($jobId, $companyId, $uprnCustomField['Value'], $dateTriggered);
-        }
+        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
+            try {
+                $data['Codes'] = [
+                    [
+                        'CodeExternalId' => $codeExternalId,
+                        'Quantity' => $quantity
+                    ]
+                ];
 
-        if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
-            if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
-                try {
-                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                } catch (BadResponseException $e) {
-                    $data['CategoryExternalId'] = '08 Add Costs';
-                    $data['Comments'] = '08 Add Costs';
-                    $data = Arr::except($data, 'Codes');
-                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                    $data['CategoryExternalId'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
-                    $data['Comments'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
-                    $data['Codes'][0]['Quantity'] = $quantity;
-                    $data['Codes'][0]['CodeExternalId'] = $codeExternalId;
-                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                }
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+            } catch (BadResponseException $e) {
+                $data['CategoryExternalId'] = '08 Add Costs';
+                $data['Comments'] = '08 Add Costs';
+                unset($data['Codes']);
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
 
-                $this->sendCP12Attachment($job, $site, $companyId);
-            } else {
-                $data = Arr::except($data, 'Codes');
-                if ($categoryExternalId === '06 Cancel Order') {
-                    $data['Codes'][0]['Quantity'] = 1;
-                    $data['Codes'][0]['CodeExternalId'] = 'BLF046';
-                }
+                $data['CategoryExternalId'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
+                $data['Comments'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
+                $data['Codes'] = [
+                    [
+                        'CodeExternalId' => $codeExternalId,
+                        'Quantity' => $quantity
+                    ]
+                ];
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
             }
 
-            if ($categoryExternalId === '06 Cancel Order') {
-                $data = [
-                    'PrimaryOrderNumber' => $job['OrderNo'],
-                    'ContractExternalId' => 'CHL BlueFlame',
-                    'OrderStatus' => 11,
-                    'CancelReason' => 'Job Cancelled',
-                    'CancelDescription' => 'Job Cancelled'
-                ];
+            $this->sendCP12Attachment($job, $site, $companyId);
+        } else {
+            if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
+                if ($categoryExternalId === '06 Cancel Order') {
+                    $data['Codes'] = [
+                        [
+                            'CodeExternalId' => 'BLF046',
+                            'Quantity' => 1
+                        ]
+                    ];
+                }
 
-                $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
+
+                if ($categoryExternalId === '06 Cancel Order') {
+                    $this->serviceConnectApiClient->salesOrderPatch([
+                        'PrimaryOrderNumber' => $job['OrderNo'],
+                        'ContractExternalId' => 'CHL BlueFlame',
+                        'OrderStatus' => 11,
+                        'CancelReason' => 'Job Cancelled',
+                        'CancelDescription' => 'Job Cancelled'
+                    ], $jobId);
+                }
             }
         }
 

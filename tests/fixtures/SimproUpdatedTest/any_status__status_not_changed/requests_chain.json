@@ -1,0 +1,397 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4202",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4202,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:01:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:02:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4202",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4202,
+                "Status": {
+                    "ID": 2,
+                    "Name": "any_str_cOmPlEtE_any_str"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:03:00 GMT"}
+        }
+    },
+
+
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4203",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4203,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:04:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:05:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4203",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4203,
+                "Status": {
+                    "ID": 2,
+                    "Name": "any_str_nO aCcEsS_any_str"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:03:00 GMT"}
+        }
+    },
+
+
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4206",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4206,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:04:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:05:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4206",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4206,
+                "Status": {
+                    "ID": 134,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:03:00 GMT"}
+        }
+    },
+
+
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4207",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4207,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:04:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:05:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4207",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4207,
+                "Status": {
+                    "ID": 171,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:03:00 GMT"}
+        }
+    },
+
+
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4208",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4208,
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:04:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:05:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4208",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4208,
+                "Status": {
+                    "ID": 56,
+                    "Name": "str_any"
+                },
+                "DateModified": "2018-09-09T09:09:09+00:00"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:03:00 GMT"}
+        }
+    }
+]
