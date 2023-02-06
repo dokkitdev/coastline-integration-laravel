@@ -26,6 +26,8 @@ class SimproUpdatedTest extends TestCase
             ['test_case' => 'status_job_cancelled'],
             ['test_case' => 'status_job_cancelled__duplicate'],
             ['test_case' => 'completed_statuses'],
+            ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_not_null'],
+            ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_null'],
         ];
     }
 
