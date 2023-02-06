@@ -79,43 +79,6 @@
     },
     {
         "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/customerAssets/",
-            "data": {
-                "Site.ID": 6023,
-                "AssetType.ID": "149"
-            },
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": "common/GetAssetType_success.json",
-            "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
-        }
-    },
-    {
-        "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023/assets/235",
-            "data": null,
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": "common/GetAsset_success.json",
-            "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
-        }
-    },
-    {
-        "request": {
             "type": "post",
             "url": "https://fake.service.connect.api.url/WS-API/token",
             "data": {
@@ -672,43 +635,6 @@
             "status_code": 200,
             "data": "common/GetJob_response_success_Workflow2.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
-        }
-    },
-    {
-        "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/customerAssets/",
-            "data": {
-                "Site.ID": 6023,
-                "AssetType.ID": "149"
-            },
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": "common/GetAssetType_success.json",
-            "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
-        }
-    },
-    {
-        "request": {
-            "type": "get",
-            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023/assets/235",
-            "data": null,
-            "headers": {
-                "Accept": "application/json",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": "common/GetAsset_success.json",
-            "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
         }
     },
     {
