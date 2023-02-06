@@ -18,6 +18,7 @@ class SimproUpdatedTest extends TestCase
     {
         return [
             ['test_case' => 'common'],
+            ['test_case' => 'status_no_access'],
             ['test_case' => 'status_job_cancelled'],
             ['test_case' => 'status_job_cancelled__duplicate'],
         ];
