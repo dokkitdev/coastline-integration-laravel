@@ -31,6 +31,8 @@ class SimproService extends EntityService
     const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
     const COST_CENTER_ID = 43;
 
+    protected const CATEGORY_EXTERNAL_ID_READY_TO_INVOICE = '07 Ready To Invoice';
+
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
@@ -225,6 +227,11 @@ class SimproService extends EntityService
     {
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
+
+        if ($this->isReadyToInvoiceSent($jobId)) {
+            return;
+        }
+
         $job = $this->apiClient->getJob($companyId, $jobId);
 
         $siteId = $job['Site']['ID'];
@@ -243,6 +250,15 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId, false);
+    }
+
+    protected function isReadyToInvoiceSent($jobId): bool
+    {
+        return $this->transactionLogService->isDoubleSCPatch(
+            $jobId,
+            'BookSubcontractorOrderPatch',
+            self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE
+        );
     }
 
     protected function jobDeleted($data)
@@ -370,7 +386,7 @@ class SimproService extends EntityService
         }
 
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
-            $categoryExternalId = '07 Ready To Invoice';
+            $categoryExternalId = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
         }
 
         $budgetCodeService = app(BudgetCodeService::class);
@@ -381,7 +397,7 @@ class SimproService extends EntityService
         ]);
         $codeExternalId = $this->serviceConnectApiClient->getJobCode($budgetCode['external_id']);
 
-        if ($categoryExternalId === '07 Ready To Invoice') {
+        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
             $quantity = Arr::get($job, 'Total.ExTax', 0);
 
             if ($job['Status']['ID'] === 61) {
@@ -426,8 +442,8 @@ class SimproService extends EntityService
             $this->sendPostAuditAttachments($jobId, $companyId, $uprnCustomField['Value'], $dateTriggered);
         }
 
-        if ($this->transactionLogService->isNotDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
-            if ($categoryExternalId === '07 Ready To Invoice') {
+        if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId)) {
+            if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
                 try {
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
                 } catch (BadResponseException $e) {
@@ -435,8 +451,8 @@ class SimproService extends EntityService
                     $data['Comments'] = '08 Add Costs';
                     $data = Arr::except($data, 'Codes');
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);
-                    $data['CategoryExternalId'] = '07 Ready To Invoice';
-                    $data['Comments'] = '07 Ready To Invoice';
+                    $data['CategoryExternalId'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
+                    $data['Comments'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
                     $data['Codes'][0]['Quantity'] = $quantity;
                     $data['Codes'][0]['CodeExternalId'] = $codeExternalId;
                     $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $jobId);

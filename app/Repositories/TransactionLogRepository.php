@@ -154,7 +154,7 @@ class TransactionLogRepository extends BaseRepository
             ->delete();
     }
 
-    public function isNotDoubleSCPatch($jobId, $handler, $categoryExternalId)
+    public function isDoubleSCPatch($jobId, $handler, $categoryExternalId)
     {
         if (in_array($categoryExternalId, ['04 Work Completed', '07 Ready To Invoice'])) {
             $patches = $this
@@ -167,7 +167,7 @@ class TransactionLogRepository extends BaseRepository
             if ($patches) {
                 foreach ($patches as $patch) {
                     if ($patch['request']['CategoryExternalId'] === $categoryExternalId) {
-                        return false;
+                        return true;
                     }
                 }
             }
@@ -181,10 +181,10 @@ class TransactionLogRepository extends BaseRepository
                 ->first();
 
             if ($lastPatch && $lastPatch['request']['CategoryExternalId'] === $categoryExternalId) {
-                return false;
+                return true;
             }
         }
 
-        return true;
+        return false;
     }
 }
