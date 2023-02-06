@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Repositories\TransactionLogRepository;
 use RonasIT\Support\Services\EntityService;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * @property TransactionLogRepository $repository
@@ -23,6 +24,9 @@ class TransactionLogService extends EntityService
     const CP12_JOB_FALSE = 'false';
     const CP12_JOB_REPARSE = 'reparse';
 
+    const HANDLER_MAIL_SENDING = 'MailSending';
+    const HANDLER_MAIL_SENT = 'MailSent';
+
     public function __construct()
     {
         $this->setRepository(TransactionLogRepository::class);
@@ -36,5 +40,18 @@ class TransactionLogService extends EntityService
             ->filterBy('status')
             ->with()
             ->getSearchResults();
+    }
+
+    public function createMailLog($handler, $from, $to, $body)
+    {
+        $this->create([
+            'status' => Response::HTTP_OK,
+            'handler' => $handler,
+            'response' => [
+                'from' => $from,
+                'to' => $to,
+                'body' => $body,
+            ],
+        ]);
     }
 }
