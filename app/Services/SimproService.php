@@ -27,7 +27,7 @@ class SimproService extends EntityService
     const COMPLETED_STATUSES = [61, 145];
     const JOB_CANCELLED = 134;
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
-    const WORK_COMPLETED_STATUSES = [56, 93, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
+    const WORK_COMPLETED_STATUSES = [56, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
     const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
     const COST_CENTER_ID = 43;
 

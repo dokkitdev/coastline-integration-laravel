@@ -1,0 +1,24 @@
+[
+    {
+        "ID": 32831,
+        "AssetType": {
+            "ID": 95,
+            "Name": "Gas Appliance"
+        },
+        "Site": {
+            "ID": 34724,
+            "Name": "1 Coronation Terrace Truro"
+        }
+    },
+    {
+        "ID": 97132,
+        "AssetType": {
+            "ID": 95,
+            "Name": "Gas Appliance"
+        },
+        "Site": {
+            "ID": 34724,
+            "Name": "1 Coronation Terrace Truro"
+        }
+    }
+]

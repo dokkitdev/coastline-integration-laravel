@@ -1,0 +1,13 @@
+[
+    {
+        "ID": 235,
+        "AssetType": {
+            "ID": 149,
+            "Name": "Gas Boiler"
+        },
+        "Site": {
+            "ID": 24106,
+            "Name": "Dokkit Test Site"
+        }
+    }
+]

@@ -2,32 +2,39 @@
 
 namespace App\Tests;
 
-use App\Mails\EICRAttachmentsMail;
-use App\Models\EicrSiteAttachmentsHistory;
-use App\Tests\Support\SimproTestTrait;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class EicrSiteAttachmentsHistoryTest extends TestCase
 {
-    use SimproTestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testEICRSiteAttachmentsHistory()
+    protected $originTransactionLogsState;
+    protected $originEicrSiteAttachmentsHistories;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState',
+        'eicr_site_attachments_histories' => 'originEicrSiteAttachmentsHistories',
+    ];
+
+    public function getTestEICRSiteAttachmentsHistoryData()
     {
-        $this->mockEicrSiteAttachmentsHistory();
+        return [
+            ['test_case' => 'common'],
+        ];
+    }
+
+    /** @dataProvider getTestEICRSiteAttachmentsHistoryData */
+    public function testEICRSiteAttachmentsHistory($testCase)
+    {
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $histroies = EicrSiteAttachmentsHistory::orderBy('id')->get()->toArray();
+        $this->assertChangesEqualsFixture('eicr_site_attachments_histories', "{$testCase}/eicr_site_attachments_histories_state.json", $this->originEicrSiteAttachmentsHistories);
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
 
-        $this->assertEqualsFixture('eicr_site_attachments_history.json', $histroies);
-
-        $this->assertMailEquals(EICRAttachmentsMail::class, [
-            [
-                'emails' => [
-                    'customer.satisfactionsurvey@coastlinehousing.co.uk',
-                    'ingest+coastline@tcwin.co.uk',
-                ],
-                'fixture' => 'eicr_attachments_email.html'
-            ]
-        ]);
+        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
     }
 }

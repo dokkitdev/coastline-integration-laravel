@@ -1,0 +1,135 @@
+{
+    "ID": 24206,
+    "Name": "19 Uglow Close Camborne",
+    "Address": {
+        "Address": "19 Uglow Close",
+        "City": "Camborne",
+        "State": "Cornwall",
+        "PostalCode": "TR14 7HF",
+        "Country": "United Kingdom"
+    },
+    "BillingAddress": {
+        "Address": "",
+        "City": "",
+        "State": "",
+        "PostalCode": ""
+    },
+    "BillingContact": "",
+    "PrimaryContact": {
+        "Contact": [],
+        "Title": "",
+        "GivenName": "",
+        "FamilyName": "",
+        "Email": "",
+        "WorkPhone": "",
+        "CellPhone": "",
+        "Fax": "",
+        "Position": "",
+        "PreferredNotificationMethod": ""
+    },
+    "PublicNotes": "",
+    "PrivateNotes": "",
+    "Zone": [],
+    "PreferredTechs": [],
+    "PreferredTechnicians": [],
+    "DateModified": "2020-03-03T12:57:27+00:00",
+    "Customers": [
+        {
+            "ID": 13107,
+            "CompanyName": "Dokkit",
+            "GivenName": "",
+            "FamilyName": ""
+        }
+    ],
+    "Archived": false,
+    "STCZone": null,
+    "VEECZone": null,
+    "CustomFields": [
+        {
+            "CustomField": {
+                "ID": 4,
+                "Name": "Weekly Maintenance Day",
+                "Type": "List",
+                "IsMandatory": false,
+                "ListItems": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    ""
+                ]
+            },
+            "Value": "UPRNVALUE"
+        },
+        {
+            "CustomField": {
+                "ID": 205,
+                "Name": "ARC",
+                "Type": "List",
+                "IsMandatory": false,
+                "ListItems": [
+                    "Securi-Guard",
+                    "Custodian"
+                ]
+            },
+            "Value": null
+        },
+        {
+            "CustomField": {
+                "ID": 207,
+                "Name": "STU\/TA No.",
+                "Type": "Text",
+                "IsMandatory": false,
+                "ListItems": []
+            },
+            "Value": null
+        },
+        {
+            "CustomField": {
+                "ID": 208,
+                "Name": "Monitoring Type",
+                "Type": "List",
+                "IsMandatory": false,
+                "ListItems": [
+                    "Red Care Essential",
+                    "Red Care Advanced",
+                    "Red Care Advanced Extra",
+                    "Red Care Ultimate",
+                    "Red Care Ultimate with Line"
+                ]
+            },
+            "Value": null
+        },
+        {
+            "CustomField": {
+                "ID": 36,
+                "Name": "Contract No",
+                "Type": "Text",
+                "IsMandatory": false,
+                "ListItems": []
+            },
+            "Value": null
+        },
+        {
+            "CustomField": {
+                "ID": 206,
+                "Name": "ARC Site ID\/Chip No.",
+                "Type": "Text",
+                "IsMandatory": false,
+                "ListItems": []
+            },
+            "Value": null
+        },
+        {
+            "CustomField": {
+                "ID": 124,
+                "Name": "Asset ID",
+                "Type": "Text",
+                "IsMandatory": false,
+                "ListItems": []
+            },
+            "Value": null
+        }
+    ]
+}

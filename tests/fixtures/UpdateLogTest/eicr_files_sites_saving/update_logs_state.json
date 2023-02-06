@@ -1,0 +1,18 @@
+{
+    "updated": [],
+    "created": [
+        {
+            "id": 4,
+            "original_id": 4397,
+            "type": "eicr_files_sites",
+            "handle_status": "new",
+            "handle_result": null,
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "data": {
+                "uprn": "UPRNVALUE"
+            }
+        }
+    ],
+    "deleted": []
+}

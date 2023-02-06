@@ -1,0 +1,11 @@
+{
+    "App\\Mails\\EICRAttachmentsMail": [
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "common/eicr_attachments_email.html"
+        }
+    ]
+}

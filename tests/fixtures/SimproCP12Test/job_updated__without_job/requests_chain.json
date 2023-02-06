@@ -1,0 +1,151 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetSimproToken_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:17 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4213",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetJob_4213.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 14:56:44 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/customerAssets/",
+            "data": {
+                "Site.ID": 6023,
+                "AssetType.ID": "149"
+            },
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetAssetType_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:21 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/6023/assets/235",
+            "data": null,
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetAsset_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:23 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/46974",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetJob_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:20 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/customerAssets/",
+            "data": {
+                "Site.ID": 24106,
+                "AssetType.ID": "149"
+            },
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetAssetType_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:21 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/24106/assets/235",
+            "data": null,
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetAsset_success_today.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:23 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/sites/24106/assets/235/serviceLevels/",
+            "data": null,
+            "headers": {
+                "Accept": "application\/json",
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer 3209464b67c2098b999f2e8772ad2e8d5acca285"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": "job_updated__without_job/GetAssetServiceLevels_success.json",
+            "headers": {"Date": "Tue, 11 Feb 2020 13:38:26 GMT"}
+        }
+    }
+]

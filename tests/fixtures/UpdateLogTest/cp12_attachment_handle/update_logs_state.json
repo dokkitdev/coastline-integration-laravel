@@ -1,0 +1,22 @@
+{
+    "updated": [
+        {
+            "id": 1,
+            "handle_status": "complete",
+            "handle_result": {
+                "sent": true
+            },
+            "updated_at": "2018-11-11 11:11:11"
+        },
+        {
+            "id": 3,
+            "handle_status": "complete",
+            "handle_result": {
+                "has_file": true
+            },
+            "updated_at": "2018-11-11 11:11:11"
+        }
+    ],
+    "created": [],
+    "deleted": []
+}

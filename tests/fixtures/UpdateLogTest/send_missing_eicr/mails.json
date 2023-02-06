@@ -1,0 +1,10 @@
+{
+    "App\\Mails\\MissingEICRMail": [
+        {
+            "emails": [
+                "coastline.admin@blueflameheat.co.uk"
+            ],
+            "fixture": "send_missing_eicr/missing_eicr_email.html"
+        }
+    ]
+}

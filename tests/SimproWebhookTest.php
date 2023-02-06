@@ -3,13 +3,10 @@
 namespace App\Tests;
 
 use App\Models\TransactionLog;
-use App\Tests\Support\SimproTestTrait;
 use Symfony\Component\HttpFoundation\Response;
 
 class SimproWebhookTest extends TestCase
 {
-    use SimproTestTrait;
-
     public function testWebhookSuccess()
     {
         $response = $this->json('post', '/simpro/webhook', [

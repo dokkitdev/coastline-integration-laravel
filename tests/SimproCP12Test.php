@@ -2,46 +2,49 @@
 
 namespace App\Tests;
 
-use App\Models\TransactionLog;
-use App\Tests\Support\SimproCP12TestTrait;
+use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class SimproCP12Test extends TestCase
 {
-    use SimproCP12TestTrait;
+    use MockHttpRequestServiceTrait;
 
-    public function testJobUpdated()
+    protected $originTransactionLogsState;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState'
+    ];
+
+    public function getTestCp12Data()
     {
-        $this->mockCP12JobUpdatedRequests();
-
-        $this->artisan('simpro:handle', [])->assertExitCode(0);
-
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('cp_12_job_updated.json', $transactionLog);
+        return [
+            ['test_case' => 'job_updated'],
+            ['test_case' => 'job_updated__no_test'],
+        ];
     }
 
-    public function testJobUpdatedNoTest()
+    /** @dataProvider getTestCp12Data */
+    public function testCp12($testCase)
     {
-        $this->mockCP12JobUpdatedRequests(true);
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('cp_12_job_updated_no_test_job.json', $transactionLog);
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
     }
 
     public function testJobUpdatedWithoutJob()
     {
-        $this->mockCP12JobUpdatedWithoutJobRequests();
+        $this->loadTestDump('job_updated__without_job/dump.sql');
+
+        $this->mockHttpRequestService($this->getJsonFixture('job_updated__without_job/requests_chain.json'));
 
         config()->set('app.cp12_job_do', false);
         config()->set('app.simpro_job_do', false);
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::orderBy('id')->get()->toArray();
-
-        $this->assertEqualsFixture('cp_12_job_updated_without_job.json', $transactionLog);
+        $this->assertChangesEqualsFixture('transaction_logs', 'job_updated__without_job/transaction_logs_state.json', $this->originTransactionLogsState);
     }
 }
