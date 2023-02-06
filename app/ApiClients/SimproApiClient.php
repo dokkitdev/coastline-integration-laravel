@@ -180,11 +180,11 @@ class SimproApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'patch', 'PatchJob', $data, $url);
     }
 
-    public function patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value)
+    public function patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value, $isFloat = false)
     {
         $url = $this->getUrl("companies/{$companyId}/jobs/{$jobId}/customFields/{$customFieldId}");
         $data = [
-            'Value' => (string) $value
+            'Value' => $isFloat ? $value : (string) $value,
         ];
 
         $handler = "PatchJobCustomField_{$customFieldId}";
