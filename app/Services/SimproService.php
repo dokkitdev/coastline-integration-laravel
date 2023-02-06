@@ -6,6 +6,7 @@ use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Exceptions\BadResponseExceedsVariationLimitException;
 use App\Exceptions\BadResponseException;
+use App\Exceptions\BadResponseOrderDoesNotExist;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use App\Jobs\SendMailJob;
@@ -801,6 +802,24 @@ class SimproService extends EntityService
 
         try {
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+        } catch (BadResponseOrderDoesNotExist $exception) {
+            if (strlen($data['PrimaryOrderNumber']) > 8) {
+                $data['PrimaryOrderNumber'] = substr($data['PrimaryOrderNumber'], 0, 8);
+
+                try {
+                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+                    $shouldReport = false;
+                } catch (BadResponseOrderDoesNotExist $subException) {
+                    $shouldReport = true;
+                }
+            } else {
+                $shouldReport = true;
+            }
+
+            if ($shouldReport) {
+                //TODO: send email
+                throw $exception;
+            }
         } catch (BadResponseExceedsVariationLimitException $exception) {
             $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
                 'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],

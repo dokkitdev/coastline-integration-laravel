@@ -4,6 +4,7 @@ namespace App\ApiClients;
 
 use App\Exceptions\BadResponseExceedsVariationLimitException;
 use App\Exceptions\BadResponseException;
+use App\Exceptions\BadResponseOrderDoesNotExist;
 use App\Exceptions\UprnDoesntExistException;
 use App\Jobs\SendMailJob;
 use App\Mails\CannonMissingSubcontractOrderIdMail;
@@ -20,6 +21,10 @@ class ServiceConnectApiClient extends BaseApiClient
         [
             'pattern' => '/^.*Exceeds Variation Limit.*$/',
             'exception_class' => BadResponseExceedsVariationLimitException::class,
+        ],
+        [
+            'pattern' => '/^.*The order .* does not exist.*$/',
+            'exception_class' => BadResponseOrderDoesNotExist::class,
         ],
     ];
 
