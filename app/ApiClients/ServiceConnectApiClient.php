@@ -119,10 +119,7 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         if (!$uprnCustomField['Value']) {
-            $mail = new CannonMissingUprnMail(config('app.blueflame_adminteam_email'), [
-                'siteId' => $site['ID'],
-                'jobId' => $job['ID'],
-            ]);
+            $mail = new CannonMissingUprnMail(config('app.blueflame_adminteam_email'), $site['ID'], $job['ID']);
             dispatch(new SendMailJob($mail));
 
             throw new UprnDoesntExistException();
@@ -213,9 +210,7 @@ class ServiceConnectApiClient extends BaseApiClient
 
         if (!$data['SubcontractOrderId']) {
             if ($isSendEmail) {
-                $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), [
-                    'jobId' => $jobId,
-                ]);
+                $mail = new CannonMissingSubcontractOrderIdMail(config('app.blueflame_adminteam_email'), $jobId);
                 dispatch(new SendMailJob($mail));
             }
 

@@ -44,11 +44,13 @@ class TransactionLogService extends EntityService
             ->getSearchResults();
     }
 
-    public function createMailLog($handler, $from, $to, $body)
+    public function createMailLog($handler, $jobId, $serviceConnectId, $from, $to, $body)
     {
         $this->create([
             'status' => Response::HTTP_OK,
             'handler' => $handler,
+            'job_id' => $jobId,
+            'service_connect_id' => $serviceConnectId,
             'response' => [
                 'from' => $from,
                 'to' => $to,

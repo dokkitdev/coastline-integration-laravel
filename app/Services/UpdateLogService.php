@@ -283,9 +283,7 @@ class UpdateLogService extends EntityService
                                 $name = "{$uprnCustomField['Value']}-{$date}-CP12.{$extension}";
                                 Storage::put($name, base64_decode($file['Base64Data']));
 
-                                $mail = new CP12AttachmentsMail(['customer.satisfactionsurvey@coastlinehousing.co.uk'], [
-                                    'name' => $name,
-                                ]);
+                                $mail = new CP12AttachmentsMail(['customer.satisfactionsurvey@coastlinehousing.co.uk'], $name, $job['ID']);
                                 dispatch(new SendMailJob($mail));
                             }
 

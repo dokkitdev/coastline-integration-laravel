@@ -415,9 +415,7 @@ class SimproService extends EntityService
         foreach ($persistedFileNames as $fileName) {
             dispatch(
                 new SendMailJob(
-                    new PostAuditAttachmentsEmail(config('app.post_audit_attachments_emails'), [
-                        'name' => $fileName,
-                    ])
+                    new PostAuditAttachmentsEmail(config('app.post_audit_attachments_emails'), $fileName, $simproJobId)
                 )
             );
         }
@@ -442,11 +440,7 @@ class SimproService extends EntityService
 
             foreach ($persistedFileNames as $fileName) {
                 dispatch(
-                    new SendMailJob(
-                        new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
-                            'name' => $fileName,
-                        ])
-                    )
+                    new SendMailJob(new CP12AttachmentsMail(config('app.cp12_attachment_emails'), $fileName, $job['ID']))
                 );
             }
         }

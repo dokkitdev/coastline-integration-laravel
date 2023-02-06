@@ -31,7 +31,7 @@ class ServiceConnectService
             'response' => $data
         ]);
 
-        $mail = new AuthorizedOrderMail(config('app.blueflame_email'), $data);
+        $mail = new AuthorizedOrderMail(config('app.blueflame_email'), $data, $data['OrderNo']);
         dispatch(new SendMailJob($mail));
 
         return true;
