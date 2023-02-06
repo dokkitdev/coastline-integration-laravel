@@ -63,6 +63,7 @@ class TransactionLogService extends EntityService
             'job_id' => $jobId,
             'status' => Response::HTTP_OK,
             'handler' => self::HANDLER_UPDATE_NUMBER_OF_VISITS,
+            'handle_status' => self::HANDLE_STATUS_NEW,
         ]);
     }
 }
