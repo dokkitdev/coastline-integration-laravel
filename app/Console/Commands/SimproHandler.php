@@ -86,7 +86,8 @@ class SimproHandler extends Command
                     $this->companyId,
                     $transactionLog['job_id'],
                     $this->jobCustomFieldIdNumberOfVisits,
-                    $schedulesNumber
+                    $schedulesNumber,
+                    false
                 );
 
                 $this->transactionLogService->update($transactionLog->id, [

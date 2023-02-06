@@ -210,7 +210,7 @@
         "job_id": 123,
         "service_connect_id": null,
         "request": {
-            "Value": "3"
+            "Value": 3
         },
         "response": {
             "any": "data"
@@ -270,7 +270,7 @@
         "job_id": 125,
         "service_connect_id": null,
         "request": {
-            "Value": "0"
+            "Value": 0
         },
         "response": {
             "any": "data"
@@ -403,7 +403,7 @@
         "job_id": 129,
         "service_connect_id": null,
         "request": {
-            "Value": "0"
+            "Value": 0
         },
         "response": {
             "any": "data"
@@ -544,7 +544,7 @@
         "job_id": 131,
         "service_connect_id": null,
         "request": {
-            "Value": "6"
+            "Value": 6
         },
         "response": {
             "any": "data"
