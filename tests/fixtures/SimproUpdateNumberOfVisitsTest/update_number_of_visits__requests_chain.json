@@ -74,7 +74,7 @@
             "type": "patch",
             "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/123/customFields/13",
             "data": {
-                "Value": "3"
+                "Value": "3.0"
             },
             "headers": {
                 "Accept": "application/json",
@@ -140,7 +140,7 @@
             "type": "patch",
             "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/125/customFields/13",
             "data": {
-                "Value": "0"
+                "Value": "0.0"
             },
             "headers": {
                 "Accept": "application/json",
@@ -279,7 +279,7 @@
             "type": "patch",
             "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/129/customFields/13",
             "data": {
-                "Value": "0"
+                "Value": "0.0"
             },
             "headers": {
                 "Accept": "application/json",
@@ -420,7 +420,7 @@
             "type": "patch",
             "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/131/customFields/13",
             "data": {
-                "Value": "6"
+                "Value": "6.0"
             },
             "headers": {
                 "Accept": "application/json",
