@@ -2,6 +2,8 @@
 
 namespace App\ApiClients;
 
+use App\Exceptions\BadResponseExceedsVariationLimitException;
+use App\Exceptions\BadResponseException;
 use App\Exceptions\UprnDoesntExistException;
 use App\Jobs\SendMailJob;
 use App\Mails\CannonMissingSubcontractOrderIdMail;
@@ -14,6 +16,13 @@ use Illuminate\Support\Str;
 
 class ServiceConnectApiClient extends BaseApiClient
 {
+    protected const BOOK_SUBCONTRACTOR_ORDER_PATCH_ERROR_PATTERNS = [
+        [
+            'pattern' => '/^.*Exceeds Variation Limit.*$/',
+            'exception_class' => BadResponseExceedsVariationLimitException::class,
+        ],
+    ];
+
     protected $token = null;
 
     protected $jobCodes = [
@@ -203,7 +212,21 @@ class ServiceConnectApiClient extends BaseApiClient
             return false;
         }
 
-        return $this->makeRequest($jobId, 'patch', 'BookSubcontractorOrderPatch', $data, $url);
+        try {
+            return $this->makeRequest($jobId, 'patch', 'BookSubcontractorOrderPatch', $data, $url);
+        } catch (BadResponseException $exception) {
+            $response = $exception->getResponse();
+            $responseBody = $response->getBody();
+
+            foreach (self::BOOK_SUBCONTRACTOR_ORDER_PATCH_ERROR_PATTERNS as $errorDetails) {
+                if (preg_match($errorDetails['pattern'], $responseBody)) {
+                    $exception = new $errorDetails['exception_class']($response);
+                    break;
+                }
+            }
+
+            throw $exception;
+        }
     }
 
     public function getToken($jobId)

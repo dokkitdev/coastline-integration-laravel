@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
+use App\Exceptions\BadResponseExceedsVariationLimitException;
 use App\Exceptions\BadResponseException;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
@@ -800,6 +801,20 @@ class SimproService extends EntityService
 
         try {
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+        } catch (BadResponseExceedsVariationLimitException $exception) {
+            $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+                'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],
+                'ContractExternalID' => 'CHL Blueflame'
+            ], $simproJobId);
+
+            if (empty($salesOrder['SecondaryOrderNumber'])) {
+                //TODO: send email
+            } else {
+                $data['Codes'][0]['Quantity'] = 0;
+                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId);
+
+                //TODO: send email
+            }
         } catch (BadResponseException $exception) {
             if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
                 $codeExternalId = $data['Codes'][0]['CodeExternalId'];
