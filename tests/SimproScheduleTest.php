@@ -19,6 +19,11 @@ class SimproScheduleTest extends TestCase
         return [
             ['test_case' => 'common'],
             ['test_case' => 'ready_to_invoice_has_been_sent'],
+
+            ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_more_8__success'],
+            ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_more_8__error_again'],
+            ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_more_8__new_error'],
+            ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_not_more_8'],
         ];
     }
 
