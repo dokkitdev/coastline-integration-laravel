@@ -24,6 +24,8 @@ class SimproScheduleTest extends TestCase
             ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_more_8__error_again'],
             ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_more_8__new_error'],
             ['test_case' => 'book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_not_more_8'],
+
+            ['test_case' => 'book_subcontractor_order_patch_error__incorrect_subcontract_order_id'],
         ];
     }
 
