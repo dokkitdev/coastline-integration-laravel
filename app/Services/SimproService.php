@@ -6,6 +6,7 @@ use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Exceptions\BadResponseExceedsVariationLimitException;
 use App\Exceptions\BadResponseException;
+use App\Exceptions\BadResponseIncorrectSubcontractOrderId;
 use App\Exceptions\BadResponseOrderDoesNotExist;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
@@ -45,11 +46,15 @@ class SimproService extends EntityService
     protected $serviceConnectApiClient;
     protected $transactionLogService;
 
+    protected $simproCompanyId;
+
     public function __construct()
     {
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->transactionLogService = app(TransactionLogService::class);
         $this->apiClient = app(SimproApiClient::class);
+
+        $this->simproCompanyId = config('app.simpro_company_id');
     }
 
     public function requestVerification($header, $body)
@@ -834,6 +839,22 @@ class SimproService extends EntityService
 
                 //TODO: send email
             }
+        } catch (BadResponseIncorrectSubcontractOrderId $exception) {
+            $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
+                'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],
+                'ContractExternalID' => 'CHL Blueflame'
+            ], $simproJobId);
+
+            $this->apiClient->patchJobCustomFieldValue(
+                $this->simproCompanyId,
+                $simproJobId,
+                config('app.simpro_job_subcontract_order_id_custom_field_id'),
+                $salesOrder['SubcontractOrderId']
+            );
+
+            $data['SubcontractOrderId'] = $salesOrder['SubcontractOrderId'];
+
+            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
         } catch (BadResponseException $exception) {
             if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
                 $codeExternalId = $data['Codes'][0]['CodeExternalId'];
