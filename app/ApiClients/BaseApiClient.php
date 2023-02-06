@@ -100,7 +100,7 @@ abstract class BaseApiClient
         ]);
 
         if (($response->getStatusCode() >= Response::HTTP_BAD_REQUEST) && !$this->isRetriable($handler)) {
-            throw new BadResponseException($response->getReasonPhrase(), $response->getStatusCode());
+            throw new BadResponseException($response);
         }
 
         return $content;

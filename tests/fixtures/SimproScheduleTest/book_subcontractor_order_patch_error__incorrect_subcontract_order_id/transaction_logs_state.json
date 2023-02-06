@@ -1,0 +1,249 @@
+{
+    "updated": [
+        {
+            "id": 10,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "success"
+        }
+    ],
+    "created": [
+        {
+            "id": 11,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 12,
+            "job_id": 4211,
+            "service_connect_id": "BFCHX4211",
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "OrderNo": "BFCHX4211",
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2019-12-23T16:12:20+00:00"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:12:20",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 13,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 14,
+            "job_id": 4211,
+            "service_connect_id": "BFCHX4211",
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4211,
+                "Site": {
+                    "ID": 6023
+                },
+                "OrderNo": "BFCHX4211",
+                "DateModified": "2019-12-23T16:12:20+00:00",
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "Name": "NOT_USED_NAME"
+                        }
+                    },
+                    {
+                        "CustomField": {
+                            "Name": "SubcontractOrderID"
+                        },
+                        "Value": "TEST4211"
+                    },
+                    {
+                        "CustomField": {
+                            "Name": "NOT_USED_NAME"
+                        }
+                    }
+                ]
+            },
+            "status": 200,
+            "date": "2019-12-23 16:12:20",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 15,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "password",
+                "username": "fake_service_connect_username",
+                "password": "fake_service_connect_password"
+            },
+            "response": {
+                "access_token": "fake_service_connect_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:55",
+            "handler": "GetServiceConnectToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 16,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY421*"
+                }
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 17,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "SubcontractOrderId": "TEST4211",
+                "CustomerExternalId": "PARCENY421*",
+                "CategoryExternalId": "02 Appointment made",
+                "Comments": "02 Appointment made"
+            },
+            "response": {
+                "any-field": {
+                    "any-str-SubcontractOrderId-any-str": [
+                        "Any Str Could not convert Any Str"
+                    ]
+                }
+            },
+            "status": 400,
+            "date": "2019-12-23 16:16:01",
+            "handler": "BookSubcontractorOrderPatch",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 18,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "SubcontractOrderId": 123456
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 19,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "Value": "123456"
+            },
+            "response": "No Content",
+            "status": 204,
+            "date": "2020-02-11 14:12:00",
+            "handler": "PatchJobCustomField_10",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 20,
+            "job_id": 4211,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4211",
+                "SubcontractOrderId": 123456,
+                "CustomerExternalId": "PARCENY421*",
+                "CategoryExternalId": "02 Appointment made",
+                "Comments": "02 Appointment made"
+            },
+            "response": {
+                "any": "data"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:16:02",
+            "handler": "BookSubcontractorOrderPatch",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        }
+    ],
+    "deleted": []
+}

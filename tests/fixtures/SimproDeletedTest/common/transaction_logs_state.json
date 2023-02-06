@@ -15,115 +15,6 @@
             "job_id": 46944,
             "service_connect_id": null,
             "request": {
-                "grant_type": "client_credentials",
-                "client_id": "fake_simpro_client_id",
-                "client_secret": "fake_simpro_client_secret"
-            },
-            "response": {
-                "access_token": "b654dbdd37ab1bb98bd41773912313ba95751bb1",
-                "expires_in": 3600,
-                "token_type": "Bearer",
-                "scope": null
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:48",
-            "handler": "GetSimproToken",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 10,
-            "job_id": 46944,
-            "service_connect_id": null,
-            "request": null,
-            "response": {
-                "ID": 6023,
-                "Name": "Harcourts",
-                "Address": {
-                    "Address": "Lewes Road",
-                    "City": "Essex",
-                    "State": "",
-                    "PostalCode": "TN1 A4Q",
-                    "Country": "Australia"
-                },
-                "BillingAddress": {
-                    "Address": "",
-                    "City": "",
-                    "State": "",
-                    "PostalCode": ""
-                },
-                "BillingContact": "TN1 A4Q",
-                "PrimaryContact": {
-                    "Title": "",
-                    "GivenName": "",
-                    "FamilyName": "",
-                    "Email": "",
-                    "WorkPhone": "",
-                    "CellPhone": "",
-                    "Fax": "",
-                    "Position": "",
-                    "PreferredNotificationMethod": ""
-                },
-                "PublicNotes": "",
-                "PrivateNotes": "",
-                "Zone": [],
-                "PreferredTechs": [],
-                "DateModified": "2019-12-19T09:21:11+00:00",
-                "Customers": [
-                    {
-                        "ID": 13083,
-                        "CompanyName": "Obama, Michelle",
-                        "GivenName": "Michelle",
-                        "FamilyName": "Obama"
-                    },
-                    {
-                        "ID": 5864,
-                        "CompanyName": "Harcourts",
-                        "GivenName": "",
-                        "FamilyName": ""
-                    }
-                ],
-                "Archived": false,
-                "CustomFields": [
-                    {
-                        "CustomField": {
-                            "ID": 4,
-                            "Name": "~UPRN",
-                            "Type": "Text",
-                            "IsMandatory": false,
-                            "ListItems": []
-                        },
-                        "Value": "PARCENY019"
-                    },
-                    {
-                        "CustomField": {
-                            "ID": 36,
-                            "Name": "Contract No",
-                            "Type": "Text",
-                            "IsMandatory": false,
-                            "ListItems": []
-                        },
-                        "Value": null
-                    }
-                ]
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "GetSite",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 11,
-            "job_id": 46944,
-            "service_connect_id": null,
-            "request": {
                 "grant_type": "password",
                 "username": "fake_service_connect_username",
                 "password": "fake_service_connect_password"
@@ -146,7 +37,29 @@
             "cp12_job_result": null
         },
         {
-            "id": 12,
+            "id": 10,
+            "job_id": 46944,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX46438",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY019"
+                }
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:55",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 11,
             "job_id": 46944,
             "service_connect_id": "CHX46446",
             "request": {
@@ -180,7 +93,7 @@
             "cp12_job_result": null
         },
         {
-            "id": 13,
+            "id": 12,
             "job_id": 46944,
             "service_connect_id": null,
             "request": {

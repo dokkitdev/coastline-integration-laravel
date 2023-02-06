@@ -11,6 +11,7 @@ return [
     'simpro_asset_mot_custom_field_id' => env('SIMPRO_ASSET_MOT_CUSTOM_FIELD_ID', 1943),
     'simpro_asset_preceed_custom_field_id' => env('SIMPRO_ASSET_PRECEED_CUSTOM_FIELD_ID', 1912),
     'simpro_job_number_of_visits_custom_field_id' => env('SIMPRO_JOB_NUMBER_OF_VISITS_CUSTOM_FIELD_ID', 13),
+    'simpro_job_subcontract_order_id_custom_field_id' => (int) env('SIMPRO_JOB_SUBCONTRACT_ORDER_ID_CUSTOM_FIELD_ID', 10),
     'cp12_job_do' => env('CP12_JOB_DO', false),
     'cp12_job_reparse' => env('CP12_JOB_REPARSE', false),
     'simpro_job_do' => env('SIMPRO_JOB_DO', false),
@@ -28,7 +29,7 @@ return [
 
     'blueflame_email' => env('BLUEFLAME_EMAIL'),
     'blueflame_cc_email' => env('BLUEFLAME_CC_EMAIL'),
-    'blueflame_adminteam_email' => env('BLUEFLAME_ADMINTEAM_EMAIL'),
+    'blueflame_adminteam_email' => env('BLUEFLAME_ADMINTEAM_EMAIL', 'blueflame.adminteam@example.com'),
 
     'count_webhooks_handle' => env('COUNT_WEBHOOKS_HANDLE', 1000),
 
