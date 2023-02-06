@@ -51,13 +51,7 @@
                 "SubcontractOrderId": "6530",
                 "CustomerExternalId": "PARCENY019",
                 "CategoryExternalId": "06 Cancel Order",
-                "Comments": "06 Cancel Order",
-                "Codes": [
-                    {
-                        "CodeExternalId": "BLF046",
-                        "Quantity": 1
-                    }
-                ]
+                "Comments": "06 Cancel Order"
             },
             "headers": {
                 "Accept": "application/json; version=3",

@@ -181,13 +181,7 @@
                 "SubcontractOrderId": "TEST",
                 "CustomerExternalId": "PARCENY019",
                 "CategoryExternalId": "06 Cancel Order",
-                "Comments": "06 Cancel Order",
-                "Codes": [
-                    {
-                        "CodeExternalId": "BLF046",
-                        "Quantity": 1
-                    }
-                ]
+                "Comments": "06 Cancel Order"
             },
             "response": {
                 "any": "data"
