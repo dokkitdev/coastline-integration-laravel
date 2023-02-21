@@ -39,5 +39,7 @@ class SimproScheduleTest extends TestCase
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
         $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+
+        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
     }
 }
