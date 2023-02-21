@@ -1,0 +1,10 @@
+{
+    "App\\Mails\\CannonOrderDoesNotExistMail": [
+        {
+            "emails": [
+                "blueflame.adminteam@example.com"
+            ],
+            "fixture": "book_subcontractor_order_patch_error__order_does_not_exists__order_no_length_not_more_8/cannon_order_does_not_exist_mail.html"
+        }
+    ]
+}
