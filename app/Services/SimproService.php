@@ -11,6 +11,7 @@ use App\Exceptions\BadResponseOrderDoesNotExist;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use App\Jobs\SendMailJob;
+use App\Mails\CannonOrderDoesNotExistMail;
 use App\Mails\CP12AttachmentsMail;
 use App\Mails\PostAuditAttachmentsEmail;
 use Carbon\Carbon;
@@ -801,6 +802,8 @@ class SimproService extends EntityService
         try {
             $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
         } catch (BadResponseOrderDoesNotExist $exception) {
+            $initialPrimaryOrderNumber = $data['PrimaryOrderNumber'];
+
             if (strlen($data['PrimaryOrderNumber']) > 8) {
                 $data['PrimaryOrderNumber'] = substr($data['PrimaryOrderNumber'], 0, 8);
 
@@ -815,7 +818,7 @@ class SimproService extends EntityService
             }
 
             if ($shouldReport) {
-                //TODO: send email
+                dispatch(new SendMailJob(new CannonOrderDoesNotExistMail(config('app.blueflame_adminteam_email'), $simproJobId, $initialPrimaryOrderNumber)));
                 throw $exception;
             }
         } catch (BadResponseExceedsVariationLimitException $exception) {

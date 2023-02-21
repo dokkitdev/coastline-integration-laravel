@@ -119,7 +119,7 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         if (!$uprnCustomField['Value']) {
-            $mail = new CannonMissingUprnMail(config('app.blueflame_adminteam_email'), [
+            $mail = new CannonMissingUprnMail(config('app.`blueflame_adminteam_email`'), [
                 'siteId' => $site['ID'],
                 'jobId' => $job['ID'],
             ]);
