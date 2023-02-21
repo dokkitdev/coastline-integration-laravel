@@ -12,6 +12,7 @@ use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
 use App\Jobs\SendMailJob;
 use App\Mails\CannonOrderDoesNotExistMail;
+use App\Mails\CannonOrderExceedsVariationLimitMail;
 use App\Mails\CP12AttachmentsMail;
 use App\Mails\PostAuditAttachmentsEmail;
 use Carbon\Carbon;
@@ -827,14 +828,12 @@ class SimproService extends EntityService
                 'ContractExternalID' => 'CHL Blueflame'
             ], $simproJobId);
 
-            if (empty($salesOrder['SecondaryOrderNumber'])) {
-                //TODO: send email
-            } else {
+            if (!empty($salesOrder['SecondaryOrderNumber'])) {
                 $data['Codes'][0]['Quantity'] = 0;
                 $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId);
-
-                //TODO: send email
             }
+
+            dispatch(new SendMailJob(new CannonOrderExceedsVariationLimitMail(config('app.blueflame_adminteam_email'), $simproJobId, $data['SubcontractOrderId'])));
         } catch (BadResponseIncorrectSubcontractOrderId $exception) {
             $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
                 'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],
