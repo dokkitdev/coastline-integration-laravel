@@ -44,6 +44,8 @@ class SimproService extends EntityService
     protected const CATEGORY_EXTERNAL_ID_READY_TO_INVOICE = '07 Ready To Invoice';
     protected const CATEGORY_EXTERNAL_ID_ADD_COST = '08 Add Costs';
 
+    protected const WEBHOOK_DESCRIPTION_STATUS_FULLY_INVOICE = 'job : fully invoiced';
+
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
@@ -217,6 +219,10 @@ class SimproService extends EntityService
                 $this->jobCreated($data);
                 break;
             case 'job.status':
+                if (!Str::contains(strtolower(Arr::get($data, 'response.description', '')), self::WEBHOOK_DESCRIPTION_STATUS_FULLY_INVOICE)) {
+                    $this->jobUpdated($data);
+                }
+                break;
             case 'job.stage.invoiced':
                 $this->jobUpdated($data);
                 break;
