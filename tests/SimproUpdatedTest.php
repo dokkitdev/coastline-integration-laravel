@@ -28,6 +28,9 @@ class SimproUpdatedTest extends TestCase
             ['test_case' => 'completed_statuses'],
             ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_not_null'],
             ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_null'],
+            ['test_case' => 'webhook__type_job_stage_invoiced__check_processed'],
+            ['test_case' => 'webhook__type_job_status__any_description__check_processed'],
+            ['test_case' => 'webhook__type_job_status__description_fully_invoiced__check_not_processed'],
         ];
     }
 
