@@ -28,6 +28,7 @@ class TransactionLogService extends EntityService
     const HANDLER_MAIL_SENT = 'MailSent';
     const HANDLER_UPDATE_NUMBER_OF_VISITS = 'UpdateNumberOfVisits';
     const HANDLER_GET_SCHEDULE = 'GetSchedule';
+    const HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK = 'ProcessedJobStageInvoicedWebhook';
 
     public function __construct()
     {
@@ -64,6 +65,24 @@ class TransactionLogService extends EntityService
             'status' => Response::HTTP_OK,
             'handler' => self::HANDLER_UPDATE_NUMBER_OF_VISITS,
             'handle_status' => self::HANDLE_STATUS_NEW,
+        ]);
+    }
+
+    public function createProcessedJobStageInvoicedWebhook(int $jobId): void
+    {
+        $this->create([
+            'job_id' => $jobId,
+            'status' => Response::HTTP_OK,
+            'handler' => self::HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK,
+            'handle_status' => self::HANDLE_STATUS_SUCCESS,
+        ]);
+    }
+
+    public function existProcessedJobStageInvoicedWebhook(int $jobId): bool
+    {
+        return $this->exists([
+            'job_id' => $jobId,
+            'handler' => self::HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK,
         ]);
     }
 }
