@@ -80,7 +80,8 @@ INSERT INTO transaction_logs(id, job_id, service_connect_id, handler, status, da
      '{"PrimaryOrderNumber":"BF58456","SubcontractOrderId":"10511","CustomerExternalId":"HENSHORB01","CategoryExternalId":"02 Appointment made","Comments":"02 Appointment made"}',
      '{"PrimaryOrderNumber":"BF58456","SubcontractOrderId":10511,"CustomerExternalId":"HENSHORB01","CategoryExternalId":"02 Appointment made","Comments":"02 Appointment made","Codes":[]}',
      '2018-11-11 11:11:11', '2018-11-11 11:11:11', null, null),
-    (12, 4213, null, 'SimproWebhook', 200, null, null,
+    (12, 4213, null, 'ProcessedJobStageInvoicedWebhook', 200, null, null, null, '2018-11-11 11:11:11', '2018-11-11 11:11:11', 'success', null),
+    (13, 4213, null, 'SimproWebhook', 200, null, null,
      '{
            "ID": "job.stage.invoiced",
            "reference": {
