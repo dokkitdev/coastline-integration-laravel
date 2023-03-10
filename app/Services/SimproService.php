@@ -16,6 +16,7 @@ use App\Mails\CannonOrderExceedsVariationLimitMail;
 use App\Mails\CP12AttachmentsMail;
 use App\Mails\PostAuditAttachmentsEmail;
 use Carbon\Carbon;
+use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -43,6 +44,12 @@ class SimproService extends EntityService
     protected const CATEGORY_EXTERNAL_ID_CANCEL_ORDER = '06 Cancel Order';
     protected const CATEGORY_EXTERNAL_ID_READY_TO_INVOICE = '07 Ready To Invoice';
     protected const CATEGORY_EXTERNAL_ID_ADD_COST = '08 Add Costs';
+
+    protected const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
+    protected const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
+    protected const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
+    protected const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
+    protected const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -212,18 +219,20 @@ class SimproService extends EntityService
         $this->apiClient->refreshToken();
         $this->serviceConnectApiClient->refreshToken();
 
-        switch ($data['response']['ID']) {
-            case 'job.created':
+        $webhookType = $data['response']['ID'];
+
+        switch ($webhookType) {
+            case self::WEBHOOK_TYPE_JOB_CREATED:
                 $this->jobCreated($data);
                 break;
-            case 'job.status':
-            case 'job.stage.invoiced':
-                $this->jobUpdated($data);
+            case self::WEBHOOK_TYPE_JOB_STATUS:
+            case self::WEBHOOK_TYPE_JOB_STAGE_INVOICED:
+                $this->jobUpdated($data, $webhookType);
                 break;
-            case 'job.deleted':
+            case self::WEBHOOK_TYPE_JOB_DELETED:
                 $this->jobDeleted($data);
                 break;
-            case 'job.schedule.created':
+            case self::WEBHOOK_TYPE_SCHEDULE_CREATED:
                 $this->scheduleCreated($data);
                 break;
         }
@@ -288,7 +297,7 @@ class SimproService extends EntityService
         $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
     }
 
-    protected function jobUpdated($data)
+    protected function jobUpdated($data, $webhookType)
     {
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
@@ -313,7 +322,11 @@ class SimproService extends EntityService
         ) {
             $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $dateTriggered);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType, $dateTriggered);
+        }
+
+        if ($webhookType === self::WEBHOOK_TYPE_JOB_STAGE_INVOICED) {
+            $this->transactionLogService->createProcessedJobStageInvoicedWebhook($jobId);
         }
     }
 
@@ -336,7 +349,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $dateTriggered = null)
+    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType, $dateTriggered = null)
     {
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $categoryExternalId = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
@@ -350,6 +363,24 @@ class SimproService extends EntityService
                 : self::CATEGORY_EXTERNAL_ID_WORK_COMPLETED;
         } else {
             $categoryExternalId = self::CATEGORY_EXTERNAL_ID_NO_ACCESS;
+        }
+
+        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
+            switch ($webhookType) {
+                case self::WEBHOOK_TYPE_JOB_CREATED:
+                case self::WEBHOOK_TYPE_JOB_STATUS:
+                    if ($this->isReadyToInvoiceSent($jobId)) {
+                        return;
+                    }
+                    break;
+                case self::WEBHOOK_TYPE_JOB_STAGE_INVOICED:
+                    if ($this->isReadyToInvoiceSent($jobId) && !$this->transactionLogService->existProcessedJobStageInvoicedWebhook($jobId)) {
+                        return;
+                    }
+                    break;
+                default:
+                    throw new Exception('Unexpected webhook type for job updating');
+            }
         }
 
         $data = $this->prepareBookSubcontractorOrderPatchData($jobId, $job, $categoryExternalId);
@@ -533,7 +564,7 @@ class SimproService extends EntityService
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, self::WEBHOOK_TYPE_JOB_CREATED);
         }
     }
 

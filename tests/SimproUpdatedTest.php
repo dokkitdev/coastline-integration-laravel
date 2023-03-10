@@ -28,6 +28,14 @@ class SimproUpdatedTest extends TestCase
             ['test_case' => 'completed_statuses'],
             ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_not_null'],
             ['test_case' => 'ready_to_invoice__book_subcontractor_order_patch_error__exceeds_variation_limit__secondary_order_number_null'],
+            ['test_case' => 'webhook__job_created__status_completed__ready_to_invoice_not_sent_previously__processed'],
+            ['test_case' => 'webhook__job_created__status_completed__ready_to_invoice_sent_previously__skipped'],
+            ['test_case' => 'webhook__job_status__status_completed__ready_to_invoice_not_sent_previously__processed'],
+            ['test_case' => 'webhook__job_status__status_completed__ready_to_invoice_sent_previously__skipped'],
+            ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_not_sent_previously__webhook_processed_previously__processed'],
+            ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_not_sent_previously__webhook_not_processed_previously__processed'],
+            ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_sent_previously__webhook_processed_previously__processed'],
+            ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_sent_previously__webhook_not_processed_previously__skipped'],
         ];
     }
 
