@@ -1,0 +1,327 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4214",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "OrderNo": "BFCHX4214",
+                "Customer": {
+                    "ID": 13107
+                },
+                "Description": "",
+                "DateModified": "2019-12-23T16:12:20+00:00"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4214",
+            "data": {
+                "display": "all"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": 4214,
+                "Site": {
+                    "ID": 6023
+                },
+                "OrderNo": "BFCHX4214",
+                "Status": {
+                    "ID": 61,
+                    "Name": "Job : Fully Invoiced"
+                },
+                "Sections": [
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 34
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 56
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "DateModified": "2019-12-23T16:12:20+00:00",
+                "Total": {
+                    "ExTax": 600
+                },
+                "CustomFields": [
+                    {"CustomField": {"Name": "NOT_USED_NAME"}},
+                    {"CustomField": {"Name": "SubcontractOrderID"}, "Value": "TEST"},
+                    {"CustomField": {"Name": "NOT_USED_NAME"}}
+                ]
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 17:18:19 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.service.connect.api.url/WS-API/token",
+            "data": {
+                "grant_type": "password",
+                "username": "fake_service_connect_username",
+                "password": "fake_service_connect_password"
+            },
+            "headers": {
+                "Content-Type": "application/x-www-form-urlencoded"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_service_connect_token"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "ContractExternalId": "CHL Blueflame",
+                "SecondaryOrderNumber": 4214
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {"any": "data"},
+            "headers": {"Date": "Tue, 24 Dec 2019 10:06:13 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "Customer": {"ExternalId": "PARCENY019"},
+                "JobCodes": [
+                    {
+                        "Code": "QU0004",
+                        "Quantity": 568.24
+                    },
+                    {
+                        "Code": "QU0004",
+                        "Quantity": 568.24
+                    },
+                    {
+                        "Code": "BLF022",
+                        "Quantity": 0
+                    }
+                ]
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.service.connect.api.url/WS-API/API/BookSubcontractorOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "SubcontractOrderId": "TEST",
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "07 Ready To Invoice",
+                "Comments": "07 Ready To Invoice",
+                "Codes": [
+                    {
+                        "CodeExternalId": "BLF022",
+                        "Quantity": 600
+                    }
+                ]
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "PrimaryOrderNumber": "CHX46446"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4214/attachments/files/",
+            "data": {
+                "pageSize": 250
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": [
+                {
+                    "ID": "not-used",
+                    "Filename": "Record_For_Job_No_4215_any_str.pdf"
+                },
+                {
+                    "ID": "attachment_id_1",
+                    "Filename": "Record_For_Job_No_4214_any_str.pdf"
+                },
+                {
+                    "ID": "not-used",
+                    "Filename": "RecordFor_Job_No_4214_any_str.pdf"
+                },
+                {
+                    "ID": "attachment_id_2",
+                    "Filename": "Record_For_Job_No_4214_any_str_2.pdf"
+                },
+                {
+                    "ID": "not-used",
+                    "Filename": "4214_any_str.pdf"
+                }
+            ],
+            "headers": {"Date": null}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4214/attachments/files/attachment_id_1",
+            "data": {
+                "display": "Base64"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": "attachment_id_1",
+                "Filename": "Any Str.pdf",
+                "Base64Data": "dGVzdF9hdHRhY2htZW50X2NvbnRlbnQ=",
+                "DateAdded": "2021-03-30 15:26:00+01"
+            },
+            "headers": {"Date": null}
+        }
+    },
+    {
+        "request": {
+            "type": "get",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/2/jobs/4214/attachments/files/attachment_id_2",
+            "data": {
+                "display": "Base64"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "ID": "attachment_id_2",
+                "Filename": "Any Str.zip",
+                "Base64Data": "dGVzdF9hdHRhY2htZW50X2NvbnRlbnQ=",
+                "DateAdded": "2021-03-29 15:26:00+01"
+            },
+            "headers": {"Date": null}
+        }
+    }
+]
