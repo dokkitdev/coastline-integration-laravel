@@ -827,7 +827,7 @@ class SimproService extends EntityService
         return $data;
     }
 
-    protected function bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail = true)
+    protected function bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail = true, $previousExceptions = [])
     {
         $categoryExternalId = $data['CategoryExternalId'];
 
@@ -839,17 +839,9 @@ class SimproService extends EntityService
             if (strlen($data['PrimaryOrderNumber']) > 8) {
                 $data['PrimaryOrderNumber'] = substr($data['PrimaryOrderNumber'], 0, 8);
 
-                try {
-                    $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
-                    $shouldReport = false;
-                } catch (BadResponseOrderDoesNotExist $subException) {
-                    $shouldReport = true;
-                }
+                $previousExceptions[] = BadResponseOrderDoesNotExist::class;
+                $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
             } else {
-                $shouldReport = true;
-            }
-
-            if ($shouldReport) {
                 dispatch(new SendMailJob(new CannonOrderDoesNotExistMail(config('app.blueflame_adminteam_email'), $simproJobId, $initialPrimaryOrderNumber)));
                 throw $exception;
             }
@@ -866,6 +858,10 @@ class SimproService extends EntityService
 
             dispatch(new SendMailJob(new CannonOrderExceedsVariationLimitMail(config('app.blueflame_adminteam_email'), $simproJobId, $data['SubcontractOrderId'])));
         } catch (BadResponseIncorrectSubcontractOrderId $exception) {
+            if (in_array(BadResponseIncorrectSubcontractOrderId::class, $previousExceptions)) {
+                throw $exception;
+            }
+
             $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
                 'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],
                 'ContractExternalID' => 'CHL Blueflame'
@@ -880,16 +876,19 @@ class SimproService extends EntityService
 
             $data['SubcontractOrderId'] = $salesOrder['SubcontractOrderId'];
 
-            $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+            $previousExceptions[] = BadResponseIncorrectSubcontractOrderId::class;
+            $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
         } catch (BadResponseException $exception) {
-            if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
+            if (($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) && !in_array(BadResponseException::class, $previousExceptions)) {
+                $previousExceptions[] = BadResponseException::class;
+
                 $codeExternalId = $data['Codes'][0]['CodeExternalId'];
                 $quantity = $data['Codes'][0]['Quantity'];
 
                 $data['CategoryExternalId'] = self::CATEGORY_EXTERNAL_ID_ADD_COST;
                 $data['Comments'] = self::CATEGORY_EXTERNAL_ID_ADD_COST;
                 unset($data['Codes']);
-                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+                $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
 
                 $data['CategoryExternalId'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
                 $data['Comments'] = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
@@ -899,7 +898,8 @@ class SimproService extends EntityService
                         'Quantity' => $quantity
                     ]
                 ];
-                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail);
+
+                $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
             } else {
                 throw $exception;
             }

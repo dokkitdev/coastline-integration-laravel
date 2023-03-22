@@ -36,6 +36,11 @@ class SimproUpdatedTest extends TestCase
             ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_not_sent_previously__webhook_not_processed_previously__processed'],
             ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_sent_previously__webhook_processed_previously__processed'],
             ['test_case' => 'webhook__job_stage_invoiced__status_completed__ready_to_invoice_sent_previously__webhook_not_processed_previously__skipped'],
+            ['test_case' => 'book_subcontractor_order_patch_error__error_after_retry__finished_with_error__1'], //ready_to_invoice (general error) -> add_cost (general error)
+            ['test_case' => 'book_subcontractor_order_patch_error__error_after_retry__finished_with_error__2'], //ready_to_invoice (general error) -> add_cost (success) -> ready_to_invoice (general error)
+            ['test_case' => 'book_subcontractor_order_patch_error__error_after_retry__finished_with_error__3'], //ready_to_invoice (incorrect subcontract) -> ready_to_invoice (general error) -> add_cost (success) -> ready_to_invoice (exceeds variation limit) -> ready_to_invoice (general_error)
+            ['test_case' => 'book_subcontractor_order_patch_error__error_after_retry__finished_with_error__4'], //ready_to_invoice (incorrect subcontract) -> ready_to_invoice (incorrect subcontract)
+            ['test_case' => 'book_subcontractor_order_patch_error__error_after_retry__finished_successfully'], //ready_to_invoice (incorrect subcontract) -> ready_to_invoice (general error) -> add_cost (success) -> ready_to_invoice (exceeds variation limit) -> ready_to_invoice (success)
         ];
     }
 
