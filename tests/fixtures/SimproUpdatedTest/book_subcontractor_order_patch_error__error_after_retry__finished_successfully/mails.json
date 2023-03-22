@@ -1,0 +1,27 @@
+{
+    "App\\Mails\\CP12AttachmentsMail": [
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "book_subcontractor_order_patch_error__error_after_retry__finished_successfully/cp12_attachments_email_1.html"
+        },
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "book_subcontractor_order_patch_error__error_after_retry__finished_successfully/cp12_attachments_email_2.html"
+        }
+    ],
+    "App\\Mails\\CannonOrderExceedsVariationLimitMail": [
+        {
+            "emails": [
+                "blueflame.adminteam@example.com"
+            ],
+            "fixture": "book_subcontractor_order_patch_error__error_after_retry__finished_successfully/cannon_order_exceeds_variation_limit.html"
+        }
+    ],
+    "App\\Mails\\PostAuditAttachmentsEmail": []
+}

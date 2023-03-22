@@ -1,0 +1,306 @@
+{
+    "updated": [
+        {
+            "id": 102,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "error"
+        }
+    ],
+    "created": [
+        {
+            "id": 103,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 104,
+            "job_id": 4214,
+            "service_connect_id": "BFCHX4214",
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "OrderNo": "BFCHX4214",
+                "Customer": {
+                    "ID": 13107
+                },
+                "DateModified": "2019-12-23T16:12:20+00:00"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:12:20",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 105,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 106,
+            "job_id": 4214,
+            "service_connect_id": "BFCHX4214",
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4214,
+                "Site": {
+                    "ID": 6023
+                },
+                "OrderNo": "BFCHX4214",
+                "Status": {
+                    "ID": 61,
+                    "Name": "Job : Fully Invoiced"
+                },
+                "Sections": [
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 34
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 56
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "DateModified": "2019-12-23T16:12:20+00:00",
+                "Total": {
+                    "ExTax": 600
+                },
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "Name": "NOT_USED_NAME"
+                        }
+                    },
+                    {
+                        "CustomField": {
+                            "Name": "SubcontractOrderID"
+                        },
+                        "Value": "TEST"
+                    },
+                    {
+                        "CustomField": {
+                            "Name": "NOT_USED_NAME"
+                        }
+                    }
+                ]
+            },
+            "status": 200,
+            "date": "2019-12-23 16:12:20",
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 107,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "password",
+                "username": "fake_service_connect_username",
+                "password": "fake_service_connect_password"
+            },
+            "response": {
+                "access_token": "fake_service_connect_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:55",
+            "handler": "GetServiceConnectToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 108,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "Customer": {
+                    "ExternalId": "PARCENY019"
+                },
+                "JobCodes": [
+                    {
+                        "Code": "QU0004",
+                        "Quantity": 568.24
+                    },
+                    {
+                        "Code": "QU0004",
+                        "Quantity": 568.24
+                    },
+                    {
+                        "Code": "BLF022",
+                        "Quantity": 0
+                    }
+                ]
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 109,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "SubcontractOrderId": "TEST",
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "07 Ready To Invoice",
+                "Comments": "07 Ready To Invoice",
+                "Codes": [
+                    {
+                        "CodeExternalId": "BLF022",
+                        "Quantity": 600
+                    }
+                ]
+            },
+            "response": {
+                "any-field": {
+                    "any-str-SubcontractOrderId-any-str": [
+                        "Any Str Could not convert Any Str"
+                    ]
+                }
+            },
+            "status": 400,
+            "date": "2019-12-23 16:16:01",
+            "handler": "BookSubcontractorOrderPatch",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 110,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "ContractExternalID": "CHL Blueflame"
+            },
+            "response": {
+                "SubcontractOrderId": 123456
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 111,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "Value": "123456"
+            },
+            "response": "No Content",
+            "status": 204,
+            "date": "2020-02-11 14:12:00",
+            "handler": "PatchJobCustomField_10",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 112,
+            "job_id": 4214,
+            "service_connect_id": null,
+            "request": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "SubcontractOrderId": 123456,
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "07 Ready To Invoice",
+                "Comments": "07 Ready To Invoice",
+                "Codes": [
+                    {
+                        "CodeExternalId": "BLF022",
+                        "Quantity": 600
+                    }
+                ]
+            },
+            "response": {
+                "any-field": {
+                    "any-str-SubcontractOrderId-any-str": [
+                        "Any Str Could not convert Any Str"
+                    ]
+                }
+            },
+            "status": 400,
+            "date": "2019-12-23 16:16:01",
+            "handler": "BookSubcontractorOrderPatch",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        }
+    ],
+    "deleted": []
+}
