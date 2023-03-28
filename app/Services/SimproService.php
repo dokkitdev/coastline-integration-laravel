@@ -846,14 +846,27 @@ class SimproService extends EntityService
                 throw $exception;
             }
         } catch (BadResponseExceedsVariationLimitException $exception) {
+            if (in_array(BadResponseExceedsVariationLimitException::class, $previousExceptions)){
+                throw $exception;
+            }
+
             $salesOrder = $this->serviceConnectApiClient->getSalesOrder([
                 'PrimaryOrderNumber' => $data['PrimaryOrderNumber'],
                 'ContractExternalID' => 'CHL Blueflame'
             ], $simproJobId);
 
             if (!empty($salesOrder['SecondaryOrderNumber'])) {
-                $data['Codes'][0]['Quantity'] = 0;
-                $this->serviceConnectApiClient->bookSubcontractorOrderPatch($data, $simproJobId);
+                list($quantity, $codeExternalId) = $this->zeroValueOrderComplete(0, $data['Codes'][0]['CodeExternalId']);
+
+                $data['Codes'] = [
+                    [
+                        'CodeExternalId' => $codeExternalId,
+                        'Quantity' => $quantity
+                    ]
+                ];
+
+                $previousExceptions[] = BadResponseExceedsVariationLimitException::class;
+                $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
             }
 
             dispatch(new SendMailJob(new CannonOrderExceedsVariationLimitMail(config('app.blueflame_adminteam_email'), $simproJobId, $data['SubcontractOrderId'])));
@@ -879,7 +892,7 @@ class SimproService extends EntityService
             $previousExceptions[] = BadResponseIncorrectSubcontractOrderId::class;
             $this->bookSubcontractorOrderPatch($data, $simproJobId, $sendEmail, $previousExceptions);
         } catch (BadResponseException $exception) {
-            if (($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) && !in_array(BadResponseException::class, $previousExceptions)) {
+            if (($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) && (Arr::last($previousExceptions) !== BadResponseException::class)) {
                 $previousExceptions[] = BadResponseException::class;
 
                 $codeExternalId = $data['Codes'][0]['CodeExternalId'];
