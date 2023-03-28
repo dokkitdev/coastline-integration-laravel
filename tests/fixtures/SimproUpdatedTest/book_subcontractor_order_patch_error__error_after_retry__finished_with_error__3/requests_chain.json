@@ -175,7 +175,7 @@
                         "Quantity": 568.24
                     },
                     {
-                        "Code": "BLF022",
+                        "Code": "BLF011",
                         "Quantity": 0
                     }
                 ]
@@ -195,7 +195,7 @@
                 "Comments": "07 Ready To Invoice",
                 "Codes": [
                     {
-                        "CodeExternalId": "BLF022",
+                        "CodeExternalId": "BLF011",
                         "Quantity": 600
                     }
                 ]
@@ -269,7 +269,7 @@
                 "Comments": "07 Ready To Invoice",
                 "Codes": [
                     {
-                        "CodeExternalId": "BLF022",
+                        "CodeExternalId": "BLF011",
                         "Quantity": 600
                     }
                 ]
@@ -325,7 +325,7 @@
                 "Comments": "07 Ready To Invoice",
                 "Codes": [
                     {
-                        "CodeExternalId": "BLF022",
+                        "CodeExternalId": "BLF011",
                         "Quantity": 600
                     }
                 ]
@@ -342,8 +342,8 @@
                 "Message":"The request is invalid.",
                 "ModelState":{
                     "BookSubContractorOrderUpdate":["Subcontract Order '123456' Exceeds Variation Limit"]
-
-                }},
+                }
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -381,8 +381,8 @@
                 "Comments": "07 Ready To Invoice",
                 "Codes": [
                     {
-                        "CodeExternalId": "BLF022",
-                        "Quantity": 0
+                        "CodeExternalId": "BLF044",
+                        "Quantity": 1
                     }
                 ]
             },
@@ -396,6 +396,65 @@
             "status_code": 400,
             "data": {
                 "any": "data"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.service.connect.api.url/WS-API/API/BookSubcontractorOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "SubcontractOrderId": "123456",
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "08 Add Costs",
+                "Comments": "08 Add Costs"
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "any": "data"
+            },
+            "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.service.connect.api.url/WS-API/API/BookSubcontractorOrder",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX4214",
+                "SubcontractOrderId": "123456",
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "07 Ready To Invoice",
+                "Comments": "07 Ready To Invoice",
+                "Codes": [
+                    {
+                        "CodeExternalId": "BLF044",
+                        "Quantity": 1
+                    }
+                ]
+            },
+            "headers": {
+                "Accept": "application/json; version=3",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_service_connect_token"
+            }
+        },
+        "response": {
+            "status_code": 400,
+            "data": {
+                "Message":"The request is invalid.",
+                "ModelState":{
+                    "BookSubContractorOrderUpdate":["Subcontract Order '123456' Exceeds Variation Limit"]
+                }
             },
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
