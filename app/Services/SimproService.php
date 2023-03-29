@@ -15,6 +15,7 @@ use App\Mails\CannonOrderDoesNotExistMail;
 use App\Mails\CannonOrderExceedsVariationLimitMail;
 use App\Mails\CP12AttachmentsMail;
 use App\Mails\PostAuditAttachmentsEmail;
+use App\Models\TransactionLog;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Support\Arr;
@@ -44,12 +45,15 @@ class SimproService extends EntityService
     protected const CATEGORY_EXTERNAL_ID_CANCEL_ORDER = '06 Cancel Order';
     protected const CATEGORY_EXTERNAL_ID_READY_TO_INVOICE = '07 Ready To Invoice';
     protected const CATEGORY_EXTERNAL_ID_ADD_COST = '08 Add Costs';
+    protected const CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED = 'invoice_total_adjusted';
 
     protected const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
     protected const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
     protected const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
     protected const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
     protected const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
+
+    protected const WEBHOOK_DESCRIPTION_PATTERN_INVOICE_TOTAL_ADJUSTED = '/^.*Status.*Invoice total Adjusted.*$/i';
 
     protected $apiClient;
     protected $serviceConnectApiClient;
@@ -226,6 +230,12 @@ class SimproService extends EntityService
                 $this->jobCreated($data);
                 break;
             case self::WEBHOOK_TYPE_JOB_STATUS:
+                if (preg_match(self::WEBHOOK_DESCRIPTION_PATTERN_INVOICE_TOTAL_ADJUSTED, Arr::get($data, 'response.description', ''))) {
+                    $this->jobInvoiceAdjusted($data);
+                } else {
+                    $this->jobUpdated($data, $webhookType);
+                }
+                break;
             case self::WEBHOOK_TYPE_JOB_STAGE_INVOICED:
                 $this->jobUpdated($data, $webhookType);
                 break;
@@ -295,6 +305,29 @@ class SimproService extends EntityService
         ];
 
         $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+    }
+
+    protected function jobInvoiceAdjusted(TransactionLog $transactionLog)
+    {
+        $companyId = $transactionLog['response']['reference']['companyID'];
+        $simproJobId = $transactionLog['response']['reference']['jobID'];
+
+        $job = $this->apiClient->getJob($companyId, $simproJobId);
+
+        $quantity = Arr::get($job, 'Total.ExTax', 0);
+
+        if ($quantity >= 500) {
+            return;
+        }
+
+        $data = $this->prepareBookSubcontractorOrderPatchData($simproJobId, $job, self::CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED);
+
+        if ($data['Codes'][0]['Quantity'] !== 0) {
+            $this->bookSubcontractorOrderPatch($data, $simproJobId);
+        }
+
+        $data = $this->prepareBookSubcontractorOrderPatchData($simproJobId, $job, self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE);
+        $this->bookSubcontractorOrderPatch($data, $simproJobId);
     }
 
     protected function jobUpdated($data, $webhookType)
@@ -787,8 +820,8 @@ class SimproService extends EntityService
             'PrimaryOrderNumber' => $simproJob['OrderNo'],
             'SubcontractOrderId' => $customField['Value'],
             'CustomerExternalId' => $siteUprnFromSalesOrder,
-            'CategoryExternalId' => $categoryExternalId,
-            'Comments' => $categoryExternalId
+            'CategoryExternalId' => ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED) ? self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE : $categoryExternalId,
+            'Comments' => ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED) ? self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE : $categoryExternalId,
         ];
 
         if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
@@ -820,6 +853,13 @@ class SimproService extends EntityService
                 [
                     'CodeExternalId' => $codeExternalId,
                     'Quantity' => $quantity
+                ]
+            ];
+        } elseif ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED) {
+            $data['Codes'] = [
+                [
+                    'CodeExternalId' => 'BLF012',
+                    'Quantity' => Arr::get($salesOrder, 'JobCodes.0.Quantity', 0) * -1
                 ]
             ];
         }
