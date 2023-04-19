@@ -64,6 +64,8 @@ abstract class TestCase extends BaseTestCase
             return;
         }
 
+        $dump = preg_replace('/--.*/', '', $dump);
+
         if ($clearDb) {
             $databaseTables = $this->getTables();
             $scheme = config('database.default');
