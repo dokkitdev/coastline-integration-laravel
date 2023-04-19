@@ -29,6 +29,7 @@ class TransactionLogService extends EntityService
     const HANDLER_UPDATE_NUMBER_OF_VISITS = 'UpdateNumberOfVisits';
     const HANDLER_GET_SCHEDULE = 'GetSchedule';
     const HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK = 'ProcessedJobStageInvoicedWebhook';
+    const HANDLER_GET_JOB = 'GetJob';
 
     public function __construct()
     {

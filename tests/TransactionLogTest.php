@@ -2,16 +2,18 @@
 
 namespace App\Tests;
 
-use App\Models\TransactionLog;
-
 class TransactionLogTest extends TestCase
 {
+    protected $originTransactionLogsState;
+
+    protected $autoLoadOriginTableState = [
+        'transaction_logs' => 'originTransactionLogsState'
+    ];
+
     public function testDeleteOldTransactions()
     {
         $this->artisan('transactions:clear-old', [])->assertExitCode(0);
 
-        $transactionLog = TransactionLog::all()->toArray();
-
-        $this->assertEqualsFixture('clear_old_transactions.json', $transactionLog);
+        $this->assertChangesEqualsFixture('transaction_logs', 'delete_old_transactions__transaction_logs_state.json', $this->originTransactionLogsState);
     }
 }

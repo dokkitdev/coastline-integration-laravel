@@ -59,7 +59,7 @@ abstract class BaseApiClient
         $content = $this->httpRequestService->parseJsonResponse($response);
 
         try {
-            if ($handler === 'GetJob') {
+            if ($handler === TransactionLogService::HANDLER_GET_JOB) {
                 $date = Carbon::createFromFormat('Y-m-d\TH:i:s+', Arr::get($content, 'DateModified'))
                     ->format('Y-m-d H:i:s');
             } else {

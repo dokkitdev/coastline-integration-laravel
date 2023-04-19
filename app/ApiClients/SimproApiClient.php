@@ -91,7 +91,7 @@ class SimproApiClient extends BaseApiClient
             'display' => 'all'
         ];
 
-        return $this->makeRequest($jobId, 'get', 'GetJob', $query, $url);
+        return $this->makeRequest($jobId, 'get', TransactionLogService::HANDLER_GET_JOB, $query, $url);
     }
 
     public function getJobAttachments($companyId, $jobId)
