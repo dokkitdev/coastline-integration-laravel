@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Services\TransactionLogService;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\DB;
 use RonasIT\Support\Repositories\BaseRepository;
 use App\Models\TransactionLog;
 use Symfony\Component\HttpFoundation\Response;
@@ -55,7 +57,7 @@ class TransactionLogRepository extends BaseRepository
         return $this
             ->getQuery()
             ->where('job_id', $jobId)
-            ->where('handler', 'GetJob')
+            ->where('handler', TransactionLogService::HANDLER_GET_JOB)
             ->where('status', Response::HTTP_OK)
             ->orderBy('id', 'desc')
             ->first();
@@ -89,7 +91,7 @@ class TransactionLogRepository extends BaseRepository
         return $this
             ->getQuery([
                 'job_id' => $jobId,
-                'handler' => 'GetJob',
+                'handler' => TransactionLogService::HANDLER_GET_JOB,
                 'status' => Response::HTTP_OK,
             ])
             ->orderBy('id', 'desc')
@@ -120,7 +122,7 @@ class TransactionLogRepository extends BaseRepository
         return $this
             ->getQuery()
             ->where('job_id', $jobId)
-            ->where('handler', 'GetJob')
+            ->where('handler', TransactionLogService::HANDLER_GET_JOB)
             ->where('status', Response::HTTP_OK)
             ->where('date', '<', $date)
             ->orderBy('date', 'desc')
@@ -161,6 +163,21 @@ class TransactionLogRepository extends BaseRepository
         return $this
             ->getQuery()
             ->where('created_at', '<', $date)
+            ->whereNotIn('id', function (Builder $query) use ($date) {
+                $subQuery = DB::query()
+                    ->select([
+                        'id',
+                        DB::raw("ROW_NUMBER() OVER (PARTITION BY job_id ORDER BY response->>'DateModified' DESC NULLS LAST, id DESC) as priority")
+                    ])
+                    ->from('transaction_logs')
+                    ->where('created_at', '<', $date)
+                    ->where('handler', TransactionLogService::HANDLER_GET_JOB);
+
+                $query
+                    ->select('id')
+                    ->fromSub($subQuery, 'ids')
+                    ->where(DB::raw('ids.priority'), 1);
+            })
             ->delete();
     }
 
