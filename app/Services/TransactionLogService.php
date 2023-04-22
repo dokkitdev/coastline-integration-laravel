@@ -18,6 +18,7 @@ class TransactionLogService extends EntityService
     const HANDLE_STATUS_WRONG_CUSTOMER = 'wrong_customer';
     const HANDLE_STATUS_TURNED_OFF = 'turned_off';
     const HANDLE_STATUS_RETRY = 'retry';
+    const HANDLE_STATUS_RETRIED = 'retried';
 
     const CP12_JOB_ERROR = 'error';
     const CP12_JOB_SUCCESS = 'success';
