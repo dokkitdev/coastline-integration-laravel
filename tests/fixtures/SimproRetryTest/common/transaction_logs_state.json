@@ -3,17 +3,22 @@
         {
             "id": 2,
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null
+            "handle_status": "retried"
+        },
+        {
+            "id": 3,
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": "retried"
         },
         {
             "id": 5,
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null
+            "handle_status": "retried"
         },
         {
             "id": 7,
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null
+            "handle_status": "retried"
         }
     ],
     "created": [
@@ -79,7 +84,7 @@
             "handler": "PatchJobCustomField_10",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
+            "handle_status": "retry",
             "cp12_job": null,
             "cp12_job_result": null
         },
@@ -104,7 +109,7 @@
             "handler": "PatchJobCustomField_10",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
+            "handle_status": "retry",
             "cp12_job": null,
             "cp12_job_result": null
         },
