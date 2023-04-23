@@ -9,9 +9,11 @@ class SimproUpdatedTest extends TestCase
     use MockHttpRequestServiceTrait;
 
     protected $originTransactionLogsState;
+    protected $originSentPostAuditAttachmentsState;
 
     protected $autoLoadOriginTableState = [
-        'transaction_logs' => 'originTransactionLogsState'
+        'transaction_logs' => 'originTransactionLogsState',
+        'sent_post_audit_attachments' => 'originSentPostAuditAttachmentsState',
     ];
 
     public function getTestJobUpdatedData()
@@ -60,6 +62,29 @@ class SimproUpdatedTest extends TestCase
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
         $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+
+        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
+    }
+
+    public function getTestSendPostAuditAttachmentsData()
+    {
+        return [
+            ['test_case' => 'post_audit_report_status__check_post_audit_attachments_sent'],
+            ['test_case' => 'not_post_audit_report_status__check_post_audit_attachments_not_sent'],
+        ];
+    }
+
+    /** @dataProvider getTestSendPostAuditAttachmentsData */
+    public function testSendPostAuditAttachments($testCase)
+    {
+        $this->loadTestDump("{$testCase}/dump.sql");
+
+        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+        $this->assertChangesEqualsFixture('sent_post_audit_attachments', "{$testCase}/sent_post_audit_attachments_state.json", $this->originSentPostAuditAttachmentsState);
 
         $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
     }
