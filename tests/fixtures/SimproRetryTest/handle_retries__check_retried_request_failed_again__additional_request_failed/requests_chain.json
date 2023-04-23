@@ -1,0 +1,62 @@
+[
+    {
+        "request": {
+            "type": "post",
+            "url": "https://fake.simro.api.url/oauth2/token",
+            "data": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        },
+        "response": {
+            "status_code": 200,
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
+            "headers": {"Date": "Sun, 11 Nov 2018 00:00:00 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/4215",
+            "data": {
+                "OrderNo": "CHX46446"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 204,
+            "data": null,
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
+        }
+    },
+    {
+        "request": {
+            "type": "patch",
+            "url": "https://fake.simro.api.url/api/v1.0/companies/0/jobs/4215/customFields/10",
+            "data": {
+                "Value": "6545"
+            },
+            "headers": {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+                "Authorization": "Bearer fake_simpro_token"
+            }
+        },
+        "response": {
+            "status_code": 422,
+            "data": {"any": "data"},
+            "headers": {"Date": "Mon, 23 Dec 2019 16:15:57 GMT"}
+        }
+    }
+]

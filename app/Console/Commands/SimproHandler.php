@@ -217,11 +217,11 @@ class SimproHandler extends Command
 
                 if ($transactionLog['handler'] === 'PatchJob') {
                     if (Arr::has($transactionLog, 'request.OrderNo')) {
-                        $result = $this->simproApiClient->patchJob($companyId, $jobId, [
+                        $patchJobResult = $this->simproApiClient->patchJob($companyId, $jobId, [
                             'OrderNo' => $transactionLog['request']['OrderNo'],
                         ]);
 
-                        if (empty($result)) {
+                        if (empty($patchJobResult)) {
                             $log = $this->transactionLogService->first([
                                 'job_id' => $jobId,
                                 'handler' => 'BookSubcontractorOrderPost',
@@ -234,7 +234,7 @@ class SimproHandler extends Command
                             }
                         }
                     } else {
-                        $result = $this->simproApiClient->patchJob($companyId, $jobId, [
+                        $this->simproApiClient->patchJob($companyId, $jobId, [
                             'Tags' => $transactionLog['request']['Tags'],
                         ]);
                     }
@@ -244,20 +244,18 @@ class SimproHandler extends Command
                     $exploded = explode('_', $transactionLog['handler']);
                     $customFieldId = $exploded[1];
                     $value = $transactionLog['request']['Value'];
-                    $result = $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
+                    $this->simproApiClient->patchJobCustomFieldValue($companyId, $jobId, $customFieldId, $value);
                 }
 
                 if ($transactionLog['handler'] === 'SalesOrderPatch') {
                     $data = $transactionLog['request'];
 
-                    $result = $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+                    $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
                 }
 
-                if (empty($result)) {
-                    $this->transactionLogService->update($transactionLog->id, [
-                        'handle_status' => null
-                    ]);
-                }
+                $this->transactionLogService->update($transactionLog->id, [
+                    'handle_status' => TransactionLogService::HANDLE_STATUS_RETRIED,
+                ]);
             } catch (Exception $e) {
                 if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
                     throw $e;

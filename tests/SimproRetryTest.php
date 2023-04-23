@@ -18,6 +18,10 @@ class SimproRetryTest extends TestCase
     {
         return [
             ['test_case' => 'common'],
+            ['test_case' => 'handle_retries__check_all_failed_requests_are_marked_to_retry'],
+            ['test_case' => 'handle_retries__check_retried_request_failed_again__initial_request_failed'],
+            ['test_case' => 'handle_retries__check_retried_request_failed_again__additional_request_failed'],
+            ['test_case' => 'handle_retries__success'],
         ];
     }
 
