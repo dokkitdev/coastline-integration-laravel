@@ -79,12 +79,4 @@ class TransactionLogService extends EntityService
             'handle_status' => self::HANDLE_STATUS_SUCCESS,
         ]);
     }
-
-    public function existProcessedJobStageInvoicedWebhook(int $jobId): bool
-    {
-        return $this->exists([
-            'job_id' => $jobId,
-            'handler' => self::HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK,
-        ]);
-    }
 }

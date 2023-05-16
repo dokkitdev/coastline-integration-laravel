@@ -356,7 +356,7 @@ class SimproService extends EntityService
         ) {
             $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId);
         }
 
         if ($webhookType === self::WEBHOOK_TYPE_JOB_STAGE_INVOICED) {
@@ -383,7 +383,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType)
+    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId)
     {
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $categoryExternalId = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
@@ -399,22 +399,8 @@ class SimproService extends EntityService
             $categoryExternalId = self::CATEGORY_EXTERNAL_ID_NO_ACCESS;
         }
 
-        if ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) {
-            switch ($webhookType) {
-                case self::WEBHOOK_TYPE_JOB_CREATED:
-                case self::WEBHOOK_TYPE_JOB_STATUS:
-                    if ($this->isReadyToInvoiceSent($jobId)) {
-                        return;
-                    }
-                    break;
-                case self::WEBHOOK_TYPE_JOB_STAGE_INVOICED:
-                    if ($this->isReadyToInvoiceSent($jobId) && !$this->transactionLogService->existProcessedJobStageInvoicedWebhook($jobId)) {
-                        return;
-                    }
-                    break;
-                default:
-                    throw new Exception('Unexpected webhook type for job updating');
-            }
+        if (($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE) && ($this->isReadyToInvoiceSent($jobId))) {
+            return;
         }
 
         $data = $this->prepareBookSubcontractorOrderPatchData($jobId, $job, $categoryExternalId);
@@ -615,7 +601,7 @@ class SimproService extends EntityService
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, self::WEBHOOK_TYPE_JOB_CREATED);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId);
         }
     }
 
