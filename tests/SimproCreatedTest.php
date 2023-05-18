@@ -34,4 +34,18 @@ class SimproCreatedTest extends TestCase
 
         $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
     }
+
+    /**
+     * @testCase uprn_not_found
+     */
+    public function testJobCreatedUprnNotFound()
+    {
+        $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
+
+        $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
+
+        $this->assertMultipleMailsEquals($this->getJsonFixture('mails.json'));
+    }
 }
