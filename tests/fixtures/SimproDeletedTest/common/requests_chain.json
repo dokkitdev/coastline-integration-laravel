@@ -14,7 +14,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -61,7 +61,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -84,7 +84,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/SalesOrderPatch_response_success.json",
+            "data": "SalesOrderPatch_response_success.json",
             "headers": {"Date": "Tue, 24 Dec 2019 10:06:13 GMT"}
         }
     }

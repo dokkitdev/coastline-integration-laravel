@@ -8,33 +8,31 @@ class EicrSiteAttachmentsHistoryTest extends TestCase
 {
     use MockHttpRequestServiceTrait;
 
-    protected $originTransactionLogsState;
-    protected $originEicrSiteAttachmentsHistories;
-
-    protected $autoLoadOriginTableState = [
-        'transaction_logs' => 'originTransactionLogsState',
-        'eicr_site_attachments_histories' => 'originEicrSiteAttachmentsHistories',
+    protected $requiredOriginStates = [
+        'transaction_logs',
+        'eicr_site_attachments_histories',
     ];
 
     public function getTestEICRSiteAttachmentsHistoryData()
     {
         return [
-            ['test_case' => 'common'],
+            ['common'],
         ];
     }
 
-    /** @dataProvider getTestEICRSiteAttachmentsHistoryData */
-    public function testEICRSiteAttachmentsHistory($testCase)
+    /**
+     * @dataProvider getTestEICRSiteAttachmentsHistoryData
+     * @providedTestCase
+     */
+    public function testEICRSiteAttachmentsHistory()
     {
-        $this->loadTestDump("{$testCase}/dump.sql");
-
-        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
+        $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $this->assertChangesEqualsFixture('eicr_site_attachments_histories', "{$testCase}/eicr_site_attachments_histories_state.json", $this->originEicrSiteAttachmentsHistories);
-        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+        $this->assertChangesEqualsFixture('eicr_site_attachments_histories', 'eicr_site_attachments_histories_state.json');
+        $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
 
-        $this->assertMultipleMailsEquals($this->getJsonFixture("{$testCase}/mails.json"));
+        $this->assertMultipleMailsEquals($this->getJsonFixture('mails.json'));
     }
 }
