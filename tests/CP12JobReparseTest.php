@@ -8,30 +8,29 @@ class CP12JobReparseTest extends TestCase
 {
     use MockHttpRequestServiceTrait;
 
-    protected $originTransactionLogsState;
-
-    protected $autoLoadOriginTableState = [
-        'transaction_logs' => 'originTransactionLogsState'
+    protected $requiredOriginStates = [
+        'transaction_logs',
     ];
 
     public function getTestReparseTransactionsData()
     {
         return [
-            ['test_case' => 'common'],
+            ['common'],
         ];
     }
 
-    /** @dataProvider getTestReparseTransactionsData */
-    public function testReparseTransactions($testCase)
+    /**
+     * @dataProvider getTestReparseTransactionsData
+     * @providedTestCase
+     */
+    public function testReparseTransactions()
     {
         config()->set('app.simpro_job_do', false);
 
-        $this->loadTestDump("{$testCase}/dump.sql");
-
-        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
+        $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+        $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
     }
 }

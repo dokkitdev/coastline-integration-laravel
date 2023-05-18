@@ -4,7 +4,7 @@
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk"
             ],
-            "fixture": "cp12_attachment_handle/cp12_attachments_email.html"
+            "fixture": "cp12_attachments_email.html"
         }
     ]
 }

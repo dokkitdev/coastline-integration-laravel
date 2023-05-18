@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -34,7 +34,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -54,7 +54,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -73,7 +73,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetJob_response_success_project_job.json",
+            "data": "GetJob_response_success_project_job.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -90,7 +90,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSite_response_success.json",
+            "data": "GetSite_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
@@ -109,7 +109,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -165,7 +165,7 @@
         },
         "response": {
             "status_code": 201,
-            "data": "job_not_authorized__type_project__under_500/SalesOrderPost_response_success.json",
+            "data": "SalesOrderPost_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -185,7 +185,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/BookSubcontractorOrderPost_response_success.json",
+            "data": "BookSubcontractorOrderPost_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:58 GMT"}
         }
     },
@@ -206,7 +206,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSchedule_response_success.json",
+            "data": "GetSchedule_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
@@ -231,7 +231,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -250,7 +250,7 @@
         },
         "response": {
             "status_code": 204,
-            "data": "job_not_authorized__type_project__under_500/PatchJob_response_success.json",
+            "data": "PatchJob_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -269,7 +269,7 @@
         },
         "response": {
             "status_code": 204,
-            "data": "job_not_authorized__type_project__under_500/PatchJobCustomField_response_success.json",
+            "data": "PatchJobCustomField_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:57 GMT"}
         }
     }

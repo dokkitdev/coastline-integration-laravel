@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "cp12_attachment_saving/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -38,7 +38,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "cp12_attachment_saving/get_jobs_response_success.json",
+            "data": "get_jobs_response_success.json",
             "headers": {"any": "headers"}
         }
     },

@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -38,7 +38,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_sites_response_success.json",
+            "data": "get_sites_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -58,7 +58,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_site_attachments_response_success.json",
+            "data": "get_site_attachments_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -77,7 +77,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_site_attachment_base64file_response_success.json",
+            "data": "get_site_attachment_base64file_response_success.json",
             "headers": {"any": "headers"}
         }
     },

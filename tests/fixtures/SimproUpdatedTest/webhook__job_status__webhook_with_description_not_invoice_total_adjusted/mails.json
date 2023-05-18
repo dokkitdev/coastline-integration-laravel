@@ -5,28 +5,28 @@
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "webhook__job_status__webhook_with_description_not_invoice_total_adjusted/cp12_attachments_email_1.html"
+            "fixture": "cp12_attachments_email_1.html"
         },
         {
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "webhook__job_status__webhook_with_description_not_invoice_total_adjusted/cp12_attachments_email_2.html"
+            "fixture": "cp12_attachments_email_2.html"
         },
         {
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "webhook__job_status__webhook_with_description_not_invoice_total_adjusted/cp12_attachments_email_1.html"
+            "fixture": "cp12_attachments_email_1.html"
         },
         {
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "webhook__job_status__webhook_with_description_not_invoice_total_adjusted/cp12_attachments_email_2.html"
+            "fixture": "cp12_attachments_email_2.html"
         }
     ],
     "App\\Mails\\PostAuditAttachmentsEmail": []
