@@ -5,14 +5,14 @@
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "post_audit_report_status__check_post_audit_attachments_sent/job_updated__common__post_audit_attachment_1_email.html"
+            "fixture": "job_updated__common__post_audit_attachment_1_email.html"
         },
         {
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "post_audit_report_status__check_post_audit_attachments_sent/job_updated__common__post_audit_attachment_2_email.html"
+            "fixture": "job_updated__common__post_audit_attachment_2_email.html"
         }
     ]
 }

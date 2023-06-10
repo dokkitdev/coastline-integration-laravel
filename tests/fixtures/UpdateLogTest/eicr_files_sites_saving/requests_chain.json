@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_files_sites_saving/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -37,7 +37,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_files_sites_saving/get_sites_response_success.json",
+            "data": "get_sites_response_success.json",
             "headers": {"any": "headers"}
         }
     },

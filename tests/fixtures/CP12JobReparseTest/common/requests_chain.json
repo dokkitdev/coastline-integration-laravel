@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_success.json",
+            "data": "GetSimproToken_success.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:17 GMT"}
         }
     },
@@ -34,7 +34,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_success.json",
+            "data": "GetJob_success.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:20 GMT"}
         }
     },
@@ -54,7 +54,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAssetType_success_two_asset.json",
+            "data": "GetAssetType_success_two_asset.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:21 GMT"}
         }
     },
@@ -71,7 +71,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAsset_success_today.json",
+            "data": "GetAsset_success_today.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:23 GMT"}
         }
     },
@@ -88,7 +88,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAsset_success.json",
+            "data": "GetAsset_success.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:23 GMT"}
         }
     },
@@ -105,7 +105,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAssetServiceLevels_success.json",
+            "data": "GetAssetServiceLevels_success.json",
             "headers": {"Date": "Tue, 11 Feb 2020 13:38:26 GMT"}
         }
     },

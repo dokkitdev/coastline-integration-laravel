@@ -124,22 +124,33 @@ class SimproService extends EntityService
             $assetId = $asset['ID'];
             $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
             $lastServiceDate = $lastServiceDateCustomField['Value'];
+
             if ($this->isCP12Job($job, $lastTestDate, $lastServiceDate)) {
+                $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
+
+                $isCp12Job = true;
+                $existServiceLevels = isset($serviceLevelId);
+            } else {
+                $isCp12Job = false;
+                $existServiceLevels = null;
+            }
+
+            if ($isCp12Job && isset($serviceLevelId)) {
                 $status = true;
 
                 $lastYearsMOTDateCustomField = $this->getLastYearsMOTDate($asset['CustomFields']);
                 $lastYearsMOTDate = Arr::get($lastYearsMOTDateCustomField, 'Value');
 
-                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate);
+                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate, $serviceLevelId);
             } else {
-                $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId);
+                $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId, $existServiceLevels);
             }
         });
 
         return $status;
     }
 
-    protected function saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId)
+    protected function saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId, $existServiceLevels)
     {
         $customField = $this->filterCP12CustomField($job['CustomFields']);
         $customFieldValue = $customField['Value'];
@@ -171,6 +182,10 @@ class SimproService extends EntityService
         if ($lastTestDate === $lastServiceDate) {
             $falseMessage['errors']['last_test_date'] = $lastTestDate;
             $falseMessage['errors']['last_service_date'] = $lastServiceDate;
+        }
+
+        if ($existServiceLevels === false) {
+            $falseMessage['errors']['no_service_levels'] = true;
         }
 
         $transactionLog = $this->transactionLogService->repository->find($data['id']);
@@ -697,7 +712,7 @@ class SimproService extends EntityService
     {
         $serviceLevels = $this->apiClient->getAssetServiceLevels($companyId, $jobId, $siteId, $assetId);
 
-        return $serviceLevels[0]['ServiceLevel']['ID'];
+        return Arr::get($serviceLevels, '0.ServiceLevel.ID');
     }
 
     protected function getAsset($companyId, $jobId, $siteId)
@@ -770,10 +785,8 @@ class SimproService extends EntityService
             ($lastTestDate !== $lastServiceDate);
     }
 
-    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate)
+    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate, $serviceLevelId)
     {
-        $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
-
         $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId, $lastYearsMOTDate);
         $lastYearsMOTDateString = Carbon::createFromFormat('Y-m-d', $serviceDate->format('Y-m-d'))
             ->subYear()->format('Y-m-d');

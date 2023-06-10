@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -34,7 +34,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_job_response_success.json",
+            "data": "get_job_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -51,7 +51,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_site_response_success.json",
+            "data": "get_site_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -70,7 +70,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_job_attachments_response_success.json",
+            "data": "get_job_attachments_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -89,7 +89,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_job_attachment_base64file_response_success.json",
+            "data": "get_job_attachment_base64file_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -109,7 +109,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_site_attachments_response_success.json",
+            "data": "get_site_attachments_response_success.json",
             "headers": {"any": "headers"}
         }
     },
@@ -128,7 +128,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "eicr_cron_job_handle/get_site_attachment_base64file_response_success.json",
+            "data": "get_site_attachment_base64file_response_success.json",
             "headers": {"any": "headers"}
         }
     }
