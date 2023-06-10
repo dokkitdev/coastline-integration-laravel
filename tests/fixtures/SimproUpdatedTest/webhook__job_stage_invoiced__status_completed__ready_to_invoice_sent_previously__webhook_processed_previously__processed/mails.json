@@ -1,2 +1,33 @@
 {
+    "App\\Mails\\CP12AttachmentsMail": [
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "cp12_attachments_email_1.html"
+        },
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "cp12_attachments_email_2.html"
+        },
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "cp12_attachments_email_1.html"
+        },
+        {
+            "emails": [
+                "customer.satisfactionsurvey@coastlinehousing.co.uk",
+                "ingest+coastline@tcwin.co.uk"
+            ],
+            "fixture": "cp12_attachments_email_2.html"
+        }
+    ],
+    "App\\Mails\\PostAuditAttachmentsEmail": []
 }
