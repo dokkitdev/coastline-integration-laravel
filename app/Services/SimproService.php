@@ -38,6 +38,12 @@ class SimproService extends EntityService
     const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
     const COST_CENTER_ID = 43;
 
+    public const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
+    public const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
+    public const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
+    public const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
+    public const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
+
     protected const CATEGORY_EXTERNAL_ID_ORDER_ACKNOWLEDGEMENT = '01 Order acknowledgement';
     protected const CATEGORY_EXTERNAL_ID_APPOINTMENT_MADE = '02 Appointment made';
     protected const CATEGORY_EXTERNAL_ID_NO_ACCESS = '03 No access';
@@ -46,12 +52,6 @@ class SimproService extends EntityService
     protected const CATEGORY_EXTERNAL_ID_READY_TO_INVOICE = '07 Ready To Invoice';
     protected const CATEGORY_EXTERNAL_ID_ADD_COST = '08 Add Costs';
     protected const CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED = 'invoice_total_adjusted';
-
-    protected const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
-    protected const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
-    protected const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
-    protected const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
-    protected const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
 
     protected const WEBHOOK_DESCRIPTION_PATTERN_INVOICE_TOTAL_ADJUSTED = '/^.*Status.*Invoice total Adjusted.*$/i';
 
@@ -221,7 +221,7 @@ class SimproService extends EntityService
         } else {
             $job = $this->apiClient->getJob($companyId, $jobId);
 
-            if ($data['response']['ID'] === 'job.created') {
+            if ($data['response']['ID'] === self::WEBHOOK_TYPE_JOB_CREATED) {
                 if ($this->checkJobDescription($job)) {
                     $this->apiClient->patchJob($companyId, $jobId, [
                         'Tags' => [110]

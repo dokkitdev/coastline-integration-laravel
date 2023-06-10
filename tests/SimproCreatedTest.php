@@ -2,6 +2,7 @@
 
 namespace App\Tests;
 
+use App\Exceptions\ApiCallException;
 use App\Tests\Support\MockHttpRequestServiceTrait;
 
 class SimproCreatedTest extends TestCase
@@ -31,6 +32,34 @@ class SimproCreatedTest extends TestCase
         $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
+
+        $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
+    }
+
+    public function getTestJobCreatedExternalApiDownData()
+    {
+        return [
+            ['external_api_down__service_connect'],
+            ['external_api_down__simpro'],
+        ];
+    }
+
+    /**
+     * @dataProvider getTestJobCreatedExternalApiDownData
+     * @providedTestCase
+     */
+    public function testJobCreatedExternalApiDown()
+    {
+        $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
+
+        try {
+            $this->artisan('simpro:handle', [])->assertExitCode(0);
+        } catch (ApiCallException $exception) {
+            $this->assertEquals('Test Guzzle exception', $exception->getPrevious()->getMessage());
+            $exceptionThrown = true;
+        }
+
+        $this->assertTrue($exceptionThrown);
 
         $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
     }
