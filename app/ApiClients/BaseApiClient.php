@@ -2,11 +2,13 @@
 
 namespace App\ApiClients;
 
+use App\Exceptions\ApiCallException;
 use App\Exceptions\BadResponseException;
 use App\Services\TransactionLogService;
 use Carbon\Carbon;
 use GuzzleHttp\RequestOptions;
 use Illuminate\Support\Arr;
+use PHPUnit\Framework\ExpectationFailedException;
 use RonasIT\Support\Services\HttpRequestService;
 use Symfony\Component\HttpFoundation\Response;
 use Exception;
@@ -53,8 +55,26 @@ abstract class BaseApiClient
         $requestData = ($method === 'delete') ? $headers : $data;
         $method = "send{$method}";
 
-        $this->httpRequestService->set(RequestOptions::HTTP_ERRORS, false);
-        $response = $this->httpRequestService->$method($url, $requestData, $headers);
+        try {
+            $response = $this
+                ->httpRequestService
+                ->set(RequestOptions::HTTP_ERRORS, false)
+                ->$method($url, $requestData, $headers);
+        } catch (Exception $exception) {
+            if ((app()->environment() === 'testing') && ($exception instanceof ExpectationFailedException)) {
+                throw $exception;
+            }
+
+            $this->transactionLogService->create([
+                'status' => 999,
+                'request' => $data,
+                'response' => json_encode(['error' => $exception->getMessage()]),
+                'handler' => $handler,
+                'job_id' => $jobId
+            ]);
+
+            throw new ApiCallException($exception);
+        }
 
         $content = $this->httpRequestService->parseJsonResponse($response);
 

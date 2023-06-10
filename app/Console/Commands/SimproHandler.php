@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
+use App\Exceptions\ApiCallException;
 use App\Services\EicrSiteAttachmentsHistoryService;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
@@ -190,9 +191,14 @@ class SimproHandler extends Command
                         }
 
                     } catch (Exception $e) {
+                        if (($e instanceof ApiCallException) && ($transactionLog['response']['ID'] === SimproService::WEBHOOK_TYPE_JOB_CREATED)) {
+                            throw $e;
+                        }
+
                         if ((app()->environment() === 'testing') && ($e instanceof ExpectationFailedException)) {
                             throw $e;
                         }
+
                         report($e);
                         $this->transactionLogService->update($transactionLog->id, [
                             'handle_status' => TransactionLogService::HANDLE_STATUS_ERROR
