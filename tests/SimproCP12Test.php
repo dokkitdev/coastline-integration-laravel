@@ -17,6 +17,7 @@ class SimproCP12Test extends TestCase
         return [
             ['job_updated'],
             ['job_updated__no_test'],
+            ['job_updated__no_asset_service_levels']
         ];
     }
 
