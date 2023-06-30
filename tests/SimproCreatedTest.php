@@ -18,6 +18,8 @@ class SimproCreatedTest extends TestCase
         return [
             ['job_authorized'],
             ['job_not_authorized__retry'],
+            ['job_not_authorized__response_time_less_than_day'],
+            ['job_not_authorized__response_time_default'],
             ['job_not_authorized__type_project__under_500'],
             ['job_not_authorized__type_project__over_500'],
         ];
