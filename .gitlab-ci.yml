@@ -137,5 +137,8 @@ deploy_production:
   environment:
     name: "production"
     url: https://api.bfcannon.co.uk
+  before_script:
+    - cp ${CI_GIT_CREDENTIALS} ~/.git-credentials
+    - cp ${CI_GIT_CONFIG} ~/.gitconfig
   only:
-    - tags
+    - production
