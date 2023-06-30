@@ -1,0 +1,344 @@
+{
+    "updated": [
+        {
+            "id": 5,
+            "handle_status": "success"
+        }
+    ],
+    "created": [
+        {
+            "id": 6,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 7,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4213,
+                "Description": "Any Description",
+                "Customer": {
+                    "ID": 13107
+                }
+            },
+            "status": 200,
+            "date": null,
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 8,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "client_credentials",
+                "client_id": "fake_simpro_client_id",
+                "client_secret": "fake_simpro_client_secret"
+            },
+            "response": {
+                "access_token": "fake_simpro_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:48",
+            "handler": "GetSimproToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 9,
+            "job_id": 4213,
+            "service_connect_id": "2020",
+            "request": {
+                "display": "all"
+            },
+            "response": {
+                "ID": 4213,
+                "Type": "Project",
+                "OrderNo": "2020",
+                "DateIssued": "2018-05-01",
+                "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.<\/span><\/div>",
+                "Site": {
+                    "ID": 6023
+                },
+                "ResponseTime": {
+                    "ID": 999
+                },
+                "Sections": [
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 34
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "ID": 44,
+                            "Name": "SubcontractOrderID"
+                        }
+                    }
+                ]
+            },
+            "status": 200,
+            "date": null,
+            "handler": "GetJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 10,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": null,
+            "response": {
+                "ID": 6023,
+                "PrimaryContact": {
+                    "GivenName": "Site Primary Contact GivenName",
+                    "FamilyName": "Site Primary Contact FamilyName",
+                    "Email": "Site Primary Contact Email",
+                    "WorkPhone": "Site Primary Contact WorkPhone",
+                    "CellPhone": "Site Primary Contact CellPhone"
+                },
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "ID": 4
+                        },
+                        "Value": "PARCENY019"
+                    },
+                    {
+                        "CustomField": {
+                            "ID": 3
+                        },
+                        "Value": true
+                    }
+                ]
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "GetSite",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 11,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "grant_type": "password",
+                "username": "fake_service_connect_username",
+                "password": "fake_service_connect_password"
+            },
+            "response": {
+                "access_token": "fake_service_connect_token"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:55",
+            "handler": "GetServiceConnectToken",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 12,
+            "job_id": 4213,
+            "service_connect_id": "CHX46446",
+            "request": {
+                "PrimaryOrderNumber": 4213,
+                "SecondaryOrderNumber": 4213,
+                "UseExistingCustomerDetails": true,
+                "Customer": {
+                    "ExternalId": "PARCENY019",
+                    "OrganisationExternalId": "CHL"
+                },
+                "ContractExternalId": "CHL Blueflame",
+                "TargetDateUtc": "2018-06-30",
+                "PriorityExternalId": "60 Planned Maint",
+                "OrderStatus": 4,
+                "JobDescription": "This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. ",
+                "JobCodes": [
+                    {
+                        "Code": "BLF011",
+                        "Description": "HeatCare",
+                        "ShortDescription": "Gas Responsive Repair",
+                        "StandardMinuteValue": 60,
+                        "Quantity": 0,
+                        "ItemValue": 1
+                    }
+                ],
+                "AutoCreateJobCodesForOrder": false,
+                "TwoToAttend": true,
+                "WorkStream": "HeatCare",
+                "ContractorType": 1,
+                "InvokeDiagnosis": true,
+                "OutOfHours": false,
+                "CodeTemplateId": "1466",
+                "OrderContact": {
+                    "ContactName": "Site Primary Contact GivenName Site Primary Contact FamilyName",
+                    "HomePhone": "Site Primary Contact WorkPhone",
+                    "MobilePhone": "Site Primary Contact CellPhone",
+                    "EmailAddress": "Site Primary Contact Email",
+                    "MessagingPreference": "Message",
+                    "ContactPreference": 4
+                }
+            },
+            "response": {
+                "PrimaryOrderNumber": "CHX46446"
+            },
+            "status": 201,
+            "date": "2019-12-23 16:15:55",
+            "handler": "SalesOrder",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 13,
+            "job_id": 4213,
+            "service_connect_id": "BFCHX46446",
+            "request": {
+                "PrimaryOrderNumber": "CHX46446",
+                "SupplierExternalId": "S0452"
+            },
+            "response": {
+                "PrimaryOrderNumber": "BFCHX46446",
+                "SupplierExternalId": "S0452",
+                "SupplierName": "Blue Flame - CHL",
+                "SubcontractOrderId": 6545,
+                "CustomerExternalId": "PARCENY019"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:15:58",
+            "handler": "BookSubcontractorOrderPost",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 14,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "pageSize": 1,
+                "Type": "job",
+                "Reference": "4213-%"
+            },
+            "response": [
+                {
+                    "ID": 530
+                }
+            ],
+            "status": 200,
+            "date": "2019-12-23 16:15:51",
+            "handler": "GetSchedule",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 15,
+            "job_id": 4213,
+            "service_connect_id": "CHX46446",
+            "request": {
+                "PrimaryOrderNumber": "BFCHX46446",
+                "SupplierExternalId": "S0452",
+                "SupplierName": "Blue Flame - CHL",
+                "SubcontractOrderId": 6545,
+                "CustomerExternalId": "PARCENY019",
+                "CategoryExternalId": "02 Appointment made",
+                "Comments": "02 Appointment made"
+            },
+            "response": {
+                "PrimaryOrderNumber": "CHX46446"
+            },
+            "status": 200,
+            "date": "2019-12-23 16:16:01",
+            "handler": "BookSubcontractorOrderPatch",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 16,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "OrderNo": "CHX46446"
+            },
+            "response": "No Content",
+            "status": 204,
+            "date": "2019-12-23 16:15:55",
+            "handler": "PatchJob",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        },
+        {
+            "id": 17,
+            "job_id": 4213,
+            "service_connect_id": null,
+            "request": {
+                "Value": "6545"
+            },
+            "response": "No Content",
+            "status": 204,
+            "date": "2019-12-23 16:15:57",
+            "handler": "PatchJobCustomField_44",
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "handle_status": null,
+            "cp12_job": null,
+            "cp12_job_result": null
+        }
+    ],
+    "deleted": []
+}
