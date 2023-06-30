@@ -26,6 +26,34 @@ return [
     'service_connect_username' => env('SERVICE_CONNECT_USERNAME', 'fake_service_connect_username'),
     'service_connect_password' => env('SERVICE_CONNECT_PASSWORD', 'fake_service_connect_password'),
     'service_connect_grant_type' => env('SERVICE_CONNECT_GRANT_TYPE', 'password'),
+    'service_connect_response_time_map' => json_decode(
+        env(
+            'SERVICE_CONNECT_RESPONSE_TIME_MAP',
+            json_encode([
+                65 => [
+                    'response_time_id' => '30 Planned Works',
+                    'days' => 30,
+                ],
+                66 => [
+                    'response_time_id' => '01 Day Emergency',
+                    'hours' => 4,
+                ],
+                67 => [
+                    'response_time_id' => '05 Day Urgent',
+                    'days' => 1,
+                ],
+                68 => [
+                    'response_time_id' => '20 Day Routine',
+                    'days' => 20,
+                ],
+                'default' => [
+                    'response_time_id' => '60 Planned Maint',
+                    'days' => 60,
+                ],
+            ])
+        ),
+        true
+    ),
 
     'blueflame_email' => env('BLUEFLAME_EMAIL'),
     'blueflame_cc_email' => env('BLUEFLAME_CC_EMAIL'),
