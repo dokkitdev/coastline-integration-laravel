@@ -38,6 +38,12 @@ class SimproService extends EntityService
     const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
     const COST_CENTER_ID = 43;
 
+    public const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
+    public const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
+    public const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
+    public const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
+    public const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
+
     protected const CATEGORY_EXTERNAL_ID_ORDER_ACKNOWLEDGEMENT = '01 Order acknowledgement';
     protected const CATEGORY_EXTERNAL_ID_APPOINTMENT_MADE = '02 Appointment made';
     protected const CATEGORY_EXTERNAL_ID_NO_ACCESS = '03 No access';
@@ -47,17 +53,12 @@ class SimproService extends EntityService
     protected const CATEGORY_EXTERNAL_ID_ADD_COST = '08 Add Costs';
     protected const CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED = 'invoice_total_adjusted';
 
-    protected const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
-    protected const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
-    protected const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
-    protected const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
-    protected const WEBHOOK_TYPE_SCHEDULE_CREATED = 'job.schedule.created';
-
     protected const WEBHOOK_DESCRIPTION_PATTERN_INVOICE_TOTAL_ADJUSTED = '/^.*Status.*Invoice total Adjusted.*$/i';
 
     protected $apiClient;
     protected $serviceConnectApiClient;
     protected $transactionLogService;
+    protected $sentPostAuditAttachmentService;
 
     protected $simproCompanyId;
 
@@ -65,6 +66,7 @@ class SimproService extends EntityService
     {
         $this->serviceConnectApiClient = app(ServiceConnectApiClient::class);
         $this->transactionLogService = app(TransactionLogService::class);
+        $this->sentPostAuditAttachmentService = app(SentPostAuditAttachmentService::class);
         $this->apiClient = app(SimproApiClient::class);
 
         $this->simproCompanyId = config('app.simpro_company_id');
@@ -122,22 +124,33 @@ class SimproService extends EntityService
             $assetId = $asset['ID'];
             $lastServiceDateCustomField = $this->getLastServiceDateCustomField($asset['CustomFields']);
             $lastServiceDate = $lastServiceDateCustomField['Value'];
+
             if ($this->isCP12Job($job, $lastTestDate, $lastServiceDate)) {
+                $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
+
+                $isCp12Job = true;
+                $existServiceLevels = isset($serviceLevelId);
+            } else {
+                $isCp12Job = false;
+                $existServiceLevels = null;
+            }
+
+            if ($isCp12Job && isset($serviceLevelId)) {
                 $status = true;
 
                 $lastYearsMOTDateCustomField = $this->getLastYearsMOTDate($asset['CustomFields']);
                 $lastYearsMOTDate = Arr::get($lastYearsMOTDateCustomField, 'Value');
 
-                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate);
+                $this->patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate, $serviceLevelId);
             } else {
-                $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId);
+                $this->saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId, $existServiceLevels);
             }
         });
 
         return $status;
     }
 
-    protected function saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId)
+    protected function saveCp12FalseResult($job, $lastTestDate, $lastServiceDate, $data, $assetId, $existServiceLevels)
     {
         $customField = $this->filterCP12CustomField($job['CustomFields']);
         $customFieldValue = $customField['Value'];
@@ -169,6 +182,10 @@ class SimproService extends EntityService
         if ($lastTestDate === $lastServiceDate) {
             $falseMessage['errors']['last_test_date'] = $lastTestDate;
             $falseMessage['errors']['last_service_date'] = $lastServiceDate;
+        }
+
+        if ($existServiceLevels === false) {
+            $falseMessage['errors']['no_service_levels'] = true;
         }
 
         $transactionLog = $this->transactionLogService->repository->find($data['id']);
@@ -204,7 +221,7 @@ class SimproService extends EntityService
         } else {
             $job = $this->apiClient->getJob($companyId, $jobId);
 
-            if ($data['response']['ID'] === 'job.created') {
+            if ($data['response']['ID'] === self::WEBHOOK_TYPE_JOB_CREATED) {
                 if ($this->checkJobDescription($job)) {
                     $this->apiClient->patchJob($companyId, $jobId, [
                         'Tags' => [110]
@@ -334,7 +351,6 @@ class SimproService extends EntityService
     {
         $companyId = $data['response']['reference']['companyID'];
         $jobId = $data['response']['reference']['jobID'];
-        $dateTriggered = Carbon::parse($data['response']['date_triggered']);
 
         $job = $this->apiClient->getJob($companyId, $jobId);
 
@@ -355,7 +371,7 @@ class SimproService extends EntityService
         ) {
             $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType, $dateTriggered);
+            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType);
         }
 
         if ($webhookType === self::WEBHOOK_TYPE_JOB_STAGE_INVOICED) {
@@ -382,7 +398,7 @@ class SimproService extends EntityService
             ($jobIsWorkCompleted && $beforeLoggedJobIsNotWorkCompleted);
     }
 
-    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType, $dateTriggered = null)
+    protected function jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType)
     {
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $categoryExternalId = self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE;
@@ -418,8 +434,8 @@ class SimproService extends EntityService
 
         $data = $this->prepareBookSubcontractorOrderPatchData($jobId, $job, $categoryExternalId);
 
-        if (isset($dateTriggered) && in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
-            $this->sendPostAuditAttachments($jobId, $companyId, $data['CustomerExternalId'], $dateTriggered);
+        if (in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
+            $this->sendPostAuditAttachments($jobId, $companyId, $data['CustomerExternalId']);
         }
 
         if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId) || ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE)) {
@@ -448,7 +464,7 @@ class SimproService extends EntityService
         }
     }
 
-    protected function persistAttachments($simproJobId, $simproCompanyId, $fileNamePattern, $changeFileNameCallback)
+    protected function persistAttachments($simproJobId, $simproCompanyId, $fileNamePattern, $changeFileNameCallback, $ignoreIds = [])
     {
         $jobAttachments = $this->apiClient->getJobAttachments($simproCompanyId, $simproJobId);
 
@@ -456,29 +472,41 @@ class SimproService extends EntityService
 
         if ($foundAttachments) {
             foreach ($foundAttachments as $attachment) {
+                if (in_array($attachment['ID'], $ignoreIds)) {
+                    continue;
+                }
+
                 $file = $this->apiClient->downloadJobAttachment($simproCompanyId, $simproJobId, $attachment['ID']);
 
                 $fileName = $changeFileNameCallback($file);
 
                 Storage::put($fileName, base64_decode($file['Base64Data']));
 
-                yield $fileName;
+                yield [$fileName, $attachment['ID']];
             }
         }
     }
 
-    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprnFromSalesOrder, $webhookDateTriggered)
+    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprnFromSalesOrder)
     {
-        $persistedFileNames = $this->persistAttachments(
-            $simproJobId,
-            $simproCompanyId,
-            "{$simproJobId} qa questionnaire-{$webhookDateTriggered->format('Ymd')}",
-            function ($simproFile) use ($siteUprnFromSalesOrder) {
-                return "{$siteUprnFromSalesOrder} {$simproFile['Filename']}";
-            }
+        $sentAttachmentIds = Arr::pluck(
+            $this->sentPostAuditAttachmentService->get([
+                'simpro_job_id' => $simproJobId
+            ]),
+            'simpro_attachment_id'
         );
 
-        foreach ($persistedFileNames as $fileName) {
+        $persistedFiles = $this->persistAttachments(
+            $simproJobId,
+            $simproCompanyId,
+            "{$simproJobId} qa questionnaire",
+            function ($simproFile) use ($siteUprnFromSalesOrder) {
+                return "{$siteUprnFromSalesOrder} {$simproFile['Filename']}";
+            },
+            $sentAttachmentIds
+        );
+
+        foreach ($persistedFiles as list($fileName, $simproAttachmentId)) {
             dispatch(
                 new SendMailJob(
                     new PostAuditAttachmentsEmail(config('app.post_audit_attachments_emails'), [
@@ -486,6 +514,11 @@ class SimproService extends EntityService
                     ])
                 )
             );
+
+            $this->sentPostAuditAttachmentService->create([
+                'simpro_job_id' => $simproJobId,
+                'simpro_attachment_id' => $simproAttachmentId,
+            ]);
         }
     }
 
@@ -494,7 +527,7 @@ class SimproService extends EntityService
         $costCenter = $this->filterCostCenterForSendingAttachments($job['Sections']);
 
         if ($costCenter) {
-            $persistedFileNames = $this->persistAttachments(
+            $persistedFiles = $this->persistAttachments(
                 $job['ID'],
                 $companyId,
                 "record_for_job_no_{$job['ID']}_",
@@ -506,7 +539,7 @@ class SimproService extends EntityService
                 }
             );
 
-            foreach ($persistedFileNames as $fileName) {
+            foreach ($persistedFiles as list($fileName,)) {
                 dispatch(
                     new SendMailJob(
                         new CP12AttachmentsMail(config('app.cp12_attachment_emails'), [
@@ -693,7 +726,7 @@ class SimproService extends EntityService
     {
         $serviceLevels = $this->apiClient->getAssetServiceLevels($companyId, $jobId, $siteId, $assetId);
 
-        return $serviceLevels[0]['ServiceLevel']['ID'];
+        return Arr::get($serviceLevels, '0.ServiceLevel.ID');
     }
 
     protected function getAsset($companyId, $jobId, $siteId)
@@ -766,10 +799,8 @@ class SimproService extends EntityService
             ($lastTestDate !== $lastServiceDate);
     }
 
-    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate)
+    protected function patchServiceDate($companyId, $jobId, $siteId, $job, $data, $assetId, $lastTestDate, $lastServiceDate, $lastYearsMOTDate, $serviceLevelId)
     {
-        $serviceLevelId = $this->getServiceLevelId($companyId, $jobId, $siteId, $assetId);
-
         $serviceDate = $this->getServiceDate($lastTestDate, $lastServiceDate, $serviceLevelId, $lastYearsMOTDate);
         $lastYearsMOTDateString = Carbon::createFromFormat('Y-m-d', $serviceDate->format('Y-m-d'))
             ->subYear()->format('Y-m-d');

@@ -1,0 +1,20 @@
+{
+    "updated": [],
+    "created": [
+        {
+            "id": 5,
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "simpro_job_id": 4214,
+            "simpro_attachment_id": "test_post_audit_report_1"
+        },
+        {
+            "id": 6,
+            "created_at": "2018-11-11 11:11:11",
+            "updated_at": "2018-11-11 11:11:11",
+            "simpro_job_id": 4214,
+            "simpro_attachment_id": "test_post_audit_report_3"
+        }
+    ],
+    "deleted": []
+}

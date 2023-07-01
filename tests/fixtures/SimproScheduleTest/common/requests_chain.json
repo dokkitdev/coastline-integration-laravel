@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -34,7 +34,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -54,7 +54,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -73,7 +73,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -92,7 +92,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -139,7 +139,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -160,7 +160,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -180,7 +180,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },

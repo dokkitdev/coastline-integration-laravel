@@ -15,7 +15,9 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSimproToken_response_success.json",
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -29,12 +31,18 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetJob_response_success_CheckCustomer.json",
+            "data": {
+                "ID": 4213,
+                "Description": "Any Description",
+                "Customer": {
+                    "ID": 13107
+                }
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -54,7 +62,9 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSimproToken_response_success.json",
+            "data": {
+                "access_token": "fake_simpro_token"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -68,12 +78,43 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetJob_response_success_project_job.json",
+            "data": {
+                "ID": 4213,
+                "Type": "Project",
+                "OrderNo": "2020",
+                "DateIssued": "2018-05-01",
+                "Description": "<div style=\"font-size: 10pt;\"><span style=\"margin: 0px; padding: 0px; box-sizing: border-box;\">This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job. This is a paragraph that would contain all the information for a job.This is a paragraph that would contain all the information for a job.</span></div>",
+                "Site": {
+                    "ID": 6023
+                },
+                "ResponseTime": {
+                    "ID": 68
+                },
+                "Sections": [
+                    {
+                        "CostCenters": [
+                            {
+                                "CostCenter": {
+                                    "ID": 34
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "ID": 44,
+                            "Name": "SubcontractOrderID"
+                        }
+                    }
+                ]
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -85,12 +126,35 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSite_response_success.json",
+            "data": {
+                "ID": 6023,
+                "PrimaryContact": {
+                    "GivenName": "Site Primary Contact GivenName",
+                    "FamilyName": "Site Primary Contact FamilyName",
+                    "Email": "Site Primary Contact Email",
+                    "WorkPhone": "Site Primary Contact WorkPhone",
+                    "CellPhone": "Site Primary Contact CellPhone"
+                },
+                "CustomFields": [
+                    {
+                        "CustomField": {
+                            "ID": 4
+                        },
+                        "Value": "PARCENY019"
+                    },
+                    {
+                        "CustomField": {
+                            "ID": 3
+                        },
+                        "Value": true
+                    }
+                ]
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
@@ -109,7 +173,9 @@
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetServiceConnectToken_response_success.json",
+            "data": {
+                "access_token": "fake_service_connect_token"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -133,7 +199,6 @@
                 "InvokeDiagnosis": true,
                 "OutOfHours": false,
                 "CodeTemplateId": "1466",
-
                 "Customer": {
                     "ExternalId": "PARCENY019",
                     "OrganisationExternalId": "CHL"
@@ -149,10 +214,10 @@
                     }
                 ],
                 "OrderContact": {
-                    "ContactName": "",
-                    "HomePhone": "",
-                    "MobilePhone": "",
-                    "EmailAddress": "",
+                    "ContactName": "Site Primary Contact GivenName Site Primary Contact FamilyName",
+                    "HomePhone": "Site Primary Contact WorkPhone",
+                    "MobilePhone": "Site Primary Contact CellPhone",
+                    "EmailAddress": "Site Primary Contact Email",
                     "MessagingPreference": "Message",
                     "ContactPreference": 4
                 }
@@ -160,12 +225,14 @@
             "headers": {
                 "Accept": "application/json; version=3",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1"
+                "Authorization": "Bearer fake_service_connect_token"
             }
         },
         "response": {
             "status_code": 201,
-            "data": "job_not_authorized__type_project__under_500/SalesOrderPost_response_success.json",
+            "data": {
+                "PrimaryOrderNumber": "CHX46446"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -180,12 +247,18 @@
             "headers": {
                 "Accept": "application/json; version=3",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1"
+                "Authorization": "Bearer fake_service_connect_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/BookSubcontractorOrderPost_response_success.json",
+            "data": {
+                "PrimaryOrderNumber": "BFCHX46446",
+                "SupplierExternalId": "S0452",
+                "SupplierName": "Blue Flame - CHL",
+                "SubcontractOrderId": 6545,
+                "CustomerExternalId": "PARCENY019"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:58 GMT"}
         }
     },
@@ -201,12 +274,16 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/GetSchedule_response_success.json",
+            "data": [
+                {
+                    "ID": 530
+                }
+            ],
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
     },
@@ -226,12 +303,14 @@
             "headers": {
                 "Accept": "application/json; version=3",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer 3ir7kLFPEdB6iTso1rC_aGXNyuCPYl19s2dshd9tj1ZIb6L0Drw86G2-MR0MQiHvX9lfGqeAUTeFpzAd94jIt3jQy-h0A1jw0fYK_Z1dlfnuFoDLJwRBj4mjClatr27T7w2Ic9pos4eGAIkZwTHLIni82-8NpDBubU76xAFS9wfq_i9_Osm0a1haqJENWVbxdbkAj9e_kWsQ4C2f_YxmQ9deBPnWgG6ixKHfABspeNmWCitE71NSp-StcUIBRHqjzrijL3tH7i5dGaliNbIEcU0A9VA7_xe0G70uVeS4vG6Pa6G9mR-JL6MRBU0Fzf4ZDcB1WQzKD4uyJtpbH5E70QrCB9sNsDTub-Du_dVkkOMUp_a_5B5So1nxvPicYdEDjzwYb8iZkt5Gz5i7H_WRzxxtEorbxoQybbMjkIJOp20NstJTnS9UFdDMHlaaeP6fIfrbjW_qLYECQNDFDyuQDbzWsrC4fRnIU6ivDH58QVnZ4c-oQpNEm3IbCJT8Zed1"
+                "Authorization": "Bearer fake_service_connect_token"
             }
         },
         "response": {
             "status_code": 200,
-            "data": "job_not_authorized__type_project__under_500/BookSubcontractorOrderPatch_response_success.json",
+            "data": {
+                "PrimaryOrderNumber": "CHX46446"
+            },
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -245,12 +324,12 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 204,
-            "data": "job_not_authorized__type_project__under_500/PatchJob_response_success.json",
+            "data": null,
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -264,12 +343,12 @@
             "headers": {
                 "Accept": "application/json",
                 "Content-Type": "application/json",
-                "Authorization": "Bearer b654dbdd37ab1bb98bd41773912313ba95751bb1"
+                "Authorization": "Bearer fake_simpro_token"
             }
         },
         "response": {
             "status_code": 204,
-            "data": "job_not_authorized__type_project__under_500/PatchJobCustomField_response_success.json",
+            "data": null,
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:57 GMT"}
         }
     }

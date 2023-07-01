@@ -2,6 +2,7 @@
 
 namespace App\Tests\Support;
 
+use Exception;
 use RonasIT\Support\Services\HttpRequestService;
 use GuzzleHttp\Psr7\Response as GuzzleResponse;
 use Illuminate\Support\Arr;
@@ -23,11 +24,19 @@ trait MockHttpRequestServiceTrait
             $requestData = $this->makeHttpRequestData($call['request'], $exportMode);
             $response = $this->makeHttpResponseData($call['response']);
 
-            $mock
-                ->expects($this->at($index))
-                ->method($this->prepareMethodName($call['request']['type']))
-                ->with($call['request']['url'], $requestData, $call['request']['headers'])
-                ->willReturn($response);
+            if (is_null($response)) {
+                $mock
+                    ->expects($this->at($index))
+                    ->method($this->prepareMethodName($call['request']['type']))
+                    ->with($call['request']['url'], $requestData, $call['request']['headers'])
+                    ->willThrowException(new Exception('Test Guzzle exception'));
+            } else {
+                $mock
+                    ->expects($this->at($index))
+                    ->method($this->prepareMethodName($call['request']['type']))
+                    ->with($call['request']['url'], $requestData, $call['request']['headers'])
+                    ->willReturn($response);
+            }
         }
 
         $this->app->instance(HttpRequestService::class, $mock);
@@ -59,8 +68,12 @@ trait MockHttpRequestServiceTrait
         return $request['data'];
     }
 
-    protected function makeHttpResponseData(array $response): GuzzleResponse
+    protected function makeHttpResponseData(array $response): ?GuzzleResponse
     {
+        if (isset($response['exception'])) {
+            return null;
+        }
+
         if (is_array($response['data'])) {
             $response['data'] = json_encode($response['data']);
         } elseif (!empty($response['data']) && file_exists($this->getFixturePath($response['data']))) {

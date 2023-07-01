@@ -4,7 +4,7 @@
             "emails": [
                 "customer.satisfactionsurvey@coastlinehousing.co.uk"
             ],
-            "fixture": "eicr_cron_job_handle/cp12_attachments_email.html"
+            "fixture": "cp12_attachments_email.html"
         }
     ],
     "App\\Mails\\EICRAttachmentsMail": [
@@ -13,7 +13,7 @@
                 "customer.satisfactionsurvey@coastlinehousing.co.uk",
                 "ingest+coastline@tcwin.co.uk"
             ],
-            "fixture": "eicr_cron_job_handle/eicr_attachments_email.html"
+            "fixture": "eicr_attachments_email.html"
         }
     ]
 }

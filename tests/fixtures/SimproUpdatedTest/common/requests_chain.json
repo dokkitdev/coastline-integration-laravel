@@ -15,7 +15,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -34,7 +34,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -54,7 +54,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -73,7 +73,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_Workflow2.json",
+            "data": "GetJob_response_success_Workflow2.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -92,7 +92,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -148,7 +148,7 @@
         },
         "response": {
             "status_code": 400,
-            "data": "common/BookSubcontractorOrderPatch_response_error.json",
+            "data": "BookSubcontractorOrderPatch_response_error.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -171,7 +171,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -200,7 +200,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -219,7 +219,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_attachments_response_success.json",
+            "data": "get_job_attachments_response_success.json",
             "headers": {"Date": null}
         }
     },
@@ -238,7 +238,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_attachment_base64file_response_success.json",
+            "data": "get_job_attachment_base64file_response_success.json",
             "headers": {"Date": null}
         }
     },
@@ -257,7 +257,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -277,7 +277,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -296,7 +296,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_Workflow2.json",
+            "data": "GetJob_response_success_Workflow2.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -315,7 +315,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -335,7 +335,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -354,7 +354,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_TestPostAuditAttachmentsSending.json",
+            "data": "GetJob_response_success_TestPostAuditAttachmentsSending.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -374,7 +374,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAssetType_success.json",
+            "data": "GetAssetType_success.json",
             "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
         }
     },
@@ -391,7 +391,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetAsset_success.json",
+            "data": "GetAsset_success.json",
             "headers": {"Date": "Tue, 24 Dec 2019 15:56:33 GMT"}
         }
     },
@@ -410,7 +410,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -456,7 +456,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_attachments_response_success.json",
+            "data": "get_job_attachments_response_success.json",
             "headers": {"Date": null}
         }
     },
@@ -475,7 +475,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_post_audit_attachment_base64file_response_1_success.json",
+            "data": "get_job_post_audit_attachment_base64file_response_1_success.json",
             "headers": {"Date": null}
         }
     },
@@ -494,7 +494,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_post_audit_attachment_base64file_response_2_success.json",
+            "data": "get_job_post_audit_attachment_base64file_response_2_success.json",
             "headers": {"Date": null}
         }
     },
@@ -517,7 +517,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -536,7 +536,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -556,7 +556,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -575,7 +575,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_Workflow2.json",
+            "data": "GetJob_response_success_Workflow2.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -594,7 +594,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_CheckCustomer.json",
+            "data": "GetJob_response_success_CheckCustomer.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -614,7 +614,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetSimproToken_response_success.json",
+            "data": "GetSimproToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:48 GMT"}
         }
     },
@@ -633,7 +633,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetJob_response_success_Workflow2.json",
+            "data": "GetJob_response_success_Workflow2.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }
     },
@@ -652,7 +652,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/GetServiceConnectToken_response_success.json",
+            "data": "GetServiceConnectToken_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:55 GMT"}
         }
     },
@@ -708,7 +708,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/BookSubcontractorOrderPatch_response_success.json",
+            "data": "BookSubcontractorOrderPatch_response_success.json",
             "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
         }
     },
@@ -727,7 +727,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_attachments_response_success.json",
+            "data": "get_job_attachments_response_success.json",
             "headers": {"Date": null}
         }
     },
@@ -746,7 +746,7 @@
         },
         "response": {
             "status_code": 200,
-            "data": "common/get_job_attachment_base64file_response_success.json",
+            "data": "get_job_attachment_base64file_response_success.json",
             "headers": {"Date": null}
         }
     }

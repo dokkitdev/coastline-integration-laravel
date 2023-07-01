@@ -18,6 +18,7 @@ class TransactionLogService extends EntityService
     const HANDLE_STATUS_WRONG_CUSTOMER = 'wrong_customer';
     const HANDLE_STATUS_TURNED_OFF = 'turned_off';
     const HANDLE_STATUS_RETRY = 'retry';
+    const HANDLE_STATUS_RETRIED = 'retried';
 
     const CP12_JOB_ERROR = 'error';
     const CP12_JOB_SUCCESS = 'success';
@@ -29,6 +30,7 @@ class TransactionLogService extends EntityService
     const HANDLER_UPDATE_NUMBER_OF_VISITS = 'UpdateNumberOfVisits';
     const HANDLER_GET_SCHEDULE = 'GetSchedule';
     const HANDLER_PROCESSED_JOB_STAGE_INVOICED_WEBHOOK = 'ProcessedJobStageInvoicedWebhook';
+    const HANDLER_GET_JOB = 'GetJob';
 
     public function __construct()
     {

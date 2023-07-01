@@ -1,0 +1,10 @@
+{
+    "App\\Mails\\CannonMissingUprnMail": [
+        {
+            "emails": [
+                "blueflame.adminteam@example.com"
+            ],
+            "fixture": "cannon_missing_uprn_mail.html"
+        }
+    ]
+}

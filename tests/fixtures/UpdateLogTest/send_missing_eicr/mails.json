@@ -4,7 +4,7 @@
             "emails": [
                 "coastline.admin@blueflameheat.co.uk"
             ],
-            "fixture": "send_missing_eicr/missing_eicr_email.html"
+            "fixture": "missing_eicr_email.html"
         }
     ]
 }

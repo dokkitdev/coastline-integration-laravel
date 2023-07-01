@@ -8,6 +8,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
+use ReflectionMethod;
 use RonasIT\Support\Tests\TestCase as BaseTestCase;
 use RonasIT\Support\AutoDoc\Tests\AutoDocTestCaseTrait;
 
@@ -23,7 +24,9 @@ abstract class TestCase extends BaseTestCase
 
     protected $forceExportMode = false;
 
-    protected $autoLoadOriginTableState = [];
+    protected $testCaseName = null;
+    protected $requiredOriginStates = [];
+    protected $testCaseOriginStates = [];
 
     /**
      * Creates the application.
@@ -44,9 +47,50 @@ abstract class TestCase extends BaseTestCase
     {
         $this->autoDocSetUp();
 
-        foreach ($this->autoLoadOriginTableState as $table => $variable) {
-            $this->$variable = $this->getDataSet($table);
+        $this->setTestCase();
+    }
+
+    public function getFixturePath($fn)
+    {
+        $class = get_class($this);
+        $explodedClass = explode('\\', $class);
+        $className = Arr::last($explodedClass);
+
+        return base_path("tests/fixtures/{$className}/{$this->testCaseName}/{$fn}");
+    }
+
+    protected function setTestCase()
+    {
+        $reflection = new ReflectionMethod(get_class($this) . "::" . $this->getName(false));
+        $docComment = $reflection->getDocComment();
+
+        if (preg_match('/@testCase\s+([a-zA-Z0-9_]+)/', $docComment, $matches)) {
+            $testCaseName = $matches[1];
+        } elseif (preg_match('/@providedTestCase/', $docComment)) {
+            $testCaseName = Arr::last($this->getProvidedData());
         }
+
+        if (isset($testCaseName)) {
+            $this->loadTestDump("/{$testCaseName}/dump.sql");
+
+            $this->testCaseName = $testCaseName;
+        }
+
+        $this->loadOriginStates();
+    }
+
+    protected function loadOriginStates()
+    {
+        if (!isset($this->testCaseOriginStates[$this->testCaseName])) {
+            foreach ($this->requiredOriginStates as $table) {
+                $this->testCaseOriginStates[$this->testCaseName][$table] = $this->getDataSet($table);
+            }
+        }
+    }
+
+    protected function getOriginState(string $table): Collection
+    {
+        return $this->testCaseOriginStates[$this->testCaseName][$table];
     }
 
     protected function loadTestDump(?string $dumpFile = null)
@@ -64,6 +108,8 @@ abstract class TestCase extends BaseTestCase
             return;
         }
 
+        $dump = preg_replace('/--.*/', '', $dump);
+
         if ($clearDb) {
             $databaseTables = $this->getTables();
             $scheme = config('database.default');
@@ -76,15 +122,11 @@ abstract class TestCase extends BaseTestCase
         if (config('database.default') === 'pgsql') {
             $this->prepareSequences($this->getTables());
         }
-
-        foreach ($this->autoLoadOriginTableState as $table => $variable) {
-            $this->$variable = $this->getDataSet($table);
-        }
     }
 
-    public function assertEqualsFixture(string $fixture, $data, bool $exportMode = false): void
+    public function assertEqualsFixture(string $fixture, $data): void
     {
-        if ($exportMode || $this->forceExportMode) {
+        if ($this->forceExportMode) {
             $this->exportJson($fixture, $data);
         }
 
@@ -154,13 +196,13 @@ abstract class TestCase extends BaseTestCase
             });
     }
 
-    public function assertChangesEqualsFixture(string $table, string $fixture, Collection $originData, bool $exportMode = false)
+    public function assertChangesEqualsFixture(string $table, string $fixture)
     {
         $this->getJsonFields($table);
 
-        $changes = $this->getChanges($table, $originData);
+        $changes = $this->getChanges($table, $this->getOriginState($table));
 
-        $this->assertEqualsFixture($fixture, $changes, $exportMode);
+        $this->assertEqualsFixture($fixture, $changes);
     }
 
     protected function getJsonFields(string $table)
@@ -180,9 +222,9 @@ abstract class TestCase extends BaseTestCase
         }
     }
 
-    public function assertNoChanges(string $table, Collection $originData)
+    public function assertNoChanges(string $table)
     {
-        $changes = $this->getChanges($table, $originData);
+        $changes = $this->getChanges($table, $this->getOriginState($table));
 
         $this->assertEquals([
             'updated' => [],

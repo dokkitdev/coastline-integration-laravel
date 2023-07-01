@@ -119,7 +119,7 @@ class ServiceConnectApiClient extends BaseApiClient
         ];
 
         if (!$uprnCustomField['Value']) {
-            $mail = new CannonMissingUprnMail(config('app.`blueflame_adminteam_email`'), [
+            $mail = new CannonMissingUprnMail(config('app.blueflame_adminteam_email'), [
                 'siteId' => $site['ID'],
                 'jobId' => $job['ID'],
             ]);
@@ -288,60 +288,16 @@ class ServiceConnectApiClient extends BaseApiClient
 
     protected function getPriorityExternalId($responseTimeId, $dateIssued)
     {
-        if (config('app.env') === 'production') {
-            switch ($responseTimeId) {
-                case 41:
-                    $responseTimeId = '30 Planned Works';
-                    $days = 30;
-                    break;
-                case 1:
-                    $responseTimeId = '01 Day Emergency';
-                    $hours = 4;
-                    break;
-                case 2:
-                    $responseTimeId = '05 Day Urgent';
-                    $days = 1;
-                    break;
-                case 3:
-                    $responseTimeId = '20 Day Routine';
-                    $days = 20;
-                    break;
-                default:
-                    $responseTimeId = '60 Planned Maint';
-                    $days = 60;
-            }
-        } else {
-            switch ($responseTimeId) {
-                case 65:
-                    $responseTimeId = '30 Planned Works';
-                    $days = 30;
-                    break;
-                case 66:
-                    $responseTimeId = '01 Day Emergency';
-                    $hours = 4;
-                    break;
-                case 67:
-                    $responseTimeId = '05 Day Urgent';
-                    $days = 1;
-                    break;
-                case 68:
-                    $responseTimeId = '20 Day Routine';
-                    $days = 20;
-                    break;
-                default:
-                    $responseTimeId = '60 Planned Maint';
-                    $days = 60;
-            }
-        }
+        $responseTime = config("app.service_connect_response_time_map.{$responseTimeId}", config('app.service_connect_response_time_map.default'));
 
-        if (!empty($hours)) {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addHours($hours)->format('Y-m-d H:i:s');
+        if (isset($responseTime['hours'])) {
+            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addHours($responseTime['hours'])->format('Y-m-d H:i:s');
         } else {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addDays($days)->format('Y-m-d');
+            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addDays($responseTime['days'])->format('Y-m-d');
         }
 
         return [
-            'PriorityExternalId' => $responseTimeId,
+            'PriorityExternalId' => $responseTime['response_time_id'],
             'TargetDateUtc' => $targetDateUtc
         ];
     }

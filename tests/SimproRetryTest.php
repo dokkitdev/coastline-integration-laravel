@@ -8,28 +8,31 @@ class SimproRetryTest extends TestCase
 {
     use MockHttpRequestServiceTrait;
 
-    protected $originTransactionLogsState;
-
-    protected $autoLoadOriginTableState = [
-        'transaction_logs' => 'originTransactionLogsState'
+    protected $requiredOriginStates = [
+        'transaction_logs',
     ];
 
     public function getTestRetryTransactionsData()
     {
         return [
-            ['test_case' => 'common'],
+            ['common'],
+            ['handle_retries__check_all_failed_requests_are_marked_to_retry'],
+            ['handle_retries__check_retried_request_failed_again__initial_request_failed'],
+            ['handle_retries__check_retried_request_failed_again__additional_request_failed'],
+            ['handle_retries__success'],
         ];
     }
 
-    /** @dataProvider getTestRetryTransactionsData */
-    public function testRetryTransactions($testCase)
+    /**
+     * @dataProvider getTestRetryTransactionsData
+     * @providedTestCase
+     */
+    public function testRetryTransactions()
     {
-        $this->loadTestDump("{$testCase}/dump.sql");
-
-        $this->mockHttpRequestService($this->getJsonFixture("{$testCase}/requests_chain.json"));
+        $this->mockHttpRequestService($this->getJsonFixture('requests_chain.json'));
 
         $this->artisan('simpro:handle', [])->assertExitCode(0);
 
-        $this->assertChangesEqualsFixture('transaction_logs', "{$testCase}/transaction_logs_state.json", $this->originTransactionLogsState);
+        $this->assertChangesEqualsFixture('transaction_logs', 'transaction_logs_state.json');
     }
 }

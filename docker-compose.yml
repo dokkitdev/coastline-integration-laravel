@@ -21,7 +21,8 @@ services:
           REDIS_PORT: "6379"
           XDEBUG_REMOTE_CONNECT_BACK: 0
           XDEBUG_REMOTE_PORT: 9000
-          XDEBUG_REMOTE_HOST: host.docker.internal
+          XDEBUG_REMOTE_HOST: 172.16.57.1
+          PHP_IDE_CONFIG: "serverName=apache"
           php.xdebug.max_nesting_level: 250
 
   pgsql:
@@ -51,3 +52,10 @@ services:
     image: redis:4
     ports:
         - 6379:6379
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.57.0/24
