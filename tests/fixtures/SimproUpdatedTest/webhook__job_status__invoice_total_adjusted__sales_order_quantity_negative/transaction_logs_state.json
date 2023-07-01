@@ -210,7 +210,7 @@
                 "Comments": "07 Ready To Invoice",
                 "Codes": [
                     {
-                        "CodeExternalId": "BLF012",
+                        "CodeExternalId": "QU0004",
                         "Quantity": 234.56
                     }
                 ]

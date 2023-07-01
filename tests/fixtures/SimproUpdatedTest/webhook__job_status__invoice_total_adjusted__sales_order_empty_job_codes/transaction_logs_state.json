@@ -3,7 +3,7 @@
         {
             "id": 102,
             "updated_at": "2018-11-11 11:11:11",
-            "handle_status": "success"
+            "handle_status": "unknown_code_external_id"
         }
     ],
     "created": [
@@ -178,57 +178,6 @@
             "status": 200,
             "date": "2019-12-23 16:15:51",
             "handler": "SalesOrder",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 109,
-            "job_id": 4214,
-            "service_connect_id": null,
-            "request": {
-                "PrimaryOrderNumber": "BFCHX4214",
-                "ContractExternalID": "CHL Blueflame"
-            },
-            "response": {
-                "Customer": {
-                    "ExternalId": "PARCENY019"
-                }
-            },
-            "status": 200,
-            "date": "2019-12-23 16:15:51",
-            "handler": "SalesOrder",
-            "created_at": "2018-11-11 11:11:11",
-            "updated_at": "2018-11-11 11:11:11",
-            "handle_status": null,
-            "cp12_job": null,
-            "cp12_job_result": null
-        },
-        {
-            "id": 110,
-            "job_id": 4214,
-            "service_connect_id": "CHX46446",
-            "request": {
-                "PrimaryOrderNumber": "BFCHX4214",
-                "SubcontractOrderId": "TEST",
-                "CustomerExternalId": "PARCENY019",
-                "CategoryExternalId": "07 Ready To Invoice",
-                "Comments": "07 Ready To Invoice",
-                "Codes": [
-                    {
-                        "CodeExternalId": "BLF011",
-                        "Quantity": 123
-                    }
-                ]
-            },
-            "response": {
-                "PrimaryOrderNumber": "CHX46446"
-            },
-            "status": 200,
-            "date": "2019-12-23 16:16:01",
-            "handler": "BookSubcontractorOrderPatch",
             "created_at": "2018-11-11 11:11:11",
             "updated_at": "2018-11-11 11:11:11",
             "handle_status": null,

@@ -168,58 +168,5 @@
             },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
         }
-    },
-    {
-        "request": {
-            "type": "get",
-            "url": "https://fake.service.connect.api.url/WS-API/API/SalesOrder",
-            "data": {
-                "PrimaryOrderNumber": "BFCHX4214",
-                "ContractExternalID": "CHL Blueflame"
-            },
-            "headers": {
-                "Accept": "application/json; version=3",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer fake_service_connect_token"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": {
-                "Customer": {"ExternalId": "PARCENY019"}
-            },
-            "headers": {"Date": "Mon, 23 Dec 2019 16:15:51 GMT"}
-        }
-    },
-    {
-        "request": {
-            "type": "patch",
-            "url": "https://fake.service.connect.api.url/WS-API/API/BookSubcontractorOrder",
-            "data": {
-                "PrimaryOrderNumber": "BFCHX4214",
-                "SubcontractOrderId": "TEST",
-                "CustomerExternalId": "PARCENY019",
-                "CategoryExternalId": "07 Ready To Invoice",
-                "Comments": "07 Ready To Invoice",
-                "Codes": [
-                    {
-                        "CodeExternalId": "BLF011",
-                        "Quantity": 123
-                    }
-                ]
-            },
-            "headers": {
-                "Accept": "application/json; version=3",
-                "Content-Type": "application/json",
-                "Authorization": "Bearer fake_service_connect_token"
-            }
-        },
-        "response": {
-            "status_code": 200,
-            "data": {
-                "PrimaryOrderNumber": "CHX46446"
-            },
-            "headers": {"Date": "Mon, 23 Dec 2019 16:16:01 GMT"}
-        }
     }
 ]
