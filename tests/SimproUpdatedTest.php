@@ -34,7 +34,7 @@ class SimproUpdatedTest extends TestCase
             ['webhook__job_status__webhook_with_description_not_invoice_total_adjusted'],
             ['webhook__job_status__invoice_total_adjusted__job_quantity_above_500'],
             ['webhook__job_status__invoice_total_adjusted__sales_order_quantity_0'],
-            ['webhook__job_status__invoice_total_adjusted__sales_order_no_quantity'],
+            ['webhook__job_status__invoice_total_adjusted__sales_order_empty_job_codes'],
             ['webhook__job_status__invoice_total_adjusted__sales_order_quantity_negative'],
             ['webhook__job_status__invoice_total_adjusted__sales_order_quantity_positive'],
             ['webhook__job_stage_invoiced__status_completed__ready_to_invoice_not_sent_previously__webhook_processed_previously__processed'],

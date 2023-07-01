@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\ApiClients\ServiceConnectApiClient;
 use App\ApiClients\SimproApiClient;
 use App\Exceptions\ApiCallException;
+use App\Exceptions\UnknownCodeExternalIdException;
 use App\Services\EicrSiteAttachmentsHistoryService;
 use App\Services\SimproService;
 use App\Services\TransactionLogService;
@@ -190,6 +191,10 @@ class SimproHandler extends Command
                             ]);
                         }
 
+                    } catch (UnknownCodeExternalIdException $e) {
+                        $this->transactionLogService->update($transactionLog->id, [
+                            'handle_status' => TransactionLogService::HANDLE_STATUS_UNKNOWN_CODE_EXTERNAL_ID
+                        ]);
                     } catch (Exception $e) {
                         if (($e instanceof ApiCallException) && ($transactionLog['response']['ID'] === SimproService::WEBHOOK_TYPE_JOB_CREATED)) {
                             throw $e;
