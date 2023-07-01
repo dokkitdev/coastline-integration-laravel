@@ -10,6 +10,7 @@ use App\Exceptions\BadResponseIncorrectSubcontractOrderId;
 use App\Exceptions\BadResponseOrderDoesNotExist;
 use App\Exceptions\EmptyAssetTypeException;
 use App\Exceptions\BeforeLoggedJobDoesntExistException;
+use App\Exceptions\UnknownCodeExternalIdException;
 use App\Jobs\SendMailJob;
 use App\Mails\CannonOrderDoesNotExistMail;
 use App\Mails\CannonOrderExceedsVariationLimitMail;
@@ -887,9 +888,15 @@ class SimproService extends EntityService
                 ]
             ];
         } elseif ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_INVOICE_TOTAL_ADJUSTED) {
+            $codeExternalId = Arr::get($salesOrder, 'JobCodes.0.Code');
+
+            if (is_null($codeExternalId)) {
+                throw new UnknownCodeExternalIdException();
+            }
+
             $data['Codes'] = [
                 [
-                    'CodeExternalId' => 'BLF012',
+                    'CodeExternalId' => $codeExternalId,
                     'Quantity' => Arr::get($salesOrder, 'JobCodes.0.Quantity', 0) * -1
                 ]
             ];
