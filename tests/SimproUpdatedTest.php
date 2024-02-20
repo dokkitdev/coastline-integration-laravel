@@ -68,6 +68,7 @@ class SimproUpdatedTest extends TestCase
     {
         return [
             ['post_audit_report_status__check_post_audit_attachments_sent'],
+            ['post_audit_report_status__check_post_audit_attachments_sent__electric_planed_maintenance_cost_center'],
             ['not_post_audit_report_status__check_post_audit_attachments_not_sent'],
         ];
     }
