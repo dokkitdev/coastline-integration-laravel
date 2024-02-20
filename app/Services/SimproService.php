@@ -37,7 +37,7 @@ class SimproService extends EntityService
     const CP12_JOB_STATUSES = [59, 61, 145, 163, 181, 185];
     const WORK_COMPLETED_STATUSES = [56, 137, 142, 144, 147, 148, 150, 152, 158, 162, 171];
     const POST_AUDIT_REPORT_STATUSES = [56, 162, 142, 201, 59];
-    const COST_CENTER_ID = 43;
+    const COST_CENTER_ID_ELECTRIC_PLANNED_MAINTENANCE = 65;
 
     public const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
     public const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
@@ -436,7 +436,7 @@ class SimproService extends EntityService
         $data = $this->prepareBookSubcontractorOrderPatchData($jobId, $job, $categoryExternalId);
 
         if (in_array($job['Status']['ID'], self::POST_AUDIT_REPORT_STATUSES)) {
-            $this->sendPostAuditAttachments($jobId, $companyId, $data['CustomerExternalId']);
+            $this->sendPostAuditAttachments($job, $companyId, $data['CustomerExternalId']);
         }
 
         if (!$this->transactionLogService->isDoubleSCPatch($jobId, 'BookSubcontractorOrderPatch', $categoryExternalId) || ($categoryExternalId === self::CATEGORY_EXTERNAL_ID_READY_TO_INVOICE)) {
@@ -488,21 +488,29 @@ class SimproService extends EntityService
         }
     }
 
-    protected function sendPostAuditAttachments($simproJobId, $simproCompanyId, $siteUprnFromSalesOrder)
+    protected function sendPostAuditAttachments($simproJob, $simproCompanyId, $siteUprnFromSalesOrder)
     {
         $sentAttachmentIds = Arr::pluck(
             $this->sentPostAuditAttachmentService->get([
-                'simpro_job_id' => $simproJobId
+                'simpro_job_id' => $simproJob['ID']
             ]),
             'simpro_attachment_id'
         );
 
         $persistedFiles = $this->persistAttachments(
-            $simproJobId,
+            $simproJob['ID'],
             $simproCompanyId,
-            "{$simproJobId} qa questionnaire",
-            function ($simproFile) use ($siteUprnFromSalesOrder) {
-                return "{$siteUprnFromSalesOrder} {$simproFile['Filename']}";
+            "{$simproJob['ID']} qa questionnaire",
+            function ($simproFile) use ($siteUprnFromSalesOrder, $simproJob) {
+                if ($this->isElectricPlanedMaintenanceCostCenter($simproJob['Sections'])) {
+                    $pregResult = preg_match_all('/^([0-9]+) (qa questionnaire.*)$/i', $simproFile['Filename'], $matches);
+
+                    if ($pregResult && isset($matches[1]) && isset($matches[2])) {
+                        return "{$siteUprnFromSalesOrder} {$matches[1][0]} ELEC {$matches[2][0]}";
+                    }
+                } else {
+                    return "{$siteUprnFromSalesOrder} {$simproFile['Filename']}";
+                }
             },
             $sentAttachmentIds
         );
@@ -517,7 +525,7 @@ class SimproService extends EntityService
             );
 
             $this->sentPostAuditAttachmentService->create([
-                'simpro_job_id' => $simproJobId,
+                'simpro_job_id' => $simproJob['ID'],
                 'simpro_attachment_id' => $simproAttachmentId,
             ]);
         }
@@ -653,6 +661,13 @@ class SimproService extends EntityService
     {
         return collect($jobSections)->first(function ($value) {
             return in_array(Arr::get($value, 'CostCenters.0.CostCenter.ID'), [56, 91]);
+        });
+    }
+
+    protected function isElectricPlanedMaintenanceCostCenter($jobSections)
+    {
+        return collect($jobSections)->first(function ($value) {
+            return (Arr::get($value, 'CostCenters.0.CostCenter.ID') === self::COST_CENTER_ID_ELECTRIC_PLANNED_MAINTENANCE);
         });
     }
 
