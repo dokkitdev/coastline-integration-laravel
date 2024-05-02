@@ -11,4 +11,4 @@
 - name: "laravel-deploy"
   src: "https://projects.ronasit.com/ansible/laravel.git"
   scm: "git"
-  version: "drubtsov/refactoring"
+  version: "ubuntu-20"
