@@ -47,7 +47,10 @@ class SimproUpdatedTest extends TestCase
             ['book_subcontractor_order_patch_error__error_after_retry__finished_with_error__4'], //ready_to_invoice (incorrect subcontract) -> ready_to_invoice (incorrect subcontract)
             ['book_subcontractor_order_patch_error__error_after_retry__finished_successfully'], //ready_to_invoice (incorrect subcontract) -> ready_to_invoice (general error) -> add_cost (success) -> ready_to_invoice (exceeds variation limit) -> ready_to_invoice (general error) -> add_cost (success) -> ready_to_invoice (success)
             ['webhook_job_updated__response_time_not_changed'],
+            ['webhook_job_updated__response_time_not_changed__actual_and_previous_jobs_without_response_time'],
             ['webhook_job_updated__response_time_changed'],
+            ['webhook_job_updated__response_time_changed__actual_job_without_response_time'],
+            ['webhook_job_updated__response_time_changed__previous_job_without_response_time'],
         ];
     }
 
