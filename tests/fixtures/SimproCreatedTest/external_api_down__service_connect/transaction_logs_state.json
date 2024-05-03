@@ -75,7 +75,11 @@
             },
             "response": {
                 "ID": 4213,
-                "OrderNo": "BFANY"
+                "OrderNo": "BFANY",
+                "DateIssued": "2018-11-11",
+                "ResponseTime": {
+                    "ID": 67
+                }
             },
             "status": 200,
             "date": null,

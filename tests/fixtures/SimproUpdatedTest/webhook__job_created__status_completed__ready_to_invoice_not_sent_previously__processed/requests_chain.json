@@ -114,6 +114,10 @@
                         ]
                     }
                 ],
+                "DateIssued": "2019-12-23",
+                "ResponseTime": {
+                    "ID": 67
+                },
                 "DateModified": "2019-12-23T16:12:20+00:00",
                 "Total": {
                     "ExTax": 600
@@ -155,7 +159,9 @@
             "data": {
                 "PrimaryOrderNumber": "BFCHX4214",
                 "ContractExternalId": "CHL Blueflame",
-                "SecondaryOrderNumber": 4214
+                "SecondaryOrderNumber": 4214,
+                "TargetDateUtc": "2019-12-24",
+                "PriorityExternalId": "05 Day Urgent"
             },
             "headers": {
                 "Accept": "application/json; version=3",

@@ -103,7 +103,9 @@
             "data": {
                 "PrimaryOrderNumber": "BFCHX46445",
                 "ContractExternalId": "CHL Blueflame",
-                "SecondaryOrderNumber": 4213
+                "SecondaryOrderNumber": 4213,
+                "TargetDateUtc": "2018-05-21",
+                "PriorityExternalId": "20 Day Routine"
             },
             "headers": {
                 "Accept": "application/json; version=3",
