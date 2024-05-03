@@ -64,6 +64,8 @@ class SimproHandler extends Command
 
         $this->processing('job.created', 'response.reference.jobID');
 
+        $this->processing('job.updated', 'id');
+
         $this->processing('job.status', 'id');
 
         $this->processing('job.stage.invoiced', 'id');
