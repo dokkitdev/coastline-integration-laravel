@@ -1026,7 +1026,7 @@ class SimproService extends EntityService
 
     protected function jobOrderUpdatePriority(array $actualJob, array $beforeLoggedJob)
     {
-        if ($actualJob['ResponseTime']['ID'] === $beforeLoggedJob['ResponseTime']['ID']) {
+        if (Arr::get($actualJob, 'ResponseTime.ID') === Arr::get($beforeLoggedJob, 'ResponseTime.ID')) {
             return;
         }
 
@@ -1036,7 +1036,7 @@ class SimproService extends EntityService
                 'ContractExternalId' => 'CHL Blueflame',
             ],
             $actualJob['ID'],
-            $actualJob['ResponseTime']['ID'],
+            Arr::get($actualJob, 'ResponseTime.ID'),
             CarbonImmutable::parse($actualJob['DateModified'])
         );
     }

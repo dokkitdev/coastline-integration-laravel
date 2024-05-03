@@ -192,7 +192,7 @@ class ServiceConnectApiClient extends BaseApiClient
 
     public function salesOrderPatch($data, $jobId, ?int $responseTimeId = null, CarbonImmutable $referenceDateTime = null)
     {
-        if (isset($responseTimeId) && isset($referenceDateTime)) {
+        if (isset($referenceDateTime)) {
             $priority = $this->getPriorityExternalId($responseTimeId, $referenceDateTime);
             $data['TargetDateUtc'] = $priority['TargetDateUtc'];
             $data['PriorityExternalId'] = $priority['PriorityExternalId'];
