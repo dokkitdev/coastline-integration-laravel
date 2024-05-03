@@ -13,6 +13,7 @@ use App\Mails\CannonMissingUprnMail;
 use App\Services\BudgetCodeService;
 use App\Services\SimproService;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 
@@ -54,7 +55,10 @@ class ServiceConnectApiClient extends BaseApiClient
 
     public function salesOrderPost($job, $site, $jobId)
     {
-        $priority = $this->getPriorityExternalId(Arr::get($job, 'ResponseTime.ID'), $job['DateIssued']);
+        $priority = $this->getPriorityExternalId(
+            Arr::get($job, 'ResponseTime.ID'),
+            CarbonImmutable::createFromFormat('Y-m-d', $job['DateIssued'])->shiftTimezone('UTC')
+        );
 
         $budgetCodeService = app(BudgetCodeService::class);
         $costCenterId = Arr::get($job, 'Sections.0.CostCenters.0.CostCenter.ID');
@@ -186,8 +190,14 @@ class ServiceConnectApiClient extends BaseApiClient
         return $this->makeRequest($jobId, 'get', 'SalesOrder', $data);
     }
 
-    public function salesOrderPatch($data, $jobId)
+    public function salesOrderPatch($data, $jobId, ?int $responseTimeId = null, CarbonImmutable $referenceDateTime = null)
     {
+        if (isset($responseTimeId) && isset($referenceDateTime)) {
+            $priority = $this->getPriorityExternalId($responseTimeId, $referenceDateTime);
+            $data['TargetDateUtc'] = $priority['TargetDateUtc'];
+            $data['PriorityExternalId'] = $priority['PriorityExternalId'];
+        }
+
         $url = $this->getUrl('SalesOrder');
 
         return $this->makeRequest($jobId, 'patch', 'SalesOrderPatch', $data, $url);
@@ -288,14 +298,14 @@ class ServiceConnectApiClient extends BaseApiClient
         return $jobCode['Code'];
     }
 
-    protected function getPriorityExternalId($responseTimeId, $dateIssued)
+    protected function getPriorityExternalId(?int $responseTimeId, CarbonImmutable $referenceDateTime)
     {
         $responseTime = config("app.service_connect_response_time_map.{$responseTimeId}", config('app.service_connect_response_time_map.default'));
 
         if (isset($responseTime['hours'])) {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addHours($responseTime['hours'])->format('Y-m-d H:i:s');
+            $targetDateUtc = $referenceDateTime->setTimezone('UTC')->addHours($responseTime['hours'])->format('Y-m-d H:i:s');
         } else {
-            $targetDateUtc = Carbon::createFromFormat('Y-m-d', $dateIssued)->addDays($responseTime['days'])->format('Y-m-d');
+            $targetDateUtc = $referenceDateTime->setTimezone('UTC')->addDays($responseTime['days'])->format('Y-m-d');
         }
 
         return [

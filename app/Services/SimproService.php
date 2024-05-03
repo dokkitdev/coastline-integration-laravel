@@ -18,6 +18,7 @@ use App\Mails\CP12AttachmentsMail;
 use App\Mails\PostAuditAttachmentsEmail;
 use App\Models\TransactionLog;
 use Carbon\Carbon;
+use Carbon\CarbonImmutable;
 use Exception;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
@@ -40,6 +41,7 @@ class SimproService extends EntityService
     const COST_CENTER_ID_ELECTRIC_PLANNED_MAINTENANCE = 65;
 
     public const WEBHOOK_TYPE_JOB_CREATED = 'job.created';
+    public const WEBHOOK_TYPE_JOB_UPDATED = 'job.updated';
     public const WEBHOOK_TYPE_JOB_STATUS = 'job.status';
     public const WEBHOOK_TYPE_JOB_STAGE_INVOICED = 'job.stage.invoiced';
     public const WEBHOOK_TYPE_JOB_DELETED = 'job.deleted';
@@ -254,6 +256,7 @@ class SimproService extends EntityService
                     $this->jobUpdated($data, $webhookType);
                 }
                 break;
+            case self::WEBHOOK_TYPE_JOB_UPDATED:
             case self::WEBHOOK_TYPE_JOB_STAGE_INVOICED:
                 $this->jobUpdated($data, $webhookType);
                 break;
@@ -366,17 +369,21 @@ class SimproService extends EntityService
 
         $beforeLoggedJob = $beforeLogged['response'];
 
-        if (
-            in_array($job['Status']['ID'], self::COMPLETED_STATUSES)
-            || $this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])
-        ) {
-            $siteId = $job['Site']['ID'];
+        if ($webhookType === self::WEBHOOK_TYPE_JOB_UPDATED) {
+            $this->jobOrderUpdatePriority($job, $beforeLoggedJob);
+        } else {
+            if (
+                in_array($job['Status']['ID'], self::COMPLETED_STATUSES)
+                || $this->isJobStatusChanged($job['Status'], $beforeLoggedJob['Status'])
+            ) {
+                $siteId = $job['Site']['ID'];
 
-            $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType);
-        }
+                $this->jobOrderUpdate($job, $jobId, $companyId, $siteId, $webhookType);
+            }
 
-        if ($webhookType === self::WEBHOOK_TYPE_JOB_STAGE_INVOICED) {
-            $this->transactionLogService->createProcessedJobStageInvoicedWebhook($jobId);
+            if ($webhookType === self::WEBHOOK_TYPE_JOB_STAGE_INVOICED) {
+                $this->transactionLogService->createProcessedJobStageInvoicedWebhook($jobId);
+            }
         }
     }
 
@@ -634,7 +641,12 @@ class SimproService extends EntityService
             'SecondaryOrderNumber' => $job['ID']
         ];
 
-        $this->serviceConnectApiClient->salesOrderPatch($data, $jobId);
+        $this->serviceConnectApiClient->salesOrderPatch(
+            $data,
+            $jobId,
+            Arr::get($job, 'ResponseTime.ID'),
+            CarbonImmutable::createFromFormat('Y-m-d', $job['DateIssued'])->shiftTimezone('UTC')
+        );
 
         if (in_array($job['Status']['ID'], self::COMPLETED_STATUSES)) {
             $siteId = $job['Site']['ID'];
@@ -1010,5 +1022,22 @@ class SimproService extends EntityService
                 throw $exception;
             }
         }
+    }
+
+    protected function jobOrderUpdatePriority(array $actualJob, array $beforeLoggedJob)
+    {
+        if ($actualJob['ResponseTime']['ID'] === $beforeLoggedJob['ResponseTime']['ID']) {
+            return;
+        }
+
+        $this->serviceConnectApiClient->salesOrderPatch(
+            [
+                'PrimaryOrderNumber' => $actualJob['OrderNo'],
+                'ContractExternalId' => 'CHL Blueflame',
+            ],
+            $actualJob['ID'],
+            $actualJob['ResponseTime']['ID'],
+            CarbonImmutable::parse($actualJob['DateModified'])
+        );
     }
 }

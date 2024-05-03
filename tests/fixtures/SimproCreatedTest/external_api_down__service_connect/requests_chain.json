@@ -83,7 +83,11 @@
             "status_code": 200,
             "data": {
                 "ID": 4213,
-                "OrderNo": "BFANY"
+                "OrderNo": "BFANY",
+                "DateIssued": "2018-11-11",
+                "ResponseTime": {
+                    "ID": 67
+                }
             },
             "headers": {"Date": "Mon, 23 Dec 2019 16:15:49 GMT"}
         }

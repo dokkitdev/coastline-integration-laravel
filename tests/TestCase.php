@@ -2,6 +2,7 @@
 
 namespace App\Tests;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -48,6 +49,8 @@ abstract class TestCase extends BaseTestCase
         $this->autoDocSetUp();
 
         $this->setTestCase();
+
+        CarbonImmutable::setTestNow($this->testNow);
     }
 
     public function getFixturePath($fn)
